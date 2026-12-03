@@ -1,7 +1,7 @@
 # ADR-006 One Slot, Two Projects — Spike Contract v1
 
-Status: Accepted — FROZEN
-Version: Spike Contract v1 (2026-12-03)
+Status: Accepted — FROZEN (§1 contract text is v1 and is not edited)
+Version: Spike Contract v1 (2026-12-03); v1.1 sign-off of the flagged gaps recorded in §10
 Decision owner: Intent Owner ("My decision is - GO")
 Scope: experiment, not product development. Nothing in this ADR authorises new subsystems.
 
@@ -159,8 +159,12 @@ using a canonical clause:
 `briefs/compiler.py` parses `verify:` / `expect:` from `done_criterion`. For `work_type` `code` or
 `investigation` a missing `verify:` clause raises `VERIFICATION_COMMAND_MISSING` (the contract's
 "mandatory"). `done_criterion` in the brief is still the verbatim register string. This is a
-sourcing decision forced by the frozen schema, not a new mechanism, and must be revisited with trial
-data.
+sourcing decision forced by the frozen schema, not a new mechanism.
+
+Signed off in Contract v1.1 (§10) as **the spike's only spec-boundary crossing**: approved for the
+spike only, with `VERIFICATION_COMMAND_MISSING` as the fail-closed path. No schema columns are added
+for it and the clause must not be extended beyond the spike. It is reserved for Intent Owner review
+after the experiment.
 
 ## 5. Re-investigation records and metrics tables (flagged additions)
 
@@ -174,12 +178,13 @@ data.
   register.
 - `investigation_limit` defaults to 2 and is overridden per project in code (mirrors
   `exceptions/thresholds.py` overrides); `projects` DDL is frozen so no config column was added.
-- The derived ledger is recomputed on every read, so an exception the Intent Owner raises (the
-  `reinvestigation_limit` and `over_budget` park exceptions the contract requires) would vanish on the
-  next derivation. The spike stores those raises in an append-only `escalations` table
-  (`escalation_id`, project_id, work_id, exception_type, raised_ts, reason, status open/closed,
-  closed_ts, closed_by) and `ProgrammeState.ledger()` replays open rows as detections alongside the
-  derived ones. It is a durability record for raises, not a second exception engine.
+- Control Plane's current architecture has no durable home for an exception the Intent Owner raises:
+  the derived ledger is recomputed on every read, so a raised `progress_gap` (the
+  `reinvestigation_limit` and `over_budget` park exceptions the contract requires) vanishes at the next
+  derivation. The spike stores those raises in an append-only `escalations` table (`escalation_id`,
+  project_id, work_id, exception_type, raised_ts, reason, status open/closed, closed_ts, closed_by) and
+  `ProgrammeState.ledger()` replays open rows as detections alongside the derived ones. It is a
+  durability record for raises, not a second exception engine.
 
 ## 6. Programme database path
 
@@ -189,18 +194,25 @@ data.
 
 ## 7. Blockers and open gaps carried forward
 
+Contract v1.1 (§10) adjudicates items 1-6 below; items 7-10 remain open observations rather than
+signed-off decisions.
+
 1. `verification.command` has no home in the frozen schema (§4 workaround flagged).
 2. `evidence_refs` stores `evidence_id` only, so `line_start`/`line_end` exist only when the registered
    id asserts them; the schema was not extended to add them.
 3. Token counts in Run A are byte-derived estimates (`bytes/4`), flagged as `estimated`; no model is
-   invoked in the baseline arm, so Run A's model/token figures are not model-reported.
+   invoked in the baseline arm, so Run A's model/token figures are not model-reported. Approved in v1.1
+   with a binding condition: every affected row keeps `token_measure='estimated'`, and those rows are
+   excluded from any claim of a 50 % or greater reduction.
 4. `projects.intent_ref` is a reference, not prose, hence the composed `intent` sentence in §3.
 5. `Observation-Registry-Spec` §11.6 (trigger vocabulary) remains open; §5 is the spike's minimal answer.
 6. The SEEK and SAGE repositories are not present in this workspace. Every seed and fixture evidence
    locator therefore cites Control-Plane files, and cross-project brief relevance only ever matches when
-   two projects assert the *same* evidence locator. Programme-wide cross-project visibility
-   (`cross_project()`) is fully implemented and tested; relevance inside a brief is limited by the
-   absent repos, not by the query.
+   two projects assert the *same* evidence locator. This is accepted in v1.1 as a **limitation of the
+   evidence, not a passed result**: what the spike demonstrates is `cross_project()` behaviour
+   (programme-wide visibility of a finding recorded by another project). Cross-project *relevance*
+   inside a brief is not demonstrated by these fixtures and stays unproven until real SEEK/SAGE
+   evidence is registered.
 7. A lease is a one-shot allowance: over-budget releases close it (`outcome='over_budget'`) and the
    project is parked; there is no resumable or re-granted lease, and project budget counters are
    charged at accrual time rather than at release.
@@ -225,7 +237,9 @@ Run against `implementation/spike/seed.json` on 2026-12-03: 5 increments over 2 
 0 brief bytes, 0 lease usage, 2 investigations attempted, 0 blocked, 0 refusals, 5 accepted claims.
 Compiling briefs for the same 5 items yields 6,024 characters in total (largest 1,670, cap 8,192), i.e.
 the same context re-attachment would cost 34 % of the baseline if every item were briefed. That is a
-static comparison on the baseline workload, not a measured Run B delta.
+static comparison of re-attached bytes on the baseline workload, not a measured Run B delta, and not a
+model-token measurement, so the §10 item 6 exclusion does not apply to it. It is not evidence of a
+reduction in Intent Owner involvement or repeated reasoning; the experiment's question is still open.
 
 ## 9. Deliberately not built
 
@@ -233,9 +247,28 @@ No planner, no DCRR, no optimisation or scoring model, no scheduler, no embeddin
 agent swarm, no governance layer, no cloud orchestration, no UI, no background workers, no Run B arm
 (Run A baseline only), and no change to the State Machine T1-T7 or to any existing DB guard.
 
+## 10. Contract v1.1 sign-off (2026-12-03)
+
+Contract §1 (v1) is unchanged. The Intent-Owner-side adjudication of the flagged gaps is recorded here.
+
+| # | Item | Disposition |
+|---|---|---|
+| 1 | `verification.command` carried as `<outcome> \| verify: <command> \| expect: <expected>` inside `done_criterion`, fail-closed via `VERIFICATION_COMMAND_MISSING` | **Approved for the spike only.** No schema columns. Must not be extended beyond the spike. Flagged in §4 as the spike's only spec-boundary crossing, for Intent Owner review after the experiment. |
+| 2 | `line_start`/`line_end` null unless the registered locator asserts them | **Approved.** Null beats invented. Locator form `<path>#L<start>-L<end>@sha256:<digest>` retained. |
+| 3 | `intent` composed from register fields | **Approved**, on condition that `done_criterion` stays verbatim. |
+| 4 | Gate rule 3 minimal trigger vocabulary | **Approved.** No trigger language invented; `Observation-Registry-Spec` §11.6 stays open. |
+| 5 | `investigations` and `escalations` tables | **Approved as required additions.** The ledger-recomputation point is recorded in §5 as a finding about Control Plane's current architecture, not as an implementation detail. |
+| 6 | Byte-derived token estimates | **Approved.** `token_measure='estimated'` on every affected row; those rows are excluded from any ≥50 % claim. |
+| 7 | Line budget (1,780 non-test Python lines + 201 DDL against a ~900 target) | **Flagged, accepted, closed.** Completeness over golfing; no trimming. |
+| 8 | Fixtures and seed citing Control-Plane files because SEEK/SAGE repos are absent | **Accepted as a limitation of the evidence, not a passed result** (§7 item 6). Only `cross_project()` behaviour was demonstrated; cross-project relevance is unproven. |
+
+No further scope for the Control Plane half. Run B requires MADE's execution half and is not started
+from this repository on its own.
+
 ## Version history
 
 | Version | Date | Change |
 |---|---|---|
 | v1 | 2026-12-03 | Spike Contract v1 frozen and committed; realisation and flagged gaps recorded. |
 | v2 | 2026-12-03 | Implementation landed and validated (923 tests). Records the `escalations` durability table, Run A command and measured baseline figures, and gaps 6-10 (absent SEEK/SAGE repos, one-shot leases, seed timestamp gap, trigger ordering, no Run B yet). Contract §1 is unchanged. |
+| v3 (Contract v1.1) | 2026-12-03 | Sign-off recorded in §10: gaps 1-6 approved (item 1 for the spike only and flagged as the sole spec-boundary crossing, item 6 with the estimated-token exclusion condition), the fixture/seed citation accepted as a limitation of the evidence, and the line-budget overrun accepted and closed. §4, §5 and §7 annotated to state each decision plainly. Contract §1 (v1) text is unchanged. |
