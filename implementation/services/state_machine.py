@@ -241,12 +241,16 @@ class StateMachine:
 
     def _attach_evidence(self, work_id: str, audit_id: int, refs: list[str]) -> None:
         conn = self._conn
+        project_id = conn.execute(
+            "SELECT project_id FROM work_items WHERE work_id = ?", (work_id,)
+        ).fetchone()["project_id"]
         seq = conn.execute(
             "SELECT COALESCE(MAX(seq), 0) FROM evidence_refs WHERE work_id = ?", (work_id,)
         ).fetchone()[0]
         conn.executemany(
-            """INSERT INTO evidence_refs (work_id, seq, audit_id, evidence_id)
-               VALUES (?, ?, ?, ?)""",
-            [(work_id, seq + i, audit_id, ref) for i, ref in enumerate(refs, start=1)],
+            """INSERT INTO evidence_refs (work_id, project_id, seq, audit_id, evidence_id)
+               VALUES (?, ?, ?, ?, ?)""",
+            [(work_id, project_id, seq + i, audit_id, ref)
+             for i, ref in enumerate(refs, start=1)],
         )
 

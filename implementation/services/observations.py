@@ -163,6 +163,28 @@ class ObservationRegistry:
         ).fetchall()
         return tuple(_row_to_observation(r) for r in rows)
 
+    def cross_project(
+        self, project_id: str, status: Optional[str] = None
+    ) -> tuple[Observation, ...]:
+        """Programme-wide cross-project query: findings recorded for other projects
+        that bear on this project's work items or evidence. Exact matches only -
+        no search, ranking or inference (ADR-006 §1.5)."""
+        if status is not None and status not in STATUSES:
+            raise ValueError(f"unknown observation status: {status!r}")
+        status_clause = "AND o.status = :status" if status else ""
+        rows = self._conn.execute(
+            f"""SELECT DISTINCT o.* FROM observations o
+                LEFT JOIN work_items w ON w.work_id = o.work_id
+                WHERE o.project_id != :project_id
+                  AND (w.project_id = :project_id
+                       OR (o.reference IS NOT NULL AND o.reference IN
+                           (SELECT evidence_id FROM evidence_refs WHERE project_id = :project_id)))
+                  {status_clause}
+                ORDER BY o.recorded_ts, o.observation_id""",
+            {"project_id": project_id, "status": status},
+        ).fetchall()
+        return tuple(_row_to_observation(r) for r in rows)
+
     def query(
         self,
         project_id: Optional[str] = None,

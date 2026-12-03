@@ -14,9 +14,29 @@ from services.item_types import validate_item_type
 
 STATES = ("Assigned", "Active", "Blocked", "Claimed Complete", "Complete", "Archived")
 
+# ADR-006 §1.2. Declared on the work item; only 'large' may enter the coding slot.
+WORK_TYPES = ("code", "document", "verification", "investigation", "decision")
+REASONING_CLASSES = ("deterministic", "small", "large")
+SLOT_ELIGIBLE_CLASS = "large"
+
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _validate_declared(
+    work_type: Optional[str],
+    reasoning_class: Optional[str],
+    estimated_cost_ms: int,
+) -> None:
+    """Vocabulary checks for ADR-006 §1.2 declarations (VALUE_MISMATCH codes)."""
+    if work_type is not None and work_type not in WORK_TYPES:
+        raise ValueError(f"work_type invalid: {work_type!r} (expected one of {WORK_TYPES})")
+    if reasoning_class is not None and reasoning_class not in REASONING_CLASSES:
+        raise ValueError(
+            f"reasoning_class invalid: {reasoning_class!r} (expected one of {REASONING_CLASSES})")
+    if int(estimated_cost_ms) < 0:
+        raise ValueError("estimated_cost_ms must be >= 0")
 
 
 @dataclass(frozen=True)
@@ -32,6 +52,9 @@ class WorkItem:
     created_ts: str
     last_update_ts: str
     item_type: Optional[str] = None  # None only for legacy rows not yet backfilled
+    work_type: Optional[str] = None
+    reasoning_class: Optional[str] = None
+    estimated_cost_ms: int = 0
 
 
 def _row_to_item(row: sqlite3.Row, evidence_refs: tuple[str, ...]) -> WorkItem:
@@ -47,6 +70,9 @@ def _row_to_item(row: sqlite3.Row, evidence_refs: tuple[str, ...]) -> WorkItem:
         created_ts=row["created_ts"],
         last_update_ts=row["last_update_ts"],
         item_type=row["item_type"],
+        work_type=row["work_type"],
+        reasoning_class=row["reasoning_class"],
+        estimated_cost_ms=row["estimated_cost_ms"],
     )
 
 
@@ -64,10 +90,15 @@ class Register:
         required: bool = False,
         *,
         item_type: Optional[str],
+        work_type: Optional[str] = None,
+        reasoning_class: Optional[str] = None,
+        estimated_cost_ms: int = 0,
     ) -> WorkItem:
         """Create a work item in state ``Assigned`` with one ``CREATE`` audit entry.
 
         ``item_type`` is mandatory; a missing or invalid type raises ValueError (TYPE_MISSING / TYPE_INVALID).
+        ``work_type`` and ``reasoning_class`` (ADR-006 §1.2) are optional at creation and may be declared
+        later with ``declare``; ``estimated_cost_ms`` defaults to 0.
         """
         if not work_id or not work_id.strip():
             raise ValueError("work_id is required")
@@ -76,6 +107,7 @@ class Register:
         if not done_criterion or not done_criterion.strip():
             raise ValueError("done_criterion must be non-empty")
         validate_item_type(item_type)
+        _validate_declared(work_type, reasoning_class, estimated_cost_ms)
         now = utc_now()
         conn = self._conn
         conn.execute("BEGIN IMMEDIATE")
@@ -83,10 +115,11 @@ class Register:
             conn.execute(
                 """INSERT INTO work_items
                    (work_id, project_id, assigned_to, state, done_criterion,
-                    block_reason, required, created_ts, last_update_ts, item_type)
-                   VALUES (?, ?, ?, 'Assigned', ?, NULL, ?, ?, ?, ?)""",
+                    block_reason, required, created_ts, last_update_ts, item_type,
+                    work_type, reasoning_class, estimated_cost_ms)
+                   VALUES (?, ?, ?, 'Assigned', ?, NULL, ?, ?, ?, ?, ?, ?, ?)""",
                 (work_id, project_id, assigned_to, done_criterion, int(required), now, now,
-                 item_type),
+                 item_type, work_type, reasoning_class, int(estimated_cost_ms)),
             )
             conn.execute(
                 """INSERT INTO audit_log
@@ -119,6 +152,31 @@ class Register:
         rows = self._conn.execute(
             "SELECT * FROM work_items WHERE item_type IS NULL ORDER BY work_id").fetchall()
         return [_row_to_item(r, self._load_refs(r["work_id"])) for r in rows]
+
+    def declare(
+        self,
+        work_id: str,
+        *,
+        work_type: Optional[str] = None,
+        reasoning_class: Optional[str] = None,
+        estimated_cost_ms: Optional[int] = None,
+    ) -> WorkItem:
+        """Declare the ADR-006 §1.2 fields. Each declaration is immutable once recorded."""
+        item = self.get(work_id)
+        if item is None:
+            raise KeyError(work_id)
+        _validate_declared(work_type, reasoning_class, estimated_cost_ms or 0)
+        updates = {
+            "work_type": work_type if item.work_type is None else None,
+            "reasoning_class": reasoning_class if item.reasoning_class is None else None,
+            "estimated_cost_ms": (
+                estimated_cost_ms if item.estimated_cost_ms == 0 else None),
+        }
+        for column, value in updates.items():
+            if value is not None:
+                self._conn.execute(
+                    f"UPDATE work_items SET {column} = ? WHERE work_id = ?", (value, work_id))
+        return self.get(work_id)
 
     def assign(self, work_id: str, assigned_to: Optional[str], actor: str) -> WorkItem:
         """Set the owner (or clear it, creating an Ownership Gap) with an ``ASSIGNMENT`` audit entry."""
@@ -170,6 +228,8 @@ class Register:
         project_id: Optional[str] = None,
         last_update_ts_from: Optional[str] = None,
         last_update_ts_to: Optional[str] = None,
+        work_type: Optional[str] = None,
+        reasoning_class: Optional[str] = None,
     ) -> list[WorkItem]:
         """Read-only, side-effect-free query. Results ordered by work_id."""
         clauses: list[str] = []
@@ -179,6 +239,8 @@ class Register:
             ("assigned_to", assigned_to),
             ("state", state),
             ("project_id", project_id),
+            ("work_type", work_type),
+            ("reasoning_class", reasoning_class),
         ):
             if value is not None:
                 clauses.append(f"{column} = ?")
