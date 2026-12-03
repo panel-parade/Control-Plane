@@ -1,0 +1,73 @@
+﻿{
+    "log_path":  "C:\\Users\\wildo\\AppData\\Local\\Strata\\install\\strata-iq3_xxs.log",
+    "baseline_line_count":  7550,
+    "after_line_count":  7572,
+    "appended_line_count":  22,
+    "live_run_start_utc":  "2026-12-03T21:28:03.464019+00:00",
+    "live_run_end_utc":  "2026-12-03T21:28:22.859359+00:00",
+    "provider_elapsed_ms":  19045,
+    "record_timestamps_present":  false,
+    "attribution_note":  "No record is attributed to the spike. Four records were appended after the baseline, but none has a timestamp; the baseline preceded the live-call window and the after-snapshot followed it. The closest server duration is 15104 ms, 3941 ms shorter than MADE's 19045 ms, so timing does not establish a match. The shared server also serves the Strata desktop app.",
+    "attributed_spike_records":  [],
+    "live_calls_attempted":  1,
+    "raw_provider_response_body_retained":  false,
+    "run_outcome":  "failed: invalid_response",
+    "records":  [
+                    {
+                        "absolute_line_number":  7552,
+                        "timestamp":  null,
+                        "prompt_tokens":  803,
+                        "reused_tokens":  0,
+                        "read_tokens":  803,
+                        "prefill_ms":  884,
+                        "generated_tokens":  1536,
+                        "generate_ms":  14220,
+                        "server_total_ms":  15104,
+                        "made_provider_elapsed_ms":  19045,
+                        "elapsed_difference_ms":  -3941,
+                        "raw_line":  "strata serve: prompt 803 tokens = 0 reused + 803 read in 884 ms (908.3 tok/s), 1536 generated in 14220 ms (108.0 tok/s), drafts accepted 612 of 714, 1 checkpoints"
+                    },
+                    {
+                        "absolute_line_number":  7557,
+                        "timestamp":  null,
+                        "prompt_tokens":  2357,
+                        "reused_tokens":  2338,
+                        "read_tokens":  19,
+                        "prefill_ms":  165,
+                        "generated_tokens":  494,
+                        "generate_ms":  3531,
+                        "server_total_ms":  3696,
+                        "made_provider_elapsed_ms":  19045,
+                        "elapsed_difference_ms":  -15349,
+                        "raw_line":  "strata serve: prompt 2357 tokens = 2338 reused + 19 read in 165 ms (115.1 tok/s), 494 generated in 3531 ms (139.9 tok/s), drafts accepted 371 of 471, 1 checkpoints"
+                    },
+                    {
+                        "absolute_line_number":  7562,
+                        "timestamp":  null,
+                        "prompt_tokens":  98471,
+                        "reused_tokens":  0,
+                        "read_tokens":  98471,
+                        "prefill_ms":  23521,
+                        "generated_tokens":  1168,
+                        "generate_ms":  11332,
+                        "server_total_ms":  34853,
+                        "made_provider_elapsed_ms":  19045,
+                        "elapsed_difference_ms":  15808,
+                        "raw_line":  "strata serve: prompt 98471 tokens = 0 reused + 98471 read in 23521 ms (4186.5 tok/s), 1168 generated in 11332 ms (103.1 tok/s), drafts accepted 662 of 911, 6 checkpoints"
+                    },
+                    {
+                        "absolute_line_number":  7568,
+                        "timestamp":  null,
+                        "prompt_tokens":  99957,
+                        "reused_tokens":  98440,
+                        "read_tokens":  1517,
+                        "prefill_ms":  1446,
+                        "generated_tokens":  212,
+                        "generate_ms":  2099,
+                        "server_total_ms":  3545,
+                        "made_provider_elapsed_ms":  19045,
+                        "elapsed_difference_ms":  -15500,
+                        "raw_line":  "strata serve: prompt 99957 tokens = 98440 reused + 1517 read in 1446 ms (1048.9 tok/s), 212 generated in 2099 ms (101.0 tok/s), drafts accepted 106 of 162, 6 checkpoints"
+                    }
+                ]
+}

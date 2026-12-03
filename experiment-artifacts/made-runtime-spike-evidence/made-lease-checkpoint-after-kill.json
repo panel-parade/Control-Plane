@@ -1,0 +1,27 @@
+[
+  {
+    "brief_sha256": "583dd8d7e82a58b6a871ea361f87f0776902843c73489e617369ea413e012277",
+    "char_count": 1168,
+    "event": "spike.brief.loaded",
+    "prior_events": 0,
+    "project_id": "seek",
+    "resumed": false,
+    "source_brief_bundle_id": "77d3bd0bc78788a0dac55ff03fb4f3c568edd35e4cfe193e98db1c7f70fbc1d8"
+  },
+  {
+    "budget_calls": 6,
+    "budget_ms": 900000,
+    "event": "spike.lease.granted",
+    "keep_alive_seconds": 295,
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "work_id": "seek-observation-duplicate-check"
+  },
+  {
+    "event": "spike.request.started",
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "provider_id": "strata",
+    "request_id": "req-seek-seek-observation-duplicate-check"
+  }
+]

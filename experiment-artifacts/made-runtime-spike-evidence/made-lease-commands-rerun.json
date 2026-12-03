@@ -1,0 +1,49 @@
+[
+  {
+    "phase": "1",
+    "argv": [
+      "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "tools.spike.driver",
+      "--brief",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json",
+      "--control-plane-lease",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json",
+      "--work-dir",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\work",
+      "--workspace",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\workspace",
+      "--provider",
+      "strata",
+      "--strata-model",
+      "synthetic-no-change",
+      "--synthetic-no-change",
+      "--kill-after-request"
+    ],
+    "command": "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m tools.spike.driver --brief C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json --control-plane-lease C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json --work-dir C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\work --workspace C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\workspace --provider strata --strata-model synthetic-no-change --synthetic-no-change --kill-after-request",
+    "exit_code": 9
+  },
+  {
+    "phase": "2",
+    "argv": [
+      "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "tools.spike.driver",
+      "--brief",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json",
+      "--control-plane-lease",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json",
+      "--work-dir",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\work",
+      "--workspace",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\workspace",
+      "--provider",
+      "strata",
+      "--strata-model",
+      "synthetic-no-change",
+      "--synthetic-no-change"
+    ],
+    "command": "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -m tools.spike.driver --brief C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json --control-plane-lease C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-lifecycle-rerun\\lease-request.json --work-dir C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\work --workspace C:\\Users\\wildo\\AppData\\Local\\Temp\\made-final-lease-lifecycle-rerun-410468f154bc4bc180dcca3d6f4aeadd\\workspace --provider strata --strata-model synthetic-no-change --synthetic-no-change",
+    "exit_code": 0
+  }
+]
