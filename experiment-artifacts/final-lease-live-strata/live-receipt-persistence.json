@@ -1,0 +1,83 @@
+{
+  "accrued": {
+    "budget_calls": 6,
+    "budget_ms": 3600000,
+    "deadline": "2026-12-03T22:24:39.018080+00:00",
+    "granted_at": "2026-12-03T21:24:39.018080+00:00",
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 1,
+    "used_ms": 19045,
+    "work_id": "seek-observation-duplicate-check"
+  },
+  "cp_lease_after": {
+    "budget_calls": 6,
+    "budget_ms": 3600000,
+    "deadline": "2026-12-03T22:24:39.018080+00:00",
+    "granted_at": "2026-12-03T21:24:39.018080+00:00",
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "outcome": "parked",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": "2026-12-03T21:29:33.200738+00:00",
+    "used_calls": 1,
+    "used_ms": 19045,
+    "work_id": "seek-observation-duplicate-check"
+  },
+  "cp_lease_before": {
+    "budget_calls": 6,
+    "budget_ms": 3600000,
+    "deadline": "2026-12-03T22:24:39.018080+00:00",
+    "granted_at": "2026-12-03T21:24:39.018080+00:00",
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "seek-observation-duplicate-check"
+  },
+  "made_receipt": {
+    "consumed": true,
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "usage": {
+      "model_calls": 1,
+      "wall_clock_ms": 19045
+    }
+  },
+  "made_stdout_sha256": "b82d3a6b112a8d793ef638f2313605adf620305ba6d9d8afd6a81d40c771d587",
+  "next_grant_performed": false,
+  "provider_elapsed_ms": 19045,
+  "provider_error_code": "invalid_response",
+  "provider_execution": "provider",
+  "provider_outcome": "failed",
+  "release_result": {
+    "budget_calls": 6,
+    "budget_ms": 3600000,
+    "deadline": "2026-12-03T22:24:39.018080+00:00",
+    "granted_at": "2026-12-03T21:24:39.018080+00:00",
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "outcome": "parked",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": "2026-12-03T21:29:33.200738+00:00",
+    "used_calls": 1,
+    "used_ms": 19045,
+    "work_id": "seek-observation-duplicate-check"
+  },
+  "slot_contention": {
+    "active_lease_id": "lease-seek-observation-duplicate-check-1",
+    "project_id": "synthetic-third",
+    "recorded_at": "2026-12-03T21:29:33.190955+00:00",
+    "result": "LEASE_ACTIVE",
+    "work_id": "synthetic-third-slot-competition"
+  },
+  "verification": {
+    "detail": "outcome failed",
+    "verified": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "per_item": [
+    {
+      "brief_bytes": 1650,
+      "bundle_id": "e19f6d04c05b90936d7bc4d28ff5082c15aa1abb933354a92c612c6f397a40a8",
+      "lease_eligible": false,
+      "project_id": "sage",
+      "reasoning_class": "large",
+      "state": "Claimed Complete",
+      "work_id": "sage-lease-grant-order"
+    },
+    {
+      "brief_bytes": 1677,
+      "bundle_id": "2ed445f8a637c1fc0afdfd6643a7728c27570a88a2539c8a7aa7d190e0280ca9",
+      "lease_eligible": false,
+      "project_id": "sage",
+      "reasoning_class": "large",
+      "state": "Claimed Complete",
+      "work_id": "sage-reinvestigation-limit"
+    },
+    {
+      "brief_bytes": 708,
+      "bundle_id": "7086d9a29a2ed050d045bd7416627f736afdeeabe164b4ca1ac0eba4f40159bf",
+      "lease_eligible": false,
+      "project_id": "sage",
+      "reasoning_class": "small",
+      "state": "Assigned",
+      "work_id": "sage-slot-decision"
+    },
+    {
+      "brief_bytes": 885,
+      "bundle_id": "eb5510639d2ab3b26d4b9fec95c89b0b73d732cced733663fd95c3fe0d6be721",
+      "lease_eligible": false,
+      "project_id": "seek",
+      "reasoning_class": "small",
+      "state": "Assigned",
+      "work_id": "seek-cross-project-observations"
+    },
+    {
+      "brief_bytes": 1141,
+      "bundle_id": "4b1dc5a8282e4223952c786ed756b4188baa4139a328354e72b396a6e9f3f5ee",
+      "lease_eligible": true,
+      "project_id": "seek",
+      "reasoning_class": "large",
+      "state": "Assigned",
+      "work_id": "seek-observation-duplicate-check"
+    }
+  ],
+  "run_id": "run-b",
+  "seeded_work_items": 5,
+  "token_measure": "unavailable",
+  "token_measure_note": "MADE reports no token fields; no provider key is configured."
+}

@@ -1,0 +1,69 @@
+{
+  "arm": "baseline",
+  "db_path": "experiment-artifacts\\final-lease-lifecycle-rerun\\run-a.db",
+  "increments": 5,
+  "jsonl": "experiment-artifacts\\final-lease-lifecycle-rerun\\run-a.jsonl",
+  "per_project": {
+    "sage": {
+      "accepted": 3,
+      "arm": "baseline",
+      "brief_bytes": 0,
+      "increments": 3,
+      "investigations_attempted": 1,
+      "investigations_blocked": 0,
+      "lease_used": 0,
+      "model_calls": 3,
+      "reattach_bytes": 12822,
+      "refusals": {},
+      "rejected": 0,
+      "run_id": "run-a",
+      "scope": "sage",
+      "tokens_in": 3204,
+      "tokens_out": 0,
+      "wall_clock_ms": 0
+    },
+    "seek": {
+      "accepted": 2,
+      "arm": "baseline",
+      "brief_bytes": 0,
+      "increments": 2,
+      "investigations_attempted": 1,
+      "investigations_blocked": 0,
+      "lease_used": 0,
+      "model_calls": 2,
+      "reattach_bytes": 4786,
+      "refusals": {},
+      "rejected": 0,
+      "run_id": "run-a",
+      "scope": "seek",
+      "tokens_in": 1196,
+      "tokens_out": 0,
+      "wall_clock_ms": 0
+    }
+  },
+  "programme": {
+    "accepted": 5,
+    "arm": "baseline",
+    "brief_bytes": 0,
+    "increments": 5,
+    "investigations_attempted": 2,
+    "investigations_blocked": 0,
+    "lease_used": 0,
+    "model_calls": 5,
+    "reattach_bytes": 17608,
+    "refusals": {},
+    "rejected": 0,
+    "run_id": "run-a",
+    "scope": "programme",
+    "tokens_in": 4400,
+    "tokens_out": 0,
+    "wall_clock_ms": 0
+  },
+  "projects": [
+    "sage",
+    "seek"
+  ],
+  "records_written": 5,
+  "run_id": "run-a",
+  "work_items": 5
+}

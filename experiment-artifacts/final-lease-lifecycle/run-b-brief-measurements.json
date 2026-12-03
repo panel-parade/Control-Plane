@@ -1,0 +1,38 @@
+{
+  "per_item": [
+    {
+      "brief_bytes": 1650,
+      "bundle_id": "614a2c3d3a659531c87a6e44be1e4f3a6dd2dd84225875ac7eb084393202b7cb",
+      "project_id": "sage",
+      "work_id": "sage-lease-grant-order"
+    },
+    {
+      "brief_bytes": 1677,
+      "bundle_id": "059872ac25d507c4f28606b7946880ba8c943cd46add4b4a5bb2954faa525a1a",
+      "project_id": "sage",
+      "work_id": "sage-reinvestigation-limit"
+    },
+    {
+      "brief_bytes": 708,
+      "bundle_id": "e73b991bfe38ea53df05a8458e8053392f056fe8d005efbdace5172eca5d60b9",
+      "project_id": "sage",
+      "work_id": "sage-slot-decision"
+    },
+    {
+      "brief_bytes": 885,
+      "bundle_id": "ef1361f2e0746c4f0cce93bfe3e948795dc9017eeb9e51bc3eabc29f7b83f9f4",
+      "project_id": "seek",
+      "work_id": "seek-cross-project-observations"
+    },
+    {
+      "brief_bytes": 1140,
+      "bundle_id": "77d3bd0bc78788a0dac55ff03fb4f3c568edd35e4cfe193e98db1c7f70fbc1d8",
+      "project_id": "seek",
+      "work_id": "seek-observation-duplicate-check"
+    }
+  ],
+  "run_id": "run-b",
+  "seeded_work_items": 5,
+  "token_measure": "unavailable",
+  "token_measure_note": "MADE reports no token fields; no provider key is configured."
+}

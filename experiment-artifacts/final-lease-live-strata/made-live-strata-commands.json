@@ -1,0 +1,59 @@
+[
+  {
+    "phase": "kill-after-request",
+    "argv": [
+      "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "tools.spike.driver",
+      "--brief",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-live-strata\\lease-request.json",
+      "--control-plane-lease",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-live-strata\\lease-request.json",
+      "--work-dir",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-live-strata-9c69ac248d9b47ceae7a41edabe664b2\\work",
+      "--workspace",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-live-strata-9c69ac248d9b47ceae7a41edabe664b2\\workspace",
+      "--provider",
+      "strata",
+      "--strata-model",
+      "qwen3.8-flash-next-iq3_xxs",
+      "--strata-base-url",
+      "http://127.0.0.1:18500/v1",
+      "--approve-edits",
+      "--kill-after-request"
+    ],
+    "environment": {
+      "MADE_STRATA_MODEL": "qwen3.8-flash-next-iq3_xxs",
+      "MADE_STRATA_BASE_URL": "http://127.0.0.1:18500/v1"
+    },
+    "exit_code": 9
+  },
+  {
+    "phase": "live-provider-and-resume",
+    "argv": [
+      "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "-m",
+      "tools.spike.driver",
+      "--brief",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-live-strata\\lease-request.json",
+      "--control-plane-lease",
+      "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\experiment-artifacts\\final-lease-live-strata\\lease-request.json",
+      "--work-dir",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-live-strata-9c69ac248d9b47ceae7a41edabe664b2\\work",
+      "--workspace",
+      "C:\\Users\\wildo\\AppData\\Local\\Temp\\made-live-strata-9c69ac248d9b47ceae7a41edabe664b2\\workspace",
+      "--provider",
+      "strata",
+      "--strata-model",
+      "qwen3.8-flash-next-iq3_xxs",
+      "--strata-base-url",
+      "http://127.0.0.1:18500/v1",
+      "--approve-edits"
+    ],
+    "environment": {
+      "MADE_STRATA_MODEL": "qwen3.8-flash-next-iq3_xxs",
+      "MADE_STRATA_BASE_URL": "http://127.0.0.1:18500/v1"
+    },
+    "exit_code": 2
+  }
+]

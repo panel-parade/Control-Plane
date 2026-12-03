@@ -1,0 +1,85 @@
+{
+  "brief_bundle_id": "4b1dc5a8282e4223952c786ed756b4188baa4139a328354e72b396a6e9f3f5ee",
+  "brief_sha256": "98491aced252311b7fb18160eb2b36dfc43954e3c61303528f4a379066806168",
+  "edits_applied": [],
+  "edits_rejected": [],
+  "handback": {
+    "lease_blocked": [],
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "lease_outcome": "parked",
+    "lease_status": null,
+    "queue_state": "failed"
+  },
+  "journal_events": [
+    "spike.brief.loaded",
+    "spike.lease.granted",
+    "spike.request.started",
+    "spike.brief.loaded",
+    "spike.lease.granted",
+    "spike.request.started",
+    "spike.envelope.recorded",
+    "spike.edits.applied",
+    "spike.verification",
+    "spike.handed_back"
+  ],
+  "keep_alive_seconds": 3396,
+  "lease_id": "lease-seek-observation-duplicate-check-1",
+  "lease_id_events": [
+    {
+      "event": "spike.lease.granted",
+      "lease_id": "lease-seek-observation-duplicate-check-1"
+    },
+    {
+      "event": "spike.request.started",
+      "lease_id": "lease-seek-observation-duplicate-check-1"
+    },
+    {
+      "event": "spike.lease.granted",
+      "lease_id": "lease-seek-observation-duplicate-check-1"
+    },
+    {
+      "event": "spike.request.started",
+      "lease_id": "lease-seek-observation-duplicate-check-1"
+    },
+    {
+      "event": "spike.envelope.recorded",
+      "lease_id": "lease-seek-observation-duplicate-check-1"
+    },
+    {
+      "event": "spike.handed_back",
+      "lease_id": "lease-seek-observation-duplicate-check-1"
+    }
+  ],
+  "lease_usage": {
+    "consumed": true,
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "usage": {
+      "model_calls": 1,
+      "wall_clock_ms": 19045
+    }
+  },
+  "project_id": "seek",
+  "provider_elapsed_ms": 19045,
+  "provider_error_code": "invalid_response",
+  "provider_execution": "provider",
+  "provider_id": "strata",
+  "provider_outcome": "failed",
+  "request_id": "req-seek-seek-observation-duplicate-check",
+  "resumed": true,
+  "slot_competition": {
+    "active_lease_id": "lease-seek-observation-duplicate-check-1",
+    "contender_blocked_while_active": true,
+    "contender_brief_sha256": "bf0605dc79b2513e583e3944d7156a5ce2edaabfa7e8fde5424e6e778f7032a9",
+    "contender_ready_after_release": true,
+    "contender_work_id": "synthetic-third-slot-competition",
+    "projects": [
+      "seek",
+      "synthetic-third"
+    ]
+  },
+  "verification": {
+    "detail": "outcome failed",
+    "verified": false
+  },
+  "work_id": "seek-observation-duplicate-check"
+}
