@@ -117,6 +117,11 @@
       "sha256": "8a74f6c22014c527687dae6b8cd51eead2736602eeea7d14a5b6bf2b9cba4f92"
     },
     {
+      "path": "retry-01/MANIFEST.json",
+      "byte_size": 2160,
+      "sha256": "ba46e005c78934b29453cf231b40af252706601558f8d8d028746f719afacba6"
+    },
+    {
       "path": "retry-01/cp-brief.json",
       "byte_size": 1501,
       "sha256": "4bb4f1580b4917026ba4fae46622920926ac6821872dd07086c8fb3b099efa24"
@@ -125,6 +130,21 @@
       "path": "retry-01/lease-grant.json",
       "byte_size": 414,
       "sha256": "c6ce75956cfdf965176b4981e5e30899ed3cfeda767a44841a303d20a001dd50"
+    },
+    {
+      "path": "retry-01/made-evidence/made-handback.json",
+      "byte_size": 449,
+      "sha256": "ba05cfccf74e5898ec7678ef8e145fff1be44d50473dfdb760b9c52883030a94"
+    },
+    {
+      "path": "retry-01/made-evidence/made-input.json",
+      "byte_size": 2179,
+      "sha256": "df088cd74b9800ccb4c1aba5f4f368faad1c1cf593896b7420e35f865728170d"
+    },
+    {
+      "path": "retry-01/made-evidence/readiness-blocker.json",
+      "byte_size": 1497,
+      "sha256": "c7d7e2645bca16a120d29ae0c67f1ac7beafda290434b3d3e3069ef98b3859f2"
     },
     {
       "path": "retry-01/made-input.json",
@@ -137,14 +157,34 @@
       "sha256": "ba8313c65dd816a09a58d4a491918a89dd6264714cb15012b5cbf21b022e1d14"
     },
     {
+      "path": "retry-01/registry-after-writeback.db",
+      "byte_size": 163840,
+      "sha256": "60f4646e606ee1416c8dd9c0d1dcf7efa804cdba9e926bdd60f8aca721eef13c"
+    },
+    {
       "path": "retry-01/registry-before-retry.db",
       "byte_size": 163840,
       "sha256": "e64d55790efae098c45500a82840fe6a435a0bdaed32dbbcfafac26c5763caa1"
     },
     {
+      "path": "retry-01/registry-before-writeback.db",
+      "byte_size": 163840,
+      "sha256": "3ac14f7962b90ceb3ca68f9f078a8dbab2714fee41e84ae1ec6adc53f732b68e"
+    },
+    {
+      "path": "retry-01/retry-result.md",
+      "byte_size": 1873,
+      "sha256": "376fa0d80c664f2f0e4379d64a913986e8490e612d9d44c94bc6301810d3b61f"
+    },
+    {
       "path": "retry-01/transaction-record.json",
       "byte_size": 9543,
       "sha256": "9d438d3f95893c5eb3223cd4ee427727c70f4fce4b992034db0992eaffbb758c"
+    },
+    {
+      "path": "retry-01/writeback-result.json",
+      "byte_size": 7097,
+      "sha256": "3accdd791c0aa3273b0d11d67063d0170bd5bbcf48aa86ab81e2d2c09d297827"
     },
     {
       "path": "transaction-sequence.mmd",

@@ -1,0 +1,33 @@
+{
+  "source_cp_commit": "d9772f4888abb2a0699f062dc75966481022ce53",
+  "source_file": "experiment-artifacts/control-plane-authorised-transaction/retry-01/made-input.json",
+  "source_file_sha256": "df088cd74b9800ccb4c1aba5f4f368faad1c1cf593896b7420e35f865728170d",
+  "source_file_bytes": 2179,
+  "source_sha256_verified_from_cp_commit": true,
+  "brief_bundle_id": "4bb4f1580b4917026ba4fae46622920926ac6821872dd07086c8fb3b099efa24",
+  "brief_byte_count": 1501,
+  "canonical_bundle_id_verified": true,
+  "canonical_byte_count_verified": true,
+  "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-1-1",
+  "lease_deadline": "2026-12-04T16:50:45.339175+00:00",
+  "endpoint": "http://127.0.0.1:18500/v1",
+  "model_id": "qwen3.8-flash-next-iq3_xxs",
+  "api_key_configured": false,
+  "probes": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18500/v1/models",
+      "http_status": 401,
+      "response_body": "{\"error\": {\"type\": \"authentication_error\", \"message\": \"missing or wrong API key\"}}"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:18500/api/ps",
+      "http_status": 404,
+      "response_body": "{\"error\": {\"message\": \"not found\"}}"
+    }
+  ],
+  "ready": false,
+  "provider_invocations": 0,
+  "reason": "The OpenAI-compatible endpoint requires a missing or invalid API key, and the loaded-model probe endpoint is not found; IQ3_XXS readiness could not be confirmed. Per instruction, no provider call, retry, or polling was performed."
+}
