@@ -187,6 +187,41 @@
       "sha256": "3accdd791c0aa3273b0d11d67063d0170bd5bbcf48aa86ab81e2d2c09d297827"
     },
     {
+      "path": "retry-02/MANIFEST.json",
+      "byte_size": 997,
+      "sha256": "ac9822551cfbbe6e658de0e6080cff4ae11d8fcc0734c691ae3f998f40a5a408"
+    },
+    {
+      "path": "retry-02/cp-brief.json",
+      "byte_size": 1501,
+      "sha256": "f39188e43dfbec0bea419ad1e3b1dd2389f59e0aa5d1f4e4c940a519be65d8f3"
+    },
+    {
+      "path": "retry-02/lease-grant.json",
+      "byte_size": 414,
+      "sha256": "9266fa72bd17f4cb7036394a8e3e3971fff81fc912ebed6f4ae879ba8d82be0c"
+    },
+    {
+      "path": "retry-02/made-input.json",
+      "byte_size": 2179,
+      "sha256": "6beb5d6114fa48d601748c773b0496c93e5c61dd5150b3cde7f73bf65db4ae27"
+    },
+    {
+      "path": "retry-02/registry-after-grant.db",
+      "byte_size": 163840,
+      "sha256": "5bf34d854e09b7b2af25cac0fc77abc29ffd98a42206c1078a7275ea2107a1c0"
+    },
+    {
+      "path": "retry-02/registry-before-expiry.db",
+      "byte_size": 163840,
+      "sha256": "60f4646e606ee1416c8dd9c0d1dcf7efa804cdba9e926bdd60f8aca721eef13c"
+    },
+    {
+      "path": "retry-02/transaction-record.json",
+      "byte_size": 8661,
+      "sha256": "fb2116626fc5fbe5e713c0492c9656aa4654f6b222ce5441913ab618927dd611"
+    },
+    {
       "path": "transaction-sequence.mmd",
       "byte_size": 919,
       "sha256": "fb385fc18cb9bd1d7a66d9f9f5f40011b7b364fa6f36c8f1413b7a29addb7168"

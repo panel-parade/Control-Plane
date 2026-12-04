@@ -1,0 +1,14 @@
+{
+  "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1",
+  "project_id": "made-runtime",
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+  "provider_id": "strata",
+  "budget_calls": 6,
+  "budget_ms": 600000,
+  "used_calls": 0,
+  "used_ms": 0,
+  "granted_at": "2026-12-04T16:51:08.281087+00:00",
+  "deadline": "2026-12-04T17:01:08.281087+00:00",
+  "released_at": null,
+  "outcome": null
+}
