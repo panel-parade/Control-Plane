@@ -1,0 +1,28 @@
+{
+  "attempt_commit": "5fee97c1c876b3144b49fd89f6f7520318c9ea7b",
+  "checked_source_repository": "panel-parade/MADE-runtime",
+  "expected_locator_sha256": "6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+  "finding": "The locator path was stale relative to the exact retry-5 execution tree: runtime/coding_provider_v1.py is absent there, provider_bridge/coding_provider.py exists, and commit 83fdee7af121ea7ee458ddc6baf15027d32e6c30 deletes the runtime path. However, the declared SHA-256 does not match the file in the deletion commit's parent or the other locally reachable historical version. The path staleness is verified; the declared hash's provenance is not established by these trees.",
+  "historical_commit": "83fdee7af121ea7ee458ddc6baf15027d32e6c30",
+  "historical_hash_matches_expected": false,
+  "historical_versions_checked": [
+    {
+      "commit": "29e6ac0621a615752ebe74c111adf23bb693328d",
+      "byte_size": 22187,
+      "sha256": "dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313",
+      "expected_hash_match": false
+    },
+    {
+      "commit": "cc0814c4be187fb7ca401f387419909d8472b8b7",
+      "byte_size": 21515,
+      "sha256": "295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56",
+      "expected_hash_match": false
+    }
+  ],
+  "provider_bridge_alternative_exists_at_attempt_commit": true,
+  "provider_bridge_exists_at_attempt_commit": true,
+  "runtime_locator_exists_at_83fdee_commit": false,
+  "runtime_locator_exists_at_attempt_commit": false,
+  "runtime_locator_exists_in_parent_of_83fdee": true,
+  "runtime_locator_sha256_in_parent_of_83fdee": "dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313"
+}

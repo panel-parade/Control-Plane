@@ -1,0 +1,66 @@
+{
+  "base_url": "http://127.0.0.1:47831/v1",
+  "base_url_source": "Intent Owner supplied and coordinator verified",
+  "brief_digest": "3250507a88e67e13b86bd00aec3ac9bb0c6ff82a026baa7f03f00d4dee90c3ac",
+  "bundle_id": "4e4cfa06774e14290bdf04ba87adf7c53cf4ae81a8e09457a4566ec1a2f667ca",
+  "canonical_bytes": 1847,
+  "conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker",
+    "encode-open_exceptions-objects-to-canonical-json"
+  ],
+  "evidence": {
+    "actual_sha256": null,
+    "expected_sha256": "6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+    "in_scope": true,
+    "line_end": 109,
+    "line_start": 100,
+    "matches_expected_sha256": false,
+    "path": "runtime/coding_provider_v1.py",
+    "why": "TRANSITION attached runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1 at seq 1",
+    "workspace_file_exists": false
+  },
+  "readiness_get": {
+    "http_status": 200,
+    "model_id": "iq3_xxs",
+    "model_record": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "context_length": 131072,
+      "id": "iq3_xxs",
+      "meta": {
+        "aliases": [
+          "iq3_xxs"
+        ],
+        "gpus": [
+          0
+        ],
+        "instanceId": "b23d112e-da18-4fcd-9c69-3dad5365d37a",
+        "label": "Qwen3.8-Flash-Next IQ3_XXS",
+        "n_ctx": 131072
+      },
+      "object": "model",
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      }
+    },
+    "model_status": "loaded",
+    "ready": true,
+    "url": "http://127.0.0.1:47831/v1/models"
+  },
+  "source_bytes": 2556,
+  "source_cp_commit": "244230a0787aedff8f4a5524a2572ce51824fab9",
+  "source_file": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/made-input.json",
+  "source_sha256": "5561feeae337f5ddbee0834cc5a8ee7d58dd12798738acf7896ba4af1b593e71",
+  "timeout_ms": 120000
+}

@@ -135,8 +135,9 @@ populated through `ProjectRegistry.register` and `Register.create`. No prior
 experiment database or seed fixture was reused. The full declaration and
 absolute database path are in `PROVISIONING.md`; the exact registered state and
 CP diagnostic brief are in `registry-snapshot.json` and `brief-candidate.json`.
-No source, schema, test, ADR, MADE workspace, or database state was changed for
-this report.
+At the time of this original diagnostic report, no source, schema, test, ADR,
+MADE workspace, or registry state was changed. Later authorized registry
+transitions are documented below and preserved in before/after snapshots.
 
 ## Post-report authorized remediation
 
@@ -169,4 +170,38 @@ one `PROGRESS_GAP`. `BriefCompiler._open_exceptions()` emits one `{kind,
 age_min}` object per open ledger record without a work ID, so the three
 long-term-block entries are indistinguishable. This is recorded as a
 projection-fidelity observation only; neither the compiler nor the ledger was
-changed. No MADE handoff or provider request has occurred.
+changed.
+
+The Intent Owner dispatched retry-5 to MADE. MADE verified the exact payload,
+confirmed the loaded `iq3_xxs` model, and made one real Strata invocation at
+the explicit 120,000-ms request timeout at `http://127.0.0.1:47831/v1`. The
+provider returned HTTP 200 with outcome `generated` and proposed one edit.
+MADE did not apply it because the
+brief's `runtime/coding_provider_v1.py` evidence path was absent from its
+workspace and the declared SHA-256 could not be verified; the edit therefore
+was not evidence-justified. CP verification then failed (exit 1,
+`AssertionError`), and `README_runtime.md` remained at digest
+`6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb`. This is
+a downstream evidence-locator blockage, not a provider failure.
+
+CP wrote the handback to the same registry: accrued 1 call / 17,100 ms,
+transitioned retry-5 from Active to Blocked with the exact locator and
+verification reason, then explicitly released
+`lease-made-runtime-cp-authorized-doc-path-retry-5-1` as `blocked` at
+`2026-12-04T17:40:25.324746+00:00`. Final lease usage is 1 call / 17,100 ms;
+the project totals are 3 calls / 33,318 ms, and there is no active lease.
+No retry-6 was created and CP made no provider request. The copied MADE
+evidence includes the 10-entry source manifest; every entry was verified
+against its committed Git blob and is preserved under `retry-05/made-evidence/`.
+
+The locator path is verified stale relative to the execution tree: it is
+absent at MADE commit `5fee97c1c876b3144b49fd89f6f7520318c9ea7b`, where
+`provider_bridge/coding_provider.py` exists, and was deleted at commit
+`83fdee7af121ea7ee458ddc6baf15027d32e6c30`. However, the expected
+`6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1` hash
+matches neither locally reachable historical version of the runtime file
+(the parent version hashes to `dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313`,
+and the earlier version to
+`295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56`). Thus
+the path's staleness is established; its exact hash provenance remains
+unresolved. Details are in `retry-05/provider-locator-provenance.json`.

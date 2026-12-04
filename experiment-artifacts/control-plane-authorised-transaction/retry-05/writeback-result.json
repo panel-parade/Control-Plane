@@ -1,0 +1,128 @@
+{
+  "active_lease_after": null,
+  "audit_entries": [
+    {
+      "actor": "control-plane",
+      "audit_id": 15,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T17:31:22.937962+00:00"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 16,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T17:31:22.940392+00:00"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 17,
+      "event_type": "TRANSITION",
+      "new_state": "Blocked",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T17:40:25.324746+00:00"
+    }
+  ],
+  "block_reason": "MADE provider outcome=generated with one proposed README_runtime.md edit, but MADE did not apply it because the CP-supplied workspace-relative evidence path runtime/coding_provider_v1.py was absent from the provider workspace and the expected SHA-256 6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1 could not be verified; the generated edit was not evidence-justified. CP verification then failed with exit code 1 (AssertionError); target digest remained 6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb.",
+  "completion_status": "blocked",
+  "edit_applied": false,
+  "edit_proposed": true,
+  "evidence_refs": [
+    {
+      "audit_id": 16,
+      "evidence_id": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+      "seq": 1
+    }
+  ],
+  "lease_final_state": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T17:51:54.299221+00:00",
+    "granted_at": "2026-12-04T17:31:54.299221+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+    "outcome": "blocked",
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T17:40:25.324746+00:00",
+    "used_calls": 1,
+    "used_ms": 17100,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+  "lease_release": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T17:51:54.299221+00:00",
+    "granted_at": "2026-12-04T17:31:54.299221+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+    "outcome": "blocked",
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T17:40:25.324746+00:00",
+    "used_calls": 1,
+    "used_ms": 17100,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "project_budget_after": {
+    "reasoning_budget_calls": 3,
+    "reasoning_budget_ms": 33318
+  },
+  "provider_http_status": 200,
+  "provider_invocations": 1,
+  "provider_outcome": "generated",
+  "provider_request_timeout_ms": 120000,
+  "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "state_transition": {
+    "accepted": true,
+    "audit_id": 17,
+    "detail": null,
+    "new_state": "Blocked",
+    "reason_code": null,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "target_path": "README_runtime.md",
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-5",
+  "usage_accrual": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T17:51:54.299221+00:00",
+    "granted_at": "2026-12-04T17:31:54.299221+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 1,
+    "used_ms": 17100,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "used_calls": 1,
+  "used_ms": 17100,
+  "used_ms_measurement_source": "MADE retry-5 execution-evidence.json provider_elapsed_ms=17100; one real provider invocation",
+  "verification_command_returncode": 1,
+  "verification_outcome": false,
+  "verification_stderr": "AssertionError",
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-5",
+  "work_item_final_state": {
+    "assigned_to": "made-coding-provider",
+    "block_reason": "MADE provider outcome=generated with one proposed README_runtime.md edit, but MADE did not apply it because the CP-supplied workspace-relative evidence path runtime/coding_provider_v1.py was absent from the provider workspace and the expected SHA-256 6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1 could not be verified; the generated edit was not evidence-justified. CP verification then failed with exit code 1 (AssertionError); target digest remained 6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb.",
+    "created_ts": "2026-12-04T17:31:22.937962+00:00",
+    "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+    "estimated_cost_ms": 600000,
+    "evidence_refs": [
+      "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+    ],
+    "item_type": "Execution",
+    "last_update_ts": "2026-12-04T17:40:25.324746+00:00",
+    "project_id": "made-runtime",
+    "reasoning_class": "large",
+    "required": true,
+    "state": "Blocked",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5",
+    "work_type": "document"
+  },
+  "writeback_recorded_at": "2026-12-04T17:40:25.324746+00:00"
+}
