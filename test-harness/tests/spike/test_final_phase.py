@@ -8,12 +8,17 @@ import pytest
 
 from schema.db import open_programme_db
 from spike.final_phase import (
+    RETRY_WORK_ID,
     TARGET_TEXT,
     WORK_ID,
     complete,
     made_input_digest,
     prepare,
+    prepare_followup,
 )
+from services.leases import ReasoningLeases
+from services.programme import ProgrammeState
+from services.projects import ProjectRegistry
 
 TARGET_PATH = "docs/milestone-3-5b-scope-proof.txt"
 
@@ -58,9 +63,10 @@ def _made_outputs(artifacts, handback, *, consumed=True, provider_result=None):
 def _handback(
     prepared, *, status="completed", verification=True, digest=None, used_calls=1
 ):
+    work_id = prepared.get("work_id", WORK_ID)
     return {
-        "transaction_id": WORK_ID,
-        "work_id": WORK_ID,
+        "transaction_id": work_id,
+        "work_id": work_id,
         "lease_id": prepared["lease_id"],
         "completion_status": status,
         "verification_outcome": verification,
@@ -203,6 +209,85 @@ def test_complete_rejects_changed_registered_evidence_anchor(tmp_path):
 
     with pytest.raises(ValueError, match="registered evidence anchor changed"):
         complete(artifacts, stdout_path, handback_path, workspace_access_root=workspace)
+
+
+def test_prepare_followup_registers_new_work_in_same_database_with_fresh_evidence(tmp_path):
+    workspace = _workspace(tmp_path)
+    original_artifacts = tmp_path / "original"
+    original = _prepare(original_artifacts, workspace, datetime.now(timezone.utc))
+    database_path = Path(original["db_path"])
+    conn = open_programme_db(str(database_path))
+    try:
+        leases = ReasoningLeases(conn, ProjectRegistry(conn), ProgrammeState(conn))
+        leases.release(original["lease_id"], "blocked")
+    finally:
+        conn.close()
+
+    followup_artifacts = tmp_path / "followup"
+    result = prepare_followup(
+        followup_artifacts,
+        database_path,
+        provider_workspace_root=str(workspace),
+        workspace_access_root=workspace,
+        target_path=TARGET_PATH,
+    )
+
+    assert result["db_path"] == str(database_path)
+    assert result["lease_id"].endswith("-1")
+    assert result["restart_resumed_same_lease"] is True
+    payload = json.loads((followup_artifacts / "made-input.json").read_text())
+    assert payload["lease"]["work_id"] == RETRY_WORK_ID
+    assert payload["lease"]["budget_ms"] == 1_800_000
+    assert payload["authorised_scope"]["target_paths"] == [TARGET_PATH]
+    assert payload["authorised_scope"]["workspace_root"] == str(workspace)
+    conn = open_programme_db(str(database_path))
+    try:
+        history = {
+            row["work_id"]: row["outcome"]
+            for row in conn.execute(
+                "SELECT work_id, outcome FROM reasoning_leases ORDER BY granted_at"
+            )
+        }
+        assert history[WORK_ID] == "blocked"
+        assert history[RETRY_WORK_ID] is None
+        evidence = conn.execute(
+            "SELECT evidence_id FROM evidence_refs WHERE work_id = ?",
+            (RETRY_WORK_ID,),
+        ).fetchone()
+        assert evidence is not None
+        assert evidence["evidence_id"] == result["evidence_locator"]
+    finally:
+        conn.close()
+    stdout_path = followup_artifacts / "made-stdout-source.json"
+    stdout_path.write_text(json.dumps({
+        "error": "DispatchAuthorizationError",
+        "detail": "authorised workspace root cannot be resolved",
+    }), encoding="utf-8")
+    handback = _handback(
+        result, status="blocked", verification=False, used_calls=0
+    )
+    handback["resulting_digest"] = None
+    handback_path = followup_artifacts / "made-handback-source.json"
+    handback_path.write_text(json.dumps(handback), encoding="utf-8")
+    writeback = complete(
+        followup_artifacts,
+        stdout_path,
+        handback_path,
+        workspace_access_root=workspace,
+        database_path=database_path,
+    )
+    assert writeback["lease_release"]["outcome"] == "blocked"
+    conn = open_programme_db(str(database_path))
+    try:
+        history = {
+            row["work_id"]: row["outcome"]
+            for row in conn.execute(
+                "SELECT work_id, outcome FROM reasoning_leases ORDER BY granted_at"
+            )
+        }
+        assert history == {WORK_ID: "blocked", RETRY_WORK_ID: "blocked"}
+    finally:
+        conn.close()
 
 
 def test_complete_closes_explicit_made_rejection_without_usage(tmp_path):

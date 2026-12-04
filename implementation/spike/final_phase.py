@@ -41,9 +41,11 @@ WORKER_ID = "made-runtime"
 TARGET_TEXT = b"Milestone 3.5b scoped dispatch verified.\n"
 LEASE_BUDGET_CALLS = 6
 LEASE_BUDGET_MS = 1_200_000
+RETRY_LEASE_BUDGET_MS = 1_800_000
 PROVIDER_TIMEOUT_MS = 120_000
 PROVIDER_BASE_URL = "http://127.0.0.1:47831/v1"
 EVIDENCE_ANCHOR = "README.md"
+RETRY_WORK_ID = "seek-milestone-35b-scope-proof-02"
 _TARGET_TOKEN = re.compile(r"`([^`]+)`")
 _TARGET_ACTION = re.compile(r"\b(?:create|edit|modify|update|write)\s+(?:only\s+)?$", re.I)
 
@@ -410,9 +412,173 @@ def prepare(
         "made_input_path": str(artifacts_dir / "made-input.json"),
         "made_input_digest": payload_digest,
         "lease_id": lease.lease_id,
+        "work_id": WORK_ID,
         "brief_bundle_id": brief.bundle_id,
         "workspace_root": canonical_root,
         "target_paths": normalized_targets,
+        "restart_resumed_same_lease": True,
+    }
+
+
+def prepare_followup(
+    artifacts_dir: Path,
+    database_path: Path,
+    *,
+    provider_workspace_root: str,
+    workspace_access_root: Path,
+    target_path: str,
+    as_of: Optional[datetime] = None,
+) -> dict:
+    """Register a distinct work item and grant it in the existing lifecycle database."""
+    artifacts_dir = Path(artifacts_dir)
+    artifacts_dir.mkdir(parents=True, exist_ok=True)
+    database_path = Path(database_path)
+    if not database_path.is_file():
+        raise FileNotFoundError(f"existing lifecycle database not found: {database_path}")
+    if any((artifacts_dir / name).exists() for name in (
+        "made-input.json", "dispatch.json", "lifecycle.jsonl"
+    )):
+        raise FileExistsError(f"refusing to overwrite follow-up evidence: {artifacts_dir}")
+
+    canonical_root = _canonical_workspace_root(provider_workspace_root)
+    access_root = _workspace_access_root(canonical_root, workspace_access_root)
+    normalized_targets = _declared_target_paths(_done_criterion(target_path))
+    if normalized_targets != [target_path]:
+        raise ValueError("target_path must already be normalized")
+    target_file = _workspace_file(access_root, target_path, must_exist=False)
+    if target_file.exists():
+        raise FileExistsError(f"refusing to overwrite provider target: {target_path}")
+    anchor_file = _workspace_file(access_root, EVIDENCE_ANCHOR, must_exist=True)
+    anchor_bytes = anchor_file.read_bytes()
+    if not anchor_bytes:
+        raise ValueError("evidence anchor is empty")
+    anchor_digest = hashlib.sha256(anchor_bytes).hexdigest()
+    anchor_lines = len(anchor_bytes.splitlines())
+    if not anchor_lines:
+        raise ValueError("evidence anchor has no lines")
+    evidence_locator = (
+        f"{EVIDENCE_ANCHOR}#L1-L{anchor_lines}@sha256:{anchor_digest}"
+    )
+    now = as_of or datetime.now(timezone.utc)
+    criterion = _done_criterion(target_path)
+
+    conn = open_programme_db(str(database_path))
+    try:
+        projects = ProjectRegistry(conn)
+        project = projects.get(PROJECT_ID)
+        if project is None or project.repo_path != canonical_root:
+            raise ValueError("follow-up workspace must match the registered project path")
+        programme = ProgrammeState(conn)
+        leases = ReasoningLeases(conn, projects, programme)
+        register = Register(conn)
+        if register.get(RETRY_WORK_ID) is not None:
+            raise ValueError(f"follow-up work item already exists: {RETRY_WORK_ID}")
+        register.create(
+            RETRY_WORK_ID,
+            PROJECT_ID,
+            criterion,
+            "control-plane-milestone-3-5b",
+            assigned_to=WORKER_ID,
+            item_type="Execution",
+            work_type="document",
+            reasoning_class="large",
+            estimated_cost_ms=RETRY_LEASE_BUDGET_MS,
+        )
+        activated = StateMachine(conn).transition(
+            RETRY_WORK_ID,
+            "Active",
+            Actor(WORKER_ID, "worker"),
+            [evidence_locator],
+        )
+        if not activated.accepted:
+            raise RuntimeError(f"could not activate follow-up scoped work item: {activated}")
+        lease = leases.grant(
+            provider_id=PROVIDER_ID,
+            as_of=now,
+            budget_calls=LEASE_BUDGET_CALLS,
+            budget_ms=RETRY_LEASE_BUDGET_MS,
+        )
+        if lease.project_id != PROJECT_ID or lease.work_id != RETRY_WORK_ID:
+            raise AssertionError("the follow-up scoped work item did not receive the CP lease")
+        brief = BriefCompiler(conn, programme).compile(PROJECT_ID, RETRY_WORK_ID, as_of=now)
+        payload = build_made_input(conn, lease, brief)
+        payload_path = artifacts_dir / "made-input.json"
+        _write_json(payload_path, payload)
+        payload_digest = made_input_digest(payload)
+        payload_bytes = payload_path.read_bytes()
+        dispatch = {
+            "made_input_path": payload_path.name,
+            "made_input_digest": payload_digest,
+            "made_input_file_bytes": len(payload_bytes),
+            "made_input_file_sha256": hashlib.sha256(payload_bytes).hexdigest(),
+            "workspace_root": payload["authorised_scope"]["workspace_root"],
+            "target_paths": payload["authorised_scope"]["target_paths"],
+            "lease_id": lease.lease_id,
+            "brief_bundle_id": brief.bundle_id,
+            "evidence_anchor": {
+                "locator": evidence_locator,
+                "bytes": len(anchor_bytes),
+                "sha256": anchor_digest,
+                "line_count": anchor_lines,
+                "t1_audit_id": activated.audit_id,
+            },
+            "workspace_mapping_verified": True,
+            "target_existed_at_prepare": False,
+            "target_parent_existed_at_prepare": target_file.parent.is_dir(),
+            "provider_base_url": PROVIDER_BASE_URL,
+            "timeout_ms": PROVIDER_TIMEOUT_MS,
+            "project_attested_at": project.last_attested_at,
+            "prepared_at": now.isoformat(),
+            "prior_blocked_work_id": WORK_ID,
+        }
+        _write_json(artifacts_dir / "dispatch.json", dispatch)
+        _append_event(artifacts_dir / "lifecycle.jsonl", {
+            "event": "followup_candidate_registered_and_lease_granted",
+            "at": now.isoformat(),
+            "work_id": RETRY_WORK_ID,
+            "prior_blocked_work_id": WORK_ID,
+            "lease": asdict(lease),
+            "evidence_locator": evidence_locator,
+            "t1_audit_id": activated.audit_id,
+            "made_input_digest": payload_digest,
+        })
+    finally:
+        conn.close()
+
+    restarted = open_programme_db(str(database_path))
+    try:
+        programme, leases = _new_services(restarted)
+        resumed = leases.active()
+        if resumed is None or asdict(resumed) != asdict(lease):
+            raise AssertionError("the follow-up CP lease did not survive the restart")
+        resumed_brief = BriefCompiler(restarted, programme).compile(
+            resumed.project_id, resumed.work_id, as_of=resumed.granted_at
+        )
+        resumed_payload = build_made_input(restarted, resumed, resumed_brief)
+        if (resumed_brief.bundle_id != brief.bundle_id
+                or made_input_digest(resumed_payload) != payload_digest):
+            raise AssertionError("the follow-up scoped payload changed across restart")
+        _append_event(artifacts_dir / "lifecycle.jsonl", {
+            "event": "restart_resumed_same_followup_lease_and_payload",
+            "at": datetime.now(timezone.utc).isoformat(),
+            "lease_id": resumed.lease_id,
+            "brief_bundle_id": resumed_brief.bundle_id,
+            "made_input_digest": payload_digest,
+        })
+    finally:
+        restarted.close()
+
+    return {
+        "db_path": str(database_path),
+        "made_input_path": str(payload_path),
+        "made_input_digest": payload_digest,
+        "lease_id": lease.lease_id,
+        "work_id": RETRY_WORK_ID,
+        "brief_bundle_id": brief.bundle_id,
+        "workspace_root": canonical_root,
+        "target_paths": normalized_targets,
+        "evidence_locator": evidence_locator,
+        "t1_audit_id": activated.audit_id,
         "restart_resumed_same_lease": True,
     }
 
@@ -457,14 +623,15 @@ def complete(
     handback_path: Path,
     *,
     workspace_access_root: Path,
+    database_path: Optional[Path] = None,
 ) -> dict:
     """Verify MADE's scoped result, write it back through CP, accrue usage, and close the lease."""
     artifacts_dir = Path(artifacts_dir)
-    db_path = artifacts_dir / "lifecycle.db"
+    db_path = Path(database_path) if database_path is not None else artifacts_dir / "lifecycle.db"
     payload_path = artifacts_dir / "made-input.json"
     dispatch_path = artifacts_dir / "dispatch.json"
     if not all(path.is_file() for path in (db_path, payload_path, dispatch_path)):
-        raise FileNotFoundError("prepare must create lifecycle.db, made-input.json, and dispatch.json")
+        raise FileNotFoundError("lifecycle database, made-input.json, and dispatch.json are required")
 
     raw_stdout = Path(made_stdout_path).read_text(encoding="utf-8")
     raw_handback = Path(handback_path).read_text(encoding="utf-8")
@@ -711,10 +878,17 @@ def main(argv: Optional[list[str]] = None) -> int:
     prepare_parser.add_argument("--provider-workspace-root", required=True)
     prepare_parser.add_argument("--workspace-access-root", type=Path, required=True)
     prepare_parser.add_argument("--target-path", required=True)
+    followup_parser = subparsers.add_parser("prepare-followup")
+    followup_parser.add_argument("--artifacts-dir", type=Path, required=True)
+    followup_parser.add_argument("--database-path", type=Path, required=True)
+    followup_parser.add_argument("--provider-workspace-root", required=True)
+    followup_parser.add_argument("--workspace-access-root", type=Path, required=True)
+    followup_parser.add_argument("--target-path", required=True)
     complete_parser = subparsers.add_parser("complete")
     complete_parser.add_argument(
         "--artifacts-dir", type=Path, default=Path("experiment-artifacts/final-lease-lifecycle")
     )
+    complete_parser.add_argument("--database-path", type=Path)
     complete_parser.add_argument("--made-stdout", type=Path, required=True)
     complete_parser.add_argument("--handback", type=Path, required=True)
     complete_parser.add_argument("--workspace-access-root", type=Path, required=True)
@@ -726,12 +900,21 @@ def main(argv: Optional[list[str]] = None) -> int:
             workspace_access_root=args.workspace_access_root,
             target_path=args.target_path,
         )
+    elif args.command == "prepare-followup":
+        result = prepare_followup(
+            args.artifacts_dir,
+            args.database_path,
+            provider_workspace_root=args.provider_workspace_root,
+            workspace_access_root=args.workspace_access_root,
+            target_path=args.target_path,
+        )
     else:
         result = complete(
             args.artifacts_dir,
             args.made_stdout,
             args.handback,
             workspace_access_root=args.workspace_access_root,
+            database_path=args.database_path,
         )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
