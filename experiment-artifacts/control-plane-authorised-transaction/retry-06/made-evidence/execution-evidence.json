@@ -1,0 +1,91 @@
+{
+  "application": {
+    "applied": [
+      {
+        "after_sha256": "c31baddb19dfe8317089de348118e436f06f6de399a885a7fc97848c0922c7a5",
+        "backup_path": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\MADE-runtime\\panel-parade-automatic-adventure\\experiment-artifacts\\control-plane-authorised-transaction\\retry-06\\backups\\lease-made-runtime-cp-authorized-doc-path-retry-6-1-README_runtime.md",
+        "before_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "changed": true,
+        "path": "README_runtime.md"
+      }
+    ],
+    "rejected": []
+  },
+  "apply_blocker": null,
+  "before_target_sha256": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker",
+    "encode-open_exceptions-objects-to-canonical-json"
+  ],
+  "brief_digest": "f717b612f051d004073f39f42a94b1f169492ca8d06bc4091a4d1084f461f5a0",
+  "bundle_id": "ccb77c75dbaae1e455a4150c28b8f0d42cae8ab28eb7e1a4acec5f1a682231c0",
+  "canonical_byte_count": 1939,
+  "cp_source_commit": "cd7806c8dbb3634b5cb2a6b7bc729f67ae525532",
+  "cp_source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-input.json",
+  "cp_wrapper_bytes": 2660,
+  "cp_wrapper_sha256": "793bd6d023fcfd28f54e317f03457f956f39f1efd1649f9b01fb7d5ab0cd5a5c",
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "endpoint_source": "Intent Owner supplied and verified by coordinator",
+  "evidence_path": "provider_bridge/cp_brief_translator.py",
+  "evidence_sha256": "da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+  "evidence_verified": true,
+  "handback": {
+    "completion_status": "completed",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-6-1",
+    "resulting_digest": "3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+    "target_path": "README_runtime.md",
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-6",
+    "used_calls": 1,
+    "verification_outcome": true,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T19:40:52.172003+00:00",
+    "granted_at": "2026-12-04T19:20:52.172003+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-6-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "model_id": "iq3_xxs",
+  "model_status": "loaded",
+  "open_exceptions": [
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}",
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}",
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}",
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}",
+    "{\"age_min\":0,\"kind\":\"PROGRESS_GAP\"}",
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}"
+  ],
+  "provider_elapsed_ms": 18901,
+  "provider_error_code": null,
+  "provider_exception": null,
+  "provider_http_status": 200,
+  "provider_invocations": 1,
+  "provider_outcome": "generated",
+  "provider_started_at": "2026-12-04T19:22:54.634283+00:00",
+  "provider_summary": "Added README_runtime.md documentation stating that coding-provider evidence paths are resolved relative to the provider workspace root, satisfying the done criterion.",
+  "readiness_http_status": 200,
+  "request_brief_sha256": "f717b612f051d004073f39f42a94b1f169492ca8d06bc4091a4d1084f461f5a0",
+  "request_id": "req-made-runtime-made-runtime-cp-authorized-doc-path-retry-6",
+  "request_sha256": "492c6003ca20879e82b2514d0ce6cbd71857079e31f7f760915ab60138b8db59",
+  "timeout_ms": 120000,
+  "verification": {
+    "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+    "expected": "exit code 0",
+    "returncode": 0,
+    "status": "passed",
+    "stderr": "",
+    "stdout": "",
+    "verified": true
+  }
+}

@@ -250,3 +250,30 @@ the grant time and created the lease-wrapped payload:
 with 1,939 canonical bytes; the complete wrapper is 2,660 bytes on disk.
 Provider request timeout is explicitly recorded as 120,000 ms, distinct from
 the 60,000-ms default. No provider contact or MADE handoff occurred.
+
+### Retry-6 completed end-to-end
+
+After the lease-wrapped payload was committed, the Intent Owner dispatched it
+to MADE. MADE's source commit was
+`4dc8b2665b289c404eb19884f13a07b82de7be2a`; all 12 entries in its source
+manifest were verified against committed Git blobs and copied under
+`retry-06/made-evidence/`. The provider readiness check returned HTTP 200 with
+`iq3_xxs` loaded. Exactly one Strata invocation at the explicitly configured
+120,000-ms timeout returned HTTP 200 / `generated`; measured provider elapsed
+time was 18,901 ms. MADE verified the evidence locator, applied the README
+edit, and ran the exact CP verification command successfully (exit 0).
+
+The exact handback was `completion_status: completed`,
+`verification_outcome: true`, 1 used call, target `README_runtime.md`, and
+resulting digest
+`3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229`. CP
+accrued 1 call / 18,901 ms, transitioned through T4 (`Active` to `Claimed
+Complete`, audit 20) and T5 (`Claimed Complete` to `Complete`, audit 21), then
+released `lease-made-runtime-cp-authorized-doc-path-retry-6-1` explicitly as
+`completed` at `2026-12-04T19:26:09.851598+00:00`. Final lease usage is 1 call
+/ 18,901 ms; registry state is `Complete`; project totals are 4 calls /
+52,219 ms; there is no active lease. This is the first completed end-to-end CP
+authorized transaction. No retry-7 was created, CP made no provider request,
+and CP made no write to MADE's workspace. The exact transition, evidence refs,
+lease row and registry snapshots are in `retry-06/transaction-record.json` and
+`retry-06/writeback-result.json`.

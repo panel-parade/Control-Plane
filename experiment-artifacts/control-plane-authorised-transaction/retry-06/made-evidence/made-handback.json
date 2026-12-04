@@ -1,0 +1,10 @@
+{
+  "completion_status": "completed",
+  "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-6-1",
+  "resulting_digest": "3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+  "target_path": "README_runtime.md",
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-6",
+  "used_calls": 1,
+  "verification_outcome": true,
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+}

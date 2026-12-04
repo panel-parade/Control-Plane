@@ -1,0 +1,63 @@
+{
+  "base_url": "http://127.0.0.1:47831/v1",
+  "base_url_source": "Intent Owner supplied and verified by coordinator",
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker",
+    "encode-open_exceptions-objects-to-canonical-json"
+  ],
+  "brief_digest": "f717b612f051d004073f39f42a94b1f169492ca8d06bc4091a4d1084f461f5a0",
+  "bundle_id": "ccb77c75dbaae1e455a4150c28b8f0d42cae8ab28eb7e1a4acec5f1a682231c0",
+  "canonical_byte_count": 1939,
+  "cp_source_bytes": 2660,
+  "cp_source_commit": "cd7806c8dbb3634b5cb2a6b7bc729f67ae525532",
+  "cp_source_sha256": "793bd6d023fcfd28f54e317f03457f956f39f1efd1649f9b01fb7d5ab0cd5a5c",
+  "evidence": {
+    "actual_sha256": "da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+    "expected_sha256": "da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+    "line_end": 13,
+    "line_start": 10,
+    "path": "provider_bridge/cp_brief_translator.py",
+    "verified": true,
+    "window": "Evidence-path convention: every ``evidence_bundle`` path in a brief is\nprovider-workspace-relative - relative to the workspace the coding provider\nedits, never relative to the Control Plane repository. A path that resolves\noutside that workspace is rejected by ``CpBriefV1``."
+  },
+  "readiness_get": {
+    "http_status": 200,
+    "model_id": "iq3_xxs",
+    "model_record": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "context_length": 131072,
+      "id": "iq3_xxs",
+      "meta": {
+        "aliases": [
+          "iq3_xxs"
+        ],
+        "gpus": [
+          0
+        ],
+        "instanceId": "b23d112e-da18-4fcd-9c69-3dad5365d37a",
+        "label": "Qwen3.8-Flash-Next IQ3_XXS",
+        "n_ctx": 131072
+      },
+      "object": "model",
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      }
+    },
+    "model_status": "loaded",
+    "ready": true,
+    "url": "http://127.0.0.1:47831/v1/models"
+  },
+  "timeout_ms": 120000
+}

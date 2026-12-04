@@ -1,0 +1,70 @@
+{
+  "cp_source_commit": "cd7806c8dbb3634b5cb2a6b7bc729f67ae525532",
+  "cp_wrapper_sha256": "793bd6d023fcfd28f54e317f03457f956f39f1efd1649f9b01fb7d5ab0cd5a5c",
+  "entries": [
+    {
+      "git_blob_bytes": 9907,
+      "git_blob_sha256": "c31baddb19dfe8317089de348118e436f06f6de399a885a7fc97848c0922c7a5",
+      "path": "README_runtime.md"
+    },
+    {
+      "git_blob_bytes": 9822,
+      "git_blob_sha256": "b57eaf7e9bd65339bbb84df170e6f047a6a22d116912741f1dbbd63b97b130a8",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/backups/lease-made-runtime-cp-authorized-doc-path-retry-6-1-README_runtime.md"
+    },
+    {
+      "git_blob_bytes": 276,
+      "git_blob_sha256": "8ecc66cabdddb4cd494b57a06f1735edff7177e259dce9af5d55acb7945f7905",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/evidence-window.txt"
+    },
+    {
+      "git_blob_bytes": 4175,
+      "git_blob_sha256": "b72c8da0a64500267d9b64a615ab370b7703c7f5466e948522ca5f093762f093",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/execution-evidence.json"
+    },
+    {
+      "git_blob_bytes": 414,
+      "git_blob_sha256": "f669ccad8225c154fb7e629d929331ff26c6ea8ef0c37f6f09b4953fd79ab69b",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-handback.json"
+    },
+    {
+      "git_blob_bytes": 2660,
+      "git_blob_sha256": "793bd6d023fcfd28f54e317f03457f956f39f1efd1649f9b01fb7d5ab0cd5a5c",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-input.json"
+    },
+    {
+      "git_blob_bytes": 1038,
+      "git_blob_sha256": "5aa83e53d322fe3b39efc7682fe569d9c938edbd361897f8b9e6da84d775dc13",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/provider-envelope.json"
+    },
+    {
+      "git_blob_bytes": 2558,
+      "git_blob_sha256": "492c6003ca20879e82b2514d0ce6cbd71857079e31f7f760915ab60138b8db59",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/provider-request.json"
+    },
+    {
+      "git_blob_bytes": 8843,
+      "git_blob_sha256": "307a7ba41bba80a624b8d08174a85e38b0f2a691931ce4c48297dab23df3dac1",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/provider-wire-response.raw"
+    },
+    {
+      "git_blob_bytes": 360,
+      "git_blob_sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/readiness-response.raw"
+    },
+    {
+      "git_blob_bytes": 2153,
+      "git_blob_sha256": "8046c0097ae12d605ff1689bcf2025482484fe23589589268bfc7782ec684216",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/readiness.json"
+    },
+    {
+      "git_blob_bytes": 345,
+      "git_blob_sha256": "322e2b95e3dd75c61809e564ab85a2fa0f528738704509eea2c676b7d34e9f22",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/verification.json"
+    }
+  ],
+  "provider_invocations": 1,
+  "resulting_target_sha256": "3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-6",
+  "verification_returncode": 0
+}

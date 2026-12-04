@@ -1,0 +1,152 @@
+{
+  "T4": {
+    "accepted": true,
+    "audit_id": 20,
+    "detail": null,
+    "new_state": "Claimed Complete",
+    "reason_code": null,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "T5": {
+    "accepted": true,
+    "audit_id": 21,
+    "detail": null,
+    "new_state": "Complete",
+    "reason_code": null,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "active_lease_after": null,
+  "audit_entries": [
+    {
+      "actor": "control-plane",
+      "audit_id": 18,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T19:18:48.042159+00:00",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 19,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T19:18:48.046646+00:00",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 20,
+      "event_type": "TRANSITION",
+      "new_state": "Claimed Complete",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T19:26:09.840806+00:00",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    {
+      "actor": "control-plane-verifier",
+      "audit_id": 21,
+      "event_type": "TRANSITION",
+      "new_state": "Complete",
+      "old_state": "Claimed Complete",
+      "timestamp": "2026-12-04T19:26:09.840806+00:00",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    }
+  ],
+  "evidence_refs_final": [
+    {
+      "audit_id": 19,
+      "evidence_id": "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+      "project_id": "made-runtime",
+      "seq": 1,
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    {
+      "audit_id": 20,
+      "evidence_id": "README_runtime.md@sha256:3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+      "project_id": "made-runtime",
+      "seq": 2,
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    {
+      "audit_id": 20,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-evidence/made-handback.json@sha256:f669ccad8225c154fb7e629d929331ff26c6ea8ef0c37f6f09b4953fd79ab69b",
+      "project_id": "made-runtime",
+      "seq": 3,
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    {
+      "audit_id": 20,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-evidence/verification.json@sha256:322e2b95e3dd75c61809e564ab85a2fa0f528738704509eea2c676b7d34e9f22",
+      "project_id": "made-runtime",
+      "seq": 4,
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    }
+  ],
+  "handback": {
+    "completion_status": "completed",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-6-1",
+    "resulting_digest": "3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+    "target_path": "README_runtime.md",
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-6",
+    "used_calls": 1,
+    "verification_outcome": true,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "lease_final": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T19:40:52.172003+00:00",
+    "granted_at": "2026-12-04T19:20:52.172003+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-6-1",
+    "outcome": "completed",
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T19:26:09.851598+00:00",
+    "used_calls": 1,
+    "used_ms": 18901,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "project_budget_after": {
+    "reasoning_budget_calls": 4,
+    "reasoning_budget_ms": 52219
+  },
+  "provider_elapsed_ms": 18901,
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-6",
+  "usage_accrual": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T19:40:52.172003+00:00",
+    "granted_at": "2026-12-04T19:20:52.172003+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-6-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 1,
+    "used_ms": 18901,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  },
+  "work_item_final": {
+    "assigned_to": "made-coding-provider",
+    "block_reason": null,
+    "created_ts": "2026-12-04T19:18:48.042159+00:00",
+    "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+    "estimated_cost_ms": 600000,
+    "evidence_refs": [
+      "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+      "README_runtime.md@sha256:3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+      "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-evidence/made-handback.json@sha256:f669ccad8225c154fb7e629d929331ff26c6ea8ef0c37f6f09b4953fd79ab69b",
+      "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-evidence/verification.json@sha256:322e2b95e3dd75c61809e564ab85a2fa0f528738704509eea2c676b7d34e9f22"
+    ],
+    "item_type": "Execution",
+    "last_update_ts": "2026-12-04T19:26:09.840806+00:00",
+    "project_id": "made-runtime",
+    "reasoning_class": "large",
+    "required": true,
+    "state": "Complete",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6",
+    "work_type": "document"
+  }
+}
