@@ -35,9 +35,11 @@ Free text without a typed, resolvable reference is rejected. Examples that must 
 
 ## 5. Attachment Rules
 
-- Evidence may be attached while the item is `Active` or `Claimed Complete`.
+- T1 (`Assigned` → `Active`) requires an activity reference and appends it to `evidence_refs`, linked to the T1 transition audit.
+- Evidence may also be attached while the item is `Active` or `Claimed Complete`.
 - Attaching evidence alone does not change state.
 - T4 (Active → Claimed Complete) requires at least one structurally valid evidence record.
+- T7 (Assigned → Claimed Complete) requires the Intent Owner's decision record.
 
 ## 6. Done Criterion & Verification
 

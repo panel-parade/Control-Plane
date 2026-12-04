@@ -198,7 +198,8 @@ CREATE TABLE IF NOT EXISTS reasoning_leases (
     granted_at   TEXT NOT NULL,
     deadline     TEXT NOT NULL,
     released_at  TEXT,
-    outcome      TEXT CHECK (outcome IN ('completed', 'parked', 'over_budget', 'expired'))
+    outcome      TEXT CHECK (outcome IN (
+                       'completed', 'parked', 'over_budget', 'expired', 'blocked', 'failed'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_reasoning_leases_project ON reasoning_leases (project_id);

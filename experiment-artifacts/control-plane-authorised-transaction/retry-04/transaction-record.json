@@ -1,0 +1,83 @@
+{
+  "activation_path": "services.state_machine.StateMachine.transition T1",
+  "active_lease_readback": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T17:31:16.619129+00:00",
+    "granted_at": "2026-12-04T17:21:16.619129+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-4-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  },
+  "branch": "panel-parade-final-lease-lifecycle-phase",
+  "brief_bundle_id": "4a1938f08d34b707d5a0925543d59c7bafa49951142febc5ed613aa320675cb4",
+  "brief_byte_count": 1771,
+  "brief_canonical_sha256": "4a1938f08d34b707d5a0925543d59c7bafa49951142febc5ed613aa320675cb4",
+  "candidate_work_ids_before_grant": [
+    "made-runtime-cp-authorized-doc-path-retry-4"
+  ],
+  "compiler_path": "briefs.compiler.BriefCompiler.compile",
+  "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+  "evidence_bundle": [
+    {
+      "line_end": 109,
+      "line_start": 100,
+      "path": "runtime/coding_provider_v1.py",
+      "why": "TRANSITION attached runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1 at seq 1"
+    }
+  ],
+  "evidence_gap": false,
+  "evidence_locator": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+  "evidence_refs_readback": [
+    "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+  ],
+  "expected_verification_result": "exit code 0",
+  "head_before_commit": "aa9923f00ff8a585b836e5d552be31c5f7df98a2",
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T17:31:16.619129+00:00",
+    "granted_at": "2026-12-04T17:21:16.619129+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-4-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  },
+  "lease_grant_path": "services.leases.ReasoningLeases.grant",
+  "prior_retry03_lease_closure": {
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+    "method": "services.leases.ReasoningLeases.release",
+    "outcome": "blocked",
+    "released_at": "2026-12-04T17:21:16.603074+00:00",
+    "usage_preserved": {
+      "used_calls": 1,
+      "used_ms": 13792
+    }
+  },
+  "project_id": "made-runtime",
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "provider_base_url_provenance": "Intent Owner supplied; coordinator previously verified HTTP 200 with iq3_xxs loaded",
+  "provider_contacted": false,
+  "provider_invocation_authorized": false,
+  "provider_request_timeout_explicitly_configured": true,
+  "provider_request_timeout_seconds": 120,
+  "registration_path": "services.register.Register.create",
+  "required_sentence": "Coding provider evidence paths are resolved relative to the provider workspace root.",
+  "source_database_sha256_after_grant": "9f5d5684afa9cba150dad1e7ed997775f4ff661ae108fbed52793a4820e0a14f",
+  "source_database_sha256_before_migration": "6716e502b6283d199e029ac0475839c75f2d97cdf22ce8ced6760c887506bb87",
+  "target_digest_after_provider": null,
+  "target_digest_baseline": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "target_path": "README_runtime.md",
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-4",
+  "verification_command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+}

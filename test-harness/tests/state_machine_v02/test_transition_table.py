@@ -121,7 +121,7 @@ def test_spec_matrix(db, from_state, to_state, role, has_evidence, is_decision):
         assert (audit["event_type"], audit["old_state"], audit["new_state"]) == (
             "TRANSITION", from_state, to_state)
         assert audit["actor"] == ROLE_IDENTITY[role]
-        if SPEC_TABLE[(from_state, to_state)][0] in ("T4", "T7"):
+        if SPEC_TABLE[(from_state, to_state)][0] in ("T1", "T4", "T7"):
             assert Register(db).get("W-1").evidence_refs[-1] == "ref:1"
     else:
         assert not result.accepted

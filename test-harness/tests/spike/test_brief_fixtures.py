@@ -89,7 +89,7 @@ def test_contained_fixture_needs_nothing_outside_the_register(world):
 def test_repository_dependent_fixture_carries_asserted_evidence_only(world):
     brief = _fixture("sage-repository-dependent")["brief"]
     assert brief["evidence_gap"] is False
-    assert len(brief["evidence_bundle"]) == 2
+    assert len(brief["evidence_bundle"]) == 3
     for entry in brief["evidence_bundle"]:
         digest = line_digest(REPO_ROOT, entry["path"], entry["line_start"], entry["line_end"])
         assert digest in entry["why"], "evidence must assert real checked-in lines"

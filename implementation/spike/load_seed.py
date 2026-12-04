@@ -147,7 +147,7 @@ def load(
         worker = Actor(owner, "worker")
         for step in item.get("transitions", []):
             declared = [locator_text(root, ref) for ref in step.get("evidence", [])]
-            # T1-T3 require a reference but store nothing; T4/T7 store what they are given.
+            # T2-T3 use references as transition details; T1/T4/T7 attach them to the audit.
             refs = declared or [f"activity-reference:{work_id}:{step['to_state'].lower().replace(' ', '-')}"]
             result = state_machine.transition(work_id, step["to_state"], worker, refs)
             if not result.accepted:

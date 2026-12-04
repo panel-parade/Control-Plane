@@ -20,7 +20,7 @@ from status.derive import Status
 
 DEFAULT_LEASE_CALLS = 6
 DEFAULT_LEASE_MS = 120_000
-OUTCOMES = ("completed", "parked", "over_budget", "expired")
+OUTCOMES = ("completed", "parked", "over_budget", "expired", "blocked", "failed")
 # Contract order: RED, then AMBER, then GREEN. COMPLETE projects have no outstanding work.
 _GRANT_ORDER = {Status.RED: 0, Status.AMBER: 1, Status.GREEN: 2, Status.COMPLETE: 3}
 _ELIGIBLE_STATES = ("Assigned", "Active")

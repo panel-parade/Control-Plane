@@ -68,10 +68,48 @@ def test_evidence_bundle_asserts_registered_locators_only(world):
     brief = world.compiler.compile("sage", "sage-lease-grant-order")
     bundle = brief.payload["evidence_bundle"]
     assert [entry["path"] for entry in bundle] == [
-        "implementation/status/derive.py", "implementation/exceptions/detect.py"]
-    assert [entry["line_start"] for entry in bundle] == [39, 45]
-    assert [entry["line_end"] for entry in bundle] == [44, 60]
+        "implementation/status/derive.py", "implementation/status/derive.py",
+        "implementation/exceptions/detect.py"]
+    assert [entry["line_start"] for entry in bundle] == [39, 39, 45]
+    assert [entry["line_end"] for entry in bundle] == [44, 44, 60]
     assert all(entry["why"].startswith("TRANSITION attached ") for entry in bundle)
+    assert brief.payload["evidence_gap"] is False
+
+
+def test_t1_evidence_is_compiled_for_a_lease_eligible_item(world):
+    project_id = "made-runtime"
+    work_id = "made-runtime-t1-evidence"
+    locator = (
+        "runtime/coding_provider_v1.py#L100-L109"
+        "@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+    )
+    world.projects.register(project_id, "experiment-artifacts/PROVISIONING.md", "panel-parade/MADE-runtime")
+    world.register.create(
+        work_id,
+        project_id,
+        "Document the provider workspace evidence path | verify: python -c \"assert True\" "
+        "| expect: exit code 0",
+        "test",
+        assigned_to="atlas",
+        item_type="Execution",
+        work_type="document",
+        reasoning_class="large",
+        estimated_cost_ms=600000,
+    )
+
+    activated = world.state_machine.transition(
+        work_id, "Active", Actor("atlas", "worker"), locator)
+
+    assert activated.accepted
+    assert world.register.get(work_id).evidence_refs == (locator,)
+    assert work_id in {row["work_id"] for row in world.leases.candidates()}
+    brief = world.compiler.compile(project_id, work_id)
+    assert brief.payload["evidence_bundle"] == [{
+        "path": "runtime/coding_provider_v1.py",
+        "line_start": 100,
+        "line_end": 109,
+        "why": f"TRANSITION attached {locator} at seq 1",
+    }]
     assert brief.payload["evidence_gap"] is False
 
 
@@ -92,9 +130,13 @@ def test_missing_ranges_are_left_null_never_invented(conn, world):
 
     brief = world.compiler.compile("seek", "seek-document-without-lines")
     assert brief.payload["evidence_bundle"] == [{
+        "path": "activity:documentation",
+        "line_start": None, "line_end": None,
+        "why": "TRANSITION attached activity:documentation at seq 1",
+    }, {
         "path": "specifications/Observation-Registry-Spec.md",
         "line_start": None, "line_end": None,
-        "why": "TRANSITION attached specifications/Observation-Registry-Spec.md at seq 1",
+        "why": "TRANSITION attached specifications/Observation-Registry-Spec.md at seq 2",
     }]
     assert brief.payload["verification"] == {"command": None, "expected": None}
 

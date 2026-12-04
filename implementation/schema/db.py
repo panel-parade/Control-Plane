@@ -40,6 +40,7 @@ def open_programme_db(path: str | None = None) -> sqlite3.Connection:
 def initialize(conn: sqlite3.Connection) -> None:
     _add_missing_columns(conn)
     _rebuild_evidence_refs_with_project_id(conn)
+    _rebuild_reasoning_leases_with_failure_outcomes(conn)
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
 
 
@@ -97,5 +98,60 @@ def _rebuild_evidence_refs_with_project_id(conn: sqlite3.Connection) -> None:
             COMMIT;
             """
         )
+    finally:
+        conn.execute("PRAGMA foreign_keys = ON")
+
+
+def _rebuild_reasoning_leases_with_failure_outcomes(conn: sqlite3.Connection) -> None:
+    """Extend the persisted lease outcome check without losing existing lease records."""
+    row = conn.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'reasoning_leases'"
+    ).fetchone()
+    if row is None:
+        return
+    table_sql = row[0] or ""
+    if "'blocked'" in table_sql and "'failed'" in table_sql:
+        return
+    if not all(f"'{outcome}'" in table_sql for outcome in (
+        "completed", "parked", "over_budget", "expired",
+    )):
+        raise RuntimeError("unsupported reasoning_leases schema; cannot migrate outcome vocabulary")
+
+    conn.execute("PRAGMA foreign_keys = OFF")
+    try:
+        conn.executescript(
+            """
+            BEGIN IMMEDIATE;
+            CREATE TABLE reasoning_leases_new (
+                lease_id     TEXT PRIMARY KEY NOT NULL CHECK (length(lease_id) > 0),
+                project_id   TEXT NOT NULL CHECK (length(project_id) > 0),
+                work_id      TEXT NOT NULL REFERENCES work_items (work_id),
+                provider_id  TEXT NOT NULL CHECK (length(trim(provider_id)) > 0),
+                budget_calls INTEGER NOT NULL CHECK (budget_calls >= 0),
+                budget_ms    INTEGER NOT NULL CHECK (budget_ms >= 0),
+                used_calls   INTEGER NOT NULL DEFAULT 0 CHECK (used_calls >= 0),
+                used_ms      INTEGER NOT NULL DEFAULT 0 CHECK (used_ms >= 0),
+                granted_at   TEXT NOT NULL,
+                deadline     TEXT NOT NULL,
+                released_at  TEXT,
+                outcome      TEXT CHECK (outcome IN (
+                    'completed', 'parked', 'over_budget', 'expired', 'blocked', 'failed'))
+            );
+            INSERT INTO reasoning_leases_new (
+                lease_id, project_id, work_id, provider_id, budget_calls, budget_ms,
+                used_calls, used_ms, granted_at, deadline, released_at, outcome
+            )
+                SELECT lease_id, project_id, work_id, provider_id, budget_calls, budget_ms,
+                    used_calls, used_ms, granted_at, deadline, released_at, outcome
+                FROM reasoning_leases;
+            DROP TABLE reasoning_leases;
+            ALTER TABLE reasoning_leases_new RENAME TO reasoning_leases;
+            COMMIT;
+            """
+        )
+    except Exception:
+        if conn.in_transaction:
+            conn.rollback()
+        raise
     finally:
         conn.execute("PRAGMA foreign_keys = ON")

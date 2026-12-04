@@ -174,7 +174,7 @@ class StateMachine:
                VALUES (?, 'TRANSITION', ?, ?, ?, ?)""",
             (work_id, from_state, to_state, actor.identity, now),
         )
-        if rule.tid in ("T4", "T7"):
+        if rule.tid in ("T1", "T4", "T7"):
             self._attach_evidence(work_id, cursor.lastrowid, refs)
         return TransitionResult(
             accepted=True, work_id=work_id, new_state=to_state, audit_id=cursor.lastrowid)

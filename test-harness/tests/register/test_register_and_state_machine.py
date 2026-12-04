@@ -106,6 +106,27 @@ def test_missing_evidence_rejected_without_mutation(env):
     assert snapshot(db) == before
 
 
+def test_t1_requires_evidence_and_persists_it_against_the_transition_audit(env):
+    register, sm, db = env
+
+    before = snapshot(db)
+    rejected = sm.transition("W-1", "Active", WORKER)
+    assert rejected.reason_code == EVIDENCE_MISSING
+    assert snapshot(db) == before
+    assert register.get("W-1").evidence_refs == ()
+
+    accepted = sm.transition("W-1", "Active", WORKER, ["activity:started", "branch:feature"])
+    assert accepted.accepted
+    assert register.get("W-1").evidence_refs == ("activity:started", "branch:feature")
+    linked = db.execute(
+        "SELECT audit_id, evidence_id FROM evidence_refs WHERE work_id='W-1' ORDER BY seq"
+    ).fetchall()
+    assert [(row["audit_id"], row["evidence_id"]) for row in linked] == [
+        (accepted.audit_id, "activity:started"),
+        (accepted.audit_id, "branch:feature"),
+    ]
+
+
 def test_any_nonempty_reference_satisfies_t4_structure(env):
     # Structural check only: resolving references is Stream B's responsibility.
     _, sm, _ = env
@@ -117,7 +138,7 @@ def test_evidence_is_stored_as_ordered_list(env):
     register, sm, _ = env
     sm.transition("W-1", "Active", WORKER, ["started"])
     assert sm.transition("W-1", "Claimed Complete", WORKER, ["sha:abc", "tests:pass"]).accepted
-    assert register.get("W-1").evidence_refs == ("sha:abc", "tests:pass")
+    assert register.get("W-1").evidence_refs == ("started", "sha:abc", "tests:pass")
 
 
 def test_verification_failure_keeps_claimed_complete_and_audits_once(env):
@@ -130,7 +151,7 @@ def test_verification_failure_keeps_claimed_complete_and_audits_once(env):
     assert result.reason_code == VERIFICATION_FAILURE
     item = register.get("W-1")
     assert item.state == "Claimed Complete"
-    assert item.evidence_refs == ("sha:abc", "tests:fail")
+    assert item.evidence_refs == ("started", "sha:abc", "tests:fail")
     audits = db.execute(
         "SELECT event_type, old_state, new_state FROM audit_log WHERE work_id='W-1' ORDER BY audit_id"
     ).fetchall()

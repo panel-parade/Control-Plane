@@ -1,0 +1,60 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "cp-brief.json",
+      "byte_size": 2002,
+      "sha256": "18f115f11df00d02a088e8267edf02af80fd3ae5767bfcf06057e8513b6691d3"
+    },
+    {
+      "path": "lease-grant.json",
+      "byte_size": 428,
+      "sha256": "d52afc2e1d43db5761beb07949e526b60b035126dfa638a85bff78cddd9fcf51"
+    },
+    {
+      "path": "made-input.json",
+      "byte_size": 2488,
+      "sha256": "d129cf58fd9cb58ee4b2d2204f73b367ea2c936755ee1229894a5c5f619a79f6"
+    },
+    {
+      "path": "prior-lease-closure.json",
+      "byte_size": 2821,
+      "sha256": "39f143f3a97d616edf0caf1d15bb639ff4b3f746f81eb8fd1a2804c936cd1662"
+    },
+    {
+      "path": "registry-after-grant.db",
+      "byte_size": 172032,
+      "sha256": "9f5d5684afa9cba150dad1e7ed997775f4ff661ae108fbed52793a4820e0a14f"
+    },
+    {
+      "path": "registry-after-prior-close.db",
+      "byte_size": 172032,
+      "sha256": "adedec139d88ed3ba920b5369fb2da9e3bb9d23d0b03dcb9009b40d75c642bcd"
+    },
+    {
+      "path": "registry-after-schema-migration.db",
+      "byte_size": 172032,
+      "sha256": "b64e7127bc217894cc63a842841532e3edb40e2c7964e5cd65d3521359ded5e6"
+    },
+    {
+      "path": "registry-before-close.db",
+      "byte_size": 163840,
+      "sha256": "6716e502b6283d199e029ac0475839c75f2d97cdf22ce8ced6760c887506bb87"
+    },
+    {
+      "path": "retry-result.md",
+      "byte_size": 879,
+      "sha256": "5c65dfd227fcffb46cb4e964cb90867a30466e723d878419d1b59fc585cad119"
+    },
+    {
+      "path": "t1-evidence.json",
+      "byte_size": 709,
+      "sha256": "790a7c1b3ad5c3ef446e75311cd20debcf6eef9902064c0966e76234876a06b3"
+    },
+    {
+      "path": "transaction-record.json",
+      "byte_size": 4298,
+      "sha256": "e8afb70e670d677e662bce0743683b1721547e4cb1f462661fb5f23139ae0cb6"
+    }
+  ]
+}

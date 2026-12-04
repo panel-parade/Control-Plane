@@ -11,7 +11,7 @@ result = sm.transition(work_id, to_state, actor, evidence)
 
 - `work_id`: str. `to_state`: one of the register states.
 - `actor`: `Actor(identity, role)`, role in `worker`, `manager`, `system`, `verifier`, `intent_owner`.
-- `evidence`: `None`, a string, or a list of strings. Each non-blank string is appended, in order, as one evidence record in `WorkItem.evidence_refs` (T4 attaches the list; a done criterion may need several records). Blank or missing evidence is `EVIDENCE_MISSING`.
+- `evidence`: `None`, a string, or a list of strings. Each non-blank string is appended, in order, as one evidence record in `WorkItem.evidence_refs` and linked to the transition audit (T1, T4 and T7). Blank or missing evidence is `EVIDENCE_MISSING` when the transition requires evidence.
 - Returns `TransitionResult(accepted, work_id, new_state, audit_id, reason_code, detail)`.
 - Rejections never mutate the register and write no audit entry. `reason_code` is one of `NOT_FOUND`, `ILLEGAL_TRANSITION`, `ACTOR_NOT_PERMITTED`, `EVIDENCE_MISSING`.
 - Accepted transitions write exactly one `TRANSITION` audit row in the same transaction as the state change.
@@ -48,3 +48,7 @@ reg.audit_entries(work_id)                            # audit rows, oldest first
 `WorkItem.evidence_refs` is a tuple of evidence ids in attachment order (empty if none).
 
 Stream C reads work items through `Register.get` and `Register.query` only. `WorkItem` is a frozen dataclass and does not contain a status field; status is derived by Stream C.
+
+## Reasoning leases
+
+`ReasoningLeases.release` accepts `completed`, `parked`, `over_budget`, `expired`, `blocked` and `failed`. Release preserves accrued usage and closes the single active slot; a work item with lease history is not offered as a candidate again.

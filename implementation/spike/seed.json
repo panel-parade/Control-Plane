@@ -48,7 +48,14 @@
       "done_criterion": "Lease grant order is derived status RED, then AMBER, then GREEN, oldest work_id within a class | verify: python -m pytest -q tests/spike/test_leases.py | expect: exit-0",
       "transitions": [
         {
-          "to_state": "Active"
+          "to_state": "Active",
+          "evidence": [
+            {
+              "path": "implementation/status/derive.py",
+              "line_start": 39,
+              "line_end": 44
+            }
+          ]
         },
         {
           "to_state": "Claimed Complete",
@@ -79,7 +86,14 @@
       "done_criterion": "A third investigation on the same item is refused and escalated to the Intent Owner | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0",
       "transitions": [
         {
-          "to_state": "Active"
+          "to_state": "Active",
+          "evidence": [
+            {
+              "path": "implementation/verification/checks.py",
+              "line_start": 1,
+              "line_end": 20
+            }
+          ]
         },
         {
           "to_state": "Claimed Complete",

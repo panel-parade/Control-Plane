@@ -173,7 +173,8 @@ def test_adapter_evidence_feeds_the_existing_verification_path(world, conn, tmp_
         "SELECT evidence_id, project_id FROM evidence_refs WHERE work_id = ? ORDER BY seq",
         (work_id,),
     ).fetchall()
-    assert [row["evidence_id"] for row in rows] == ["exec-seek-1", f"result.txt@sha256:{digest}"]
+    assert [row["evidence_id"] for row in rows] == [
+        "activity:adapter-run", "exec-seek-1", f"result.txt@sha256:{digest}"]
     assert {row["project_id"] for row in rows} == {"seek"}
 
     brief = BriefCompiler(conn, ProgrammeState(conn)).compile("seek", work_id, as_of=ts)

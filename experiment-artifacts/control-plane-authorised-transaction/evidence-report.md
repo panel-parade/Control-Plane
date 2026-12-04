@@ -137,3 +137,24 @@ absolute database path are in `PROVISIONING.md`; the exact registered state and
 CP diagnostic brief are in `registry-snapshot.json` and `brief-candidate.json`.
 No source, schema, test, ADR, MADE workspace, or database state was changed for
 this report.
+
+## Post-report authorized remediation
+
+The findings above describe the implementation and registry state at the time
+of the original report. Afterward, the Intent Owner authorized persisting T1
+activity evidence through the existing append-only `evidence_refs` model and
+adding explicit `blocked` and `failed` lease-release outcomes. The implementation
+now attaches T1 refs to its transition audit, and the lease schema migration
+preserves prior lease records while extending the outcome check. The brief
+compiler projection and T4/T7/verification-failure behavior remain unchanged.
+
+The retry-03 lease was subsequently closed through
+`ReasoningLeases.release(..., "blocked")`, retaining its 1 call / 13,792 ms.
+Retry-04 is now registered, activated through T1 with the approved
+`runtime/coding_provider_v1.py#L100-L109` locator, and granted a fresh lease.
+Its exact CP-compiled MADE input has a one-entry `evidence_bundle`,
+`evidence_gap: false`, bundle ID
+`4a1938f08d34b707d5a0925543d59c7bafa49951142febc5ed613aa320675cb4`, and
+1,771 canonical bytes. See `retry-04/` for the transaction record, payload,
+lease closure, and before/after registry snapshots. No provider request was
+made; a separate authorization is required before MADE execution.

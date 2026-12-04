@@ -14,10 +14,16 @@
         "why": "TRANSITION attached implementation/status/derive.py#L39-L44@sha256:9404ef1e3f80ee93b1d61e0b1271cb0ec75c488d9829b37449a46bd45532b1d0 at seq 1"
       },
       {
+        "line_end": 44,
+        "line_start": 39,
+        "path": "implementation/status/derive.py",
+        "why": "TRANSITION attached implementation/status/derive.py#L39-L44@sha256:9404ef1e3f80ee93b1d61e0b1271cb0ec75c488d9829b37449a46bd45532b1d0 at seq 2"
+      },
+      {
         "line_end": 60,
         "line_start": 45,
         "path": "implementation/exceptions/detect.py",
-        "why": "TRANSITION attached implementation/exceptions/detect.py#L45-L60@sha256:a2b9a75c3fed827c5a078d4cac01380c6ac2ebb5a70fc26f80b146569514fde0 at seq 2"
+        "why": "TRANSITION attached implementation/exceptions/detect.py#L45-L60@sha256:a2b9a75c3fed827c5a078d4cac01380c6ac2ebb5a70fc26f80b146569514fde0 at seq 3"
       }
     ],
     "evidence_gap": false,
@@ -41,7 +47,7 @@
     "relevant_observations": [
       {
         "kind": "stale_reference",
-        "observation_id": "fcd76f89-574c-4832-aeea-9221493eeac7",
+        "observation_id": "b1eaf93f-ddca-4568-b6b2-744c5a4d404a",
         "status": "open",
         "summary": "the derive.py severity table cited by sage-lease-grant-order is the same locator SEEK reviewed"
       }
@@ -55,7 +61,7 @@
   },
   "generated_at": "2026-01-06T10:00:00+00:00",
   "name": "sage-repository-dependent",
-  "normalised_bundle_id": "3b3293ed18bdb3a688c736b688e2b205f532bb1476531eed671d57c29cdb9c0c",
+  "normalised_bundle_id": "35b4d2363d922a33722fc9df3e1cf448aa1a71c163762952199bc530b4e8f419",
   "project_id": "sage",
   "schema": "cp-brief-fixture-v1",
   "work_id": "sage-lease-grant-order"

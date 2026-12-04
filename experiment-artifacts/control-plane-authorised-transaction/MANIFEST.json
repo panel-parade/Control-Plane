@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "PROVISIONING.md",
-      "byte_size": 3427,
-      "sha256": "192af453d7a3ad5037fb6c3f2e799dd57f615b3ca9804128e0fd74c6bd79563b"
+      "byte_size": 3490,
+      "sha256": "2007ad40545c25391cced51c48505009b857089017bef6f7315482c6077249d5"
     },
     {
       "path": "brief-candidate.json",
@@ -18,18 +18,18 @@
     },
     {
       "path": "evidence-report.md",
-      "byte_size": 8273,
-      "sha256": "3ebdb77ff092d9b35347697bbe3c9a7379e6062c62ada3bfed2d731eb9af2b17"
+      "byte_size": 9682,
+      "sha256": "71a3b2024f4e9b0cc0eefd2afad23267b6766208cb2cc50654d0bc172fa23c92"
     },
     {
       "path": "failure-writeback.md",
-      "byte_size": 1475,
-      "sha256": "fb3eec8ede1065a3a8e5fb8a95793bc4509d38c6c4f5095934b1127d58d04570"
+      "byte_size": 1501,
+      "sha256": "8c583c1e6997a7236e9643a62ff5edfe12e5e8f22352e571b1a98d6cf0265400"
     },
     {
       "path": "grant-handoff.md",
-      "byte_size": 2789,
-      "sha256": "09d6686d66bcc0edfd742244f81e88deea7213722b96152f346024c32f88430d"
+      "byte_size": 2843,
+      "sha256": "3c027398c1d7e7b3683c59f715eafd6f4a84f5d0d6a59510127072fa9ca5dc17"
     },
     {
       "path": "grant-result.json",
@@ -88,8 +88,8 @@
     },
     {
       "path": "proof-summary.md",
-      "byte_size": 2303,
-      "sha256": "3c5880cabfb13f41eacef1337d3d0404c817d7bb2237fffe1ddefcf3ac6b7bdf"
+      "byte_size": 2350,
+      "sha256": "f28ba7915f193c5b39ed35bfcb2582d142590c59d5139f8e88e16294cc350de7"
     },
     {
       "path": "registry-after-failed-handback.db",
@@ -173,8 +173,8 @@
     },
     {
       "path": "retry-01/retry-result.md",
-      "byte_size": 1873,
-      "sha256": "376fa0d80c664f2f0e4379d64a913986e8490e612d9d44c94bc6301810d3b61f"
+      "byte_size": 1907,
+      "sha256": "d34e0cec2198b123e6c173b1606062f5f3a2144e23e8705f36c9610d4b14e1a0"
     },
     {
       "path": "retry-01/transaction-record.json",
@@ -248,8 +248,8 @@
     },
     {
       "path": "retry-02/retry-result.md",
-      "byte_size": 2611,
-      "sha256": "8ac70abf4402225f041eea60af74e3305ddadfffe8f541bef30745616a03ae92"
+      "byte_size": 2657,
+      "sha256": "d7154fb6439c2ad3c2513c782b9a1efa75f98c660538bf8c4b0cff41ae5a298b"
     },
     {
       "path": "retry-02/transaction-record.json",
@@ -348,8 +348,8 @@
     },
     {
       "path": "retry-03/retry-result.md",
-      "byte_size": 1971,
-      "sha256": "f82f45926978ab338ca662a50c6a0338b927517d3a88226dba2f55813991e8c8"
+      "byte_size": 2006,
+      "sha256": "ff6861d801074cb0fb8ed406d929ebd48505af7f78437d905c679614d9a82dc5"
     },
     {
       "path": "retry-03/transaction-record.json",
@@ -362,9 +362,69 @@
       "sha256": "b039568ab5e477233f4e08809445cc52a562400e5836d640ddcdc8f3f8c91b79"
     },
     {
+      "path": "retry-04/MANIFEST.json",
+      "byte_size": 1871,
+      "sha256": "2c926401693efdc6f7838767587de8158c52728df818ae6711752360e80095cd"
+    },
+    {
+      "path": "retry-04/cp-brief.json",
+      "byte_size": 2002,
+      "sha256": "18f115f11df00d02a088e8267edf02af80fd3ae5767bfcf06057e8513b6691d3"
+    },
+    {
+      "path": "retry-04/lease-grant.json",
+      "byte_size": 428,
+      "sha256": "d52afc2e1d43db5761beb07949e526b60b035126dfa638a85bff78cddd9fcf51"
+    },
+    {
+      "path": "retry-04/made-input.json",
+      "byte_size": 2488,
+      "sha256": "d129cf58fd9cb58ee4b2d2204f73b367ea2c936755ee1229894a5c5f619a79f6"
+    },
+    {
+      "path": "retry-04/prior-lease-closure.json",
+      "byte_size": 2821,
+      "sha256": "39f143f3a97d616edf0caf1d15bb639ff4b3f746f81eb8fd1a2804c936cd1662"
+    },
+    {
+      "path": "retry-04/registry-after-grant.db",
+      "byte_size": 172032,
+      "sha256": "9f5d5684afa9cba150dad1e7ed997775f4ff661ae108fbed52793a4820e0a14f"
+    },
+    {
+      "path": "retry-04/registry-after-prior-close.db",
+      "byte_size": 172032,
+      "sha256": "adedec139d88ed3ba920b5369fb2da9e3bb9d23d0b03dcb9009b40d75c642bcd"
+    },
+    {
+      "path": "retry-04/registry-after-schema-migration.db",
+      "byte_size": 172032,
+      "sha256": "b64e7127bc217894cc63a842841532e3edb40e2c7964e5cd65d3521359ded5e6"
+    },
+    {
+      "path": "retry-04/registry-before-close.db",
+      "byte_size": 163840,
+      "sha256": "6716e502b6283d199e029ac0475839c75f2d97cdf22ce8ced6760c887506bb87"
+    },
+    {
+      "path": "retry-04/retry-result.md",
+      "byte_size": 879,
+      "sha256": "5c65dfd227fcffb46cb4e964cb90867a30466e723d878419d1b59fc585cad119"
+    },
+    {
+      "path": "retry-04/t1-evidence.json",
+      "byte_size": 709,
+      "sha256": "790a7c1b3ad5c3ef446e75311cd20debcf6eef9902064c0966e76234876a06b3"
+    },
+    {
+      "path": "retry-04/transaction-record.json",
+      "byte_size": 4298,
+      "sha256": "e8afb70e670d677e662bce0743683b1721547e4cb1f462661fb5f23139ae0cb6"
+    },
+    {
       "path": "transaction-sequence.mmd",
-      "byte_size": 919,
-      "sha256": "fb385fc18cb9bd1d7a66d9f9f5f40011b7b364fa6f36c8f1413b7a29addb7168"
+      "byte_size": 934,
+      "sha256": "72709b1cde3c5ac2d100b96b9efc1a0c290ab81d799f86613eaf2d56ff5748a5"
     },
     {
       "path": "writeback-result.json",

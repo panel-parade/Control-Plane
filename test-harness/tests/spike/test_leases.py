@@ -227,6 +227,24 @@ def test_released_budget_is_charged_to_the_project(slot, ts):
         slot.leases.grant(provider_id=" ", as_of=ts)
 
 
+@pytest.mark.parametrize("outcome", ["blocked", "failed"])
+def test_failure_outcomes_release_usage_and_exclude_candidate(slot, ts, outcome):
+    lease = slot.leases.grant(provider_id="atlas", as_of=ts)
+    slot.leases.accrue(lease.lease_id, calls=1, ms=250)
+
+    released = slot.leases.release(lease.lease_id, outcome, as_of=ts)
+
+    assert released.outcome == outcome
+    assert released.released_at is not None
+    assert (released.used_calls, released.used_ms) == (1, 250)
+    assert slot.leases.active() is None
+    assert lease.work_id not in {row["work_id"] for row in slot.leases.candidates(ts)}
+    with pytest.raises(ValueError, match="already released"):
+        slot.leases.release(lease.lease_id, outcome, as_of=ts)
+    assert (slot.projects.get(lease.project_id).reasoning_budget_calls,
+            slot.projects.get(lease.project_id).reasoning_budget_ms) == (1, 250)
+
+
 def test_grant_without_eligible_work_refuses_the_slot(conn, ts):
     projects = ProjectRegistry(conn)
     projects.register("solo", "architecture/ADR-006", "panel-parade/solo")
