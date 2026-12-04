@@ -2,14 +2,19 @@
   "manifest_version": 1,
   "files": [
     {
+      "path": "PROVISIONING.md",
+      "byte_size": 3427,
+      "sha256": "192af453d7a3ad5037fb6c3f2e799dd57f615b3ca9804128e0fd74c6bd79563b"
+    },
+    {
       "path": "brief-candidate.json",
       "byte_size": 3278,
       "sha256": "258eb4969635d62d84e8e7317706f8a9e0aaebcf231e5e27e55d5161ca9c742a"
     },
     {
-      "path": "PROVISIONING.md",
-      "byte_size": 3427,
-      "sha256": "192af453d7a3ad5037fb6c3f2e799dd57f615b3ca9804128e0fd74c6bd79563b"
+      "path": "evidence-report.md",
+      "byte_size": 8273,
+      "sha256": "3ebdb77ff092d9b35347697bbe3c9a7379e6062c62ada3bfed2d731eb9af2b17"
     },
     {
       "path": "registry-snapshot.json",

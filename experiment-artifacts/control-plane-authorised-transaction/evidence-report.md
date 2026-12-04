@@ -1,0 +1,139 @@
+# Control Plane Authorised Transaction — lifecycle evidence report
+
+## Observed Behaviour
+
+The fresh CP registry snapshot records project `made-runtime` and work item
+`made-runtime-cp-authorized-doc-path` as `Assigned`, `reasoning_class: large`,
+with no registered evidence refs. `ReasoningLeases.candidates()` returned it as
+the sole candidate. The CP compiler produced a diagnostic `cp-brief-v1` with
+`evidence_bundle: []` and `evidence_gap: true`; its canonical size is 1,449
+bytes and its digest is
+`761abaa0a1bc6cab7747f24ab2565c5f8faee677d23494502a9e566a05bcc533`.
+These values are preserved in `registry-snapshot.json` and
+`brief-candidate.json`.
+
+No grant request was made for this exact registry row: the snapshot explicitly
+records `lease_granted: false`, and its diagnostic reason is that no MADE
+handoff was produced. Therefore this run has no lease ID, grant timestamp, or
+deadline, and no MADE execution, file modification, verification, or CP
+write-back. Do not treat those unattempted stages as impossible based only on
+this run.
+
+The grant implementation does not read or validate the brief or its evidence
+bundle. It selects a candidate and inserts the lease. Existing test
+`test_candidate_order_is_red_then_amber_then_green_oldest_first` creates
+large items without evidence refs and calls `grant()` successfully
+(`test-harness/tests/spike/test_leases.py`, lines 34–38 and 77–91). This is
+direct evidence that the general grant path accepts a no-ref candidate; the
+specific transaction row's grant remains unattempted.
+The transition tests verify refs are attached for T4/T7 and that failed
+verification appends evidence while leaving the item `Claimed Complete`
+(`test-harness/tests/state_machine_v02/test_transition_table.py`, lines 122–125
+and 140–147; `test-harness/tests/register/test_register_and_state_machine.py`,
+lines 123–135).
+
+## Root Cause Assessment (implementation matches design vs diverges)
+
+**Classification: requirements/documentation mismatch; not a configuration
+issue, and not an established defect against the frozen contract.** The
+immutable, accepted authority is ADR-006, marked
+`Accepted — FROZEN` (`architecture/ADR-006-One-Slot-Two-Projects-Spike-Contract.md`,
+line 3). Contract v1 makes `large` work slot-eligible (lines 37–42), defines
+the evidence fields in the brief (lines 60–74), and says evidence-bundle entries
+come from `evidence_refs` (lines 133–135). It does not require the bundle to be
+non-empty before grant; the brief explicitly carries `evidence_gap` (lines
+68–70).
+
+Implementation details:
+
+- `Register.create` inserts the work item in `Assigned` and its `CREATE` audit
+  row; it has no evidence argument or evidence-ref insert
+  (`implementation/services/register.py`, lines 83–123).
+- T1 is `Assigned` → `Active` and requires an activity reference; T4 is
+  `Active` → `Claimed Complete` and requires an evidence reference; T7 is
+  `Assigned` → `Claimed Complete` for an Intent Owner decision
+  (`implementation/services/state_machine.py`, lines 42–60; matching draft
+  transition table in `specifications/State-Machine-Spec.md`, lines 24–31).
+  `_attach_evidence` is called by T4/T7 and by `verification_failed`, which
+  only accepts an item already in `Claimed Complete`
+  (`implementation/services/state_machine.py`, lines 177–178, 182–205,
+  206–240, 242–254).
+- Lease candidates require `reasoning_class='large'`, state `Assigned` or
+  `Active`, an active project, and no previous lease; no evidence predicate is
+  applied (`implementation/services/leases.py`, lines 26, 88–115). `grant()`
+  uses the first candidate and inserts the lease without a brief/evidence check
+  (lines 117–153).
+- The compiler derives `evidence_gap` from whether refs are empty and makes
+  `evidence_bundle` from those refs
+  (`implementation/briefs/compiler.py`, lines 116–121 and 171–192).
+
+There is a documentation divergence, but the relevant evidence document is
+explicitly **DRAFT**: `specifications/Evidence-Spec.md` says evidence may be
+attached while an item is `Active` or `Claimed Complete`, and that attachment
+alone does not change state (lines 3, 36–40). The current state-machine service
+has no attach-only operation for an `Active` item. The CLI documentation
+instead says evidence supplied on T1 is not stored, but its assertion that only
+T4/T7 attach refs is incomplete: `verification_failed` also appends refs while
+the item remains `Claimed Complete` (`implementation/cli/README.md`, lines
+45–47; `implementation/services/README.md`, lines 28–31;
+`implementation/services/state_machine.py`, lines 206–240). None of these
+implemented attachment paths accepts an `Active` item and leaves it eligible.
+Thus implementation behavior matches frozen Contract v1 on grant eligibility
+and brief shape, while not implementing the draft Evidence-Spec attachment
+rule. The approved design does not establish that the draft rule is binding,
+so this report does not call that divergence an implementation defect.
+
+## Capability Assessment
+
+**Can a genuine Control Plane Authorised Transaction occur under the current
+documented lifecycle?** Not as the requested evidence-backed, real-provider
+transaction under the current implemented lifecycle. CP can select and grant
+the `Assigned`/`large` item even when the compiled brief reports an empty bundle
+and `evidence_gap: true`; the grant path itself does not reject that condition.
+This is supported by the code path and the existing no-ref grant test cited
+above. The exact grant request for this transaction was not attempted, so its
+actual lease row and timestamps remain unproven.
+
+However, the transaction mission requires a CP brief with provider-workspace-
+relative evidence paths and an `item_4_edit_scope` before MADE is dispatched.
+Neither a non-empty bundle nor `item_4_edit_scope` is a requirement or field in
+frozen Contract v1; those are standing programme handoff constraints. The
+current service paths
+cannot attach such refs to this item while it remains lease-eligible: T1
+records activity but stores no refs; T4 attaches refs only when claiming the
+work delivered, moving it out of the eligible states; T7 is a decision-item
+path and also exits `Assigned`. The draft Evidence-Spec's attach-while-Active
+rule is not implemented. Accordingly, a grant plus a brief is supported with
+an empty bundle, but the required evidence-backed brief, MADE edit/verification,
+and CP write-back chain has not been demonstrated and cannot be assembled from
+the currently available CP paths without bypassing them.
+
+Pre-execution evidence is **not required by the frozen ADR-006 Contract v1**.
+The contract lists `evidence_gap` and `evidence_bundle` but does not state a
+non-empty pre-grant condition. T1 requires an activity reference in the draft
+State Machine Spec; T4 requires evidence when work is claimed complete. The
+separate requirement for evidence paths in the MADE handoff is a programme
+constraint imposed for this transaction. It conflicts with the implemented
+T4/T7-only evidence attachment behavior, and the draft Evidence-Spec itself
+describes an Active-state attachment capability that the implementation lacks.
+
+## Recommendation
+
+**FAIL** — the requested full evidence-backed transaction is not possible
+through the current documented CP paths without bypassing them. This is not a
+finding that `ReasoningLeases.grant()` rejects an empty evidence bundle: it
+does not check the bundle, and the exact grant for this row was not attempted.
+The failure is specifically the inability to supply the required pre-execution
+evidence-backed brief through the current implemented lifecycle. No milestone
+pass is claimed.
+
+## Provisioning and preserved evidence
+
+The registry is a fresh database initialized with CP's
+`implementation/schema/schema.sql` through `schema.db.open_programme_db`, then
+populated through `ProjectRegistry.register` and `Register.create`. No prior
+experiment database or seed fixture was reused. The full declaration and
+absolute database path are in `PROVISIONING.md`; the exact registered state and
+CP diagnostic brief are in `registry-snapshot.json` and `brief-candidate.json`.
+No source, schema, test, ADR, MADE workspace, or database state was changed for
+this report.
