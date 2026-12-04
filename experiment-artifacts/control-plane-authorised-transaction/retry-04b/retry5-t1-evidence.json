@@ -1,0 +1,20 @@
+{
+  "candidate_work_ids_before_grant": [
+    "made-runtime-cp-authorized-doc-path-retry-5"
+  ],
+  "evidence_refs": [
+    "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+  ],
+  "locator": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+  "provider_workspace_relative": true,
+  "source_provenance": "Approved locator grounded in committed retry-04 evidence and PROVISIONING.md",
+  "transition_result": {
+    "accepted": true,
+    "audit_id": 16,
+    "detail": null,
+    "new_state": "Active",
+    "reason_code": null,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+}

@@ -1,0 +1,47 @@
+{
+  "budget": {
+    "max_model_calls": 6,
+    "max_wall_clock_ms": 1200000
+  },
+  "derived_status": "RED",
+  "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+  "evidence_bundle": [
+    {
+      "line_end": 109,
+      "line_start": 100,
+      "path": "runtime/coding_provider_v1.py",
+      "why": "TRANSITION attached runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1 at seq 1"
+    }
+  ],
+  "evidence_gap": false,
+  "generated_at": "2026-12-04T17:31:54.299221+00:00",
+  "intent": "made-runtime/made-runtime-cp-authorized-doc-path-retry-5: README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+  "next_action": "implement, then attach evidence and claim complete",
+  "open_exceptions": [
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "PROGRESS_GAP"
+    }
+  ],
+  "pending_decisions": [],
+  "project_id": "made-runtime",
+  "relevant_observations": [],
+  "schema": "cp-brief-v1",
+  "verification": {
+    "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+    "expected": "exit code 0"
+  },
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+}

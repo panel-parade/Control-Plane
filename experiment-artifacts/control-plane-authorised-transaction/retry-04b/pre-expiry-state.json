@@ -1,0 +1,47 @@
+{
+  "checkpoint": "before waiting for the retry-04 deadline and running expire_stale()",
+  "committed_remediation_shas": [
+    "60a2163",
+    "088906fb5dbf96431609ef3e4120497bea84f34b"
+  ],
+  "evidence_refs": [
+    {
+      "audit_id": 14,
+      "evidence_id": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+      "seq": 1
+    }
+  ],
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T17:31:16.619129+00:00",
+    "granted_at": "2026-12-04T17:21:16.619129+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-4-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  },
+  "prior_commits": [
+    "60a2163d185aab79fb7a593d7e91719e3b9daf12",
+    "088906fb5dbf96431609ef3e4120497bea84f34b"
+  ],
+  "prior_cp_brief_path": "../retry-04/cp-brief.json",
+  "prior_made_input_path": "../retry-04/made-input.json",
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "provider_base_url_provenance": "Intent Owner reports coordinator independently verified HTTP 200 and iq3_xxs loaded",
+  "provider_contacted": false,
+  "provider_request_timeout_explicitly_configured": true,
+  "provider_request_timeout_seconds": 120,
+  "registry_snapshot_sha256": "9f5d5684afa9cba150dad1e7ed997775f4ff661ae108fbed52793a4820e0a14f",
+  "work_item": {
+    "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+    "last_update_ts": "2026-12-04T17:21:16.603074+00:00",
+    "project_id": "made-runtime",
+    "state": "Active",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  }
+}

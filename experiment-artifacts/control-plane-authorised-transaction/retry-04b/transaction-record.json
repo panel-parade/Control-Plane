@@ -1,0 +1,142 @@
+{
+  "active_lease_readback": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T17:51:54.299221+00:00",
+    "granted_at": "2026-12-04T17:31:54.299221+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "branch": "panel-parade-final-lease-lifecycle-phase",
+  "brief_bundle_id": "4e4cfa06774e14290bdf04ba87adf7c53cf4ae81a8e09457a4566ec1a2f667ca",
+  "canonical_byte_count": 1847,
+  "canonical_sha256": "4e4cfa06774e14290bdf04ba87adf7c53cf4ae81a8e09457a4566ec1a2f667ca",
+  "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+  "evidence_bundle": [
+    {
+      "line_end": 109,
+      "line_start": 100,
+      "path": "runtime/coding_provider_v1.py",
+      "why": "TRANSITION attached runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1 at seq 1"
+    }
+  ],
+  "evidence_gap": false,
+  "expected_verification_result": "exit code 0",
+  "fresh_brief_has_nonempty_evidence_bundle": true,
+  "grant_budget": {
+    "deadline_formula": "granted_at + 1,200,000 ms",
+    "max_model_calls": 6,
+    "max_wall_clock_ms": 1200000,
+    "wall_clock_parameter_classification": "Control Plane scheduling parameter, not a Contract v1 constant"
+  },
+  "head_before_commit": "088906fb5dbf96431609ef3e4120497bea84f34b",
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T17:51:54.299221+00:00",
+    "granted_at": "2026-12-04T17:31:54.299221+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "lease_grant_path": "services.leases.ReasoningLeases.grant",
+  "lease_lifecycle_remediation_commit": "60a2163d185aab79fb7a593d7e91719e3b9daf12",
+  "lease_lifecycle_remediation_committed": true,
+  "made_handoff_created": false,
+  "manifest_blob_normalization_commit": "088906fb5dbf96431609ef3e4120497bea84f34b",
+  "open_exceptions": [
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "PROGRESS_GAP"
+    }
+  ],
+  "open_exceptions_count": 4,
+  "open_exceptions_projection_explanation": "Three distinct open LONG_TERM_BLOCK ledger records correspond to older blocked retry work items; the compiler emits one {kind, age_min} object per open record but omits work_id, making all three entries identical at age_min 0. A fourth PROGRESS_GAP record belongs to the previously active retry-04 item after it passed the progress-gap threshold. This is projection-fidelity evidence only; no ledger or compiler change is made.",
+  "open_ledger_records": [
+    {
+      "detail": "blocked since 2026-12-04T14:49:31.761736+00:00, threshold 1800s",
+      "detected_ts": "2026-12-04T17:31:54.299221+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-LONG_TERM_BLOCK-1",
+      "type": "LONG_TERM_BLOCK",
+      "work_id": "made-runtime-cp-authorized-doc-path"
+    },
+    {
+      "detail": "blocked since 2026-12-04T16:46:21.739073+00:00, threshold 1800s",
+      "detected_ts": "2026-12-04T17:31:54.299221+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-retry-1-LONG_TERM_BLOCK-1",
+      "type": "LONG_TERM_BLOCK",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1"
+    },
+    {
+      "detail": "blocked since 2026-12-04T16:54:02.361707+00:00, threshold 1800s",
+      "detected_ts": "2026-12-04T17:31:54.299221+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-retry-2-LONG_TERM_BLOCK-1",
+      "type": "LONG_TERM_BLOCK",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2"
+    },
+    {
+      "detail": "no update for 637s, threshold 600s",
+      "detected_ts": "2026-12-04T17:31:54.299221+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-retry-4-PROGRESS_GAP-1",
+      "type": "PROGRESS_GAP",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+    }
+  ],
+  "prior_attempt_budget_ms": 600000,
+  "prior_budget_comparison": "Retries 01 through 04 used 600,000 ms; retry-5 uses 1,200,000 ms to satisfy the 20-minute CP scheduling window.",
+  "prior_commits": [
+    "60a2163d185aab79fb7a593d7e91719e3b9daf12",
+    "088906fb5dbf96431609ef3e4120497bea84f34b"
+  ],
+  "project_id": "made-runtime",
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "provider_base_url_provenance": "Intent Owner reports coordinator independently verified HTTP 200 and iq3_xxs loaded",
+  "provider_contacted": false,
+  "provider_request_timeout_explicitly_configured": true,
+  "provider_request_timeout_ms": 120000,
+  "provider_timeout_is_separate_from_cp_wall_clock_budget": true,
+  "provider_workspace_relative_locator": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+  "required_sentence": "Coding provider evidence paths are resolved relative to the provider workspace root.",
+  "retry04_expired_lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-4-1",
+  "retry04_expiry_outcome": "expired",
+  "retry04_expiry_timestamp": "2026-12-04T17:31:22.924340+00:00",
+  "retry04_same_item_grant_refusal": {
+    "attempted_at": "2026-12-04T17:31:22.924340+00:00",
+    "exception_type": "LookupError",
+    "message": "no slot-eligible work",
+    "reason": "ReasoningLeases.candidates excludes all items with any lease history",
+    "result": "rejected"
+  },
+  "source_database_sha256_after_grant": "90a6563863d328095fb6dc0434e7e014ce8a972f71a4db685f3836e8c5ec604f",
+  "t1_evidence_persistence_commit": "60a2163d185aab79fb7a593d7e91719e3b9daf12",
+  "t1_evidence_persistence_committed": true,
+  "target_digest_after_provider": null,
+  "target_digest_baseline": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "target_path": "README_runtime.md",
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-5",
+  "verification_command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+}

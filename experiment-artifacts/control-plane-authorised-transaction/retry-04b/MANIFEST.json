@@ -1,0 +1,80 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "cp-brief.json",
+      "byte_size": 2091,
+      "sha256": "768cd9f9621c6b9526b872777c9b0f78125e1ff603366c05274d2cceeff9928d"
+    },
+    {
+      "path": "lease-grant.json",
+      "byte_size": 415,
+      "sha256": "498af9b65c8bcf92f11437cadca3ce6fa89b083df408b7151b879899615ac072"
+    },
+    {
+      "path": "made-input.json",
+      "byte_size": 2556,
+      "sha256": "5561feeae337f5ddbee0834cc5a8ee7d58dd12798738acf7896ba4af1b593e71"
+    },
+    {
+      "path": "pre-expiry-state.json",
+      "byte_size": 2067,
+      "sha256": "c4d43d9516fef804be45bd3b50a20656d61a9ed99de73d46cdce6e7d725812a0"
+    },
+    {
+      "path": "registry-after-expiry.db",
+      "byte_size": 172032,
+      "sha256": "85b3ded583d7cc4e8c7dd9f0fe0b22001cbeb1a4e2a4024e51711cecc7ca525b"
+    },
+    {
+      "path": "registry-after-retry5-grant.db",
+      "byte_size": 172032,
+      "sha256": "90a6563863d328095fb6dc0434e7e014ce8a972f71a4db685f3836e8c5ec604f"
+    },
+    {
+      "path": "registry-after-retry5-t1.db",
+      "byte_size": 172032,
+      "sha256": "3e637bd04e9daf9d1d714c9e13b8b630128bf96ff0147991bbdbd6a1ec894a48"
+    },
+    {
+      "path": "registry-before-expiry.db",
+      "byte_size": 172032,
+      "sha256": "9f5d5684afa9cba150dad1e7ed997775f4ff661ae108fbed52793a4820e0a14f"
+    },
+    {
+      "path": "retry04-grant-refusal.json",
+      "byte_size": 2890,
+      "sha256": "e1f02f7908cdae8d5f19d83357de42bffdff293f81094035e3d0f4746a22be83"
+    },
+    {
+      "path": "retry04-post-expiry-brief.json",
+      "byte_size": 2090,
+      "sha256": "0d6ed1caa40b07e789275e9ac8a58e58226292730c9c786990a1ea1cad5de342"
+    },
+    {
+      "path": "retry04b-record.json",
+      "byte_size": 4238,
+      "sha256": "0de3dbdc9543283fee4b4898dcd27e93017c2b54c11ebdc96062660c62a32f1c"
+    },
+    {
+      "path": "retry04b-status.md",
+      "byte_size": 1886,
+      "sha256": "d729ac04d310928378f59192405a3e06352923fcb0634513b340931f8f7af420"
+    },
+    {
+      "path": "retry5-registration.json",
+      "byte_size": 946,
+      "sha256": "85f0177f9cec58037dc8723c6bf6ba8889da1498f0f0c9e8da39823e302bd1cb"
+    },
+    {
+      "path": "retry5-t1-evidence.json",
+      "byte_size": 776,
+      "sha256": "3cb2f982ccad868d596a7cec6e397dfd3986b3fdaaa7132dfbdbe55100af022f"
+    },
+    {
+      "path": "transaction-record.json",
+      "byte_size": 6941,
+      "sha256": "6acc47749459f018fc881f3dac4fcf05b8ba2d96fed97321220bb2832c2ab100"
+    }
+  ]
+}

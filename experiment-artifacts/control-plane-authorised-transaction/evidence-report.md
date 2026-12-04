@@ -150,11 +150,23 @@ compiler projection and T4/T7/verification-failure behavior remain unchanged.
 
 The retry-03 lease was subsequently closed through
 `ReasoningLeases.release(..., "blocked")`, retaining its 1 call / 13,792 ms.
-Retry-04 is now registered, activated through T1 with the approved
-`runtime/coding_provider_v1.py#L100-L109` locator, and granted a fresh lease.
-Its exact CP-compiled MADE input has a one-entry `evidence_bundle`,
-`evidence_gap: false`, bundle ID
-`4a1938f08d34b707d5a0925543d59c7bafa49951142febc5ed613aa320675cb4`, and
-1,771 canonical bytes. See `retry-04/` for the transaction record, payload,
-lease closure, and before/after registry snapshots. No provider request was
-made; a separate authorization is required before MADE execution.
+Retry-04 was registered and activated through T1 with the approved
+`runtime/coding_provider_v1.py#L100-L109` locator, then expired normally.
+`ReasoningLeases.grant()` refused a second lease for that same item because
+candidate selection excludes all work with lease history. Retry-5 was then
+registered as a new work item with the same criterion and locator, activated
+through T1, and granted. Its exact CP-compiled MADE input has a one-entry
+`evidence_bundle`, `evidence_gap: false`, bundle ID
+`4e4cfa06774e14290bdf04ba87adf7c53cf4ae81a8e09457a4566ec1a2f667ca`, and
+1,847 canonical bytes. The retry-5 Control Plane wall-clock scheduling budget
+is 1,200,000 ms (20 minutes), distinct from the explicitly recorded 120,000-ms
+provider request timeout; prior attempts used 600,000 ms. See `retry-04/` and
+`retry-04b/` for the grant and expiry/refusal evidence.
+
+At retry-5 compilation, `open_exceptions` contained four entries: three
+identical `LONG_TERM_BLOCK` projections from separate blocked work items and
+one `PROGRESS_GAP`. `BriefCompiler._open_exceptions()` emits one `{kind,
+age_min}` object per open ledger record without a work ID, so the three
+long-term-block entries are indistinguishable. This is recorded as a
+projection-fidelity observation only; neither the compiler nor the ledger was
+changed. No MADE handoff or provider request has occurred.

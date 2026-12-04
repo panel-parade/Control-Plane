@@ -1,0 +1,18 @@
+{
+  "assigned_to": "made-coding-provider",
+  "block_reason": null,
+  "created_ts": "2026-12-04T17:31:22.937962+00:00",
+  "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+  "estimated_cost_ms": 600000,
+  "evidence_refs": [
+    "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+  ],
+  "item_type": "Execution",
+  "last_update_ts": "2026-12-04T17:31:22.940392+00:00",
+  "project_id": "made-runtime",
+  "reasoning_class": "large",
+  "required": true,
+  "state": "Active",
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-5",
+  "work_type": "document"
+}
