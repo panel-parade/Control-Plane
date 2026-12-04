@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "lease-authority-convergence.md",
-      "byte_size": 19247,
-      "sha256": "d1404509751a60de5766984c8c84961fa14219f992421843f004a5c4e82e8ca5"
+      "byte_size": 19179,
+      "sha256": "645992976211f6c761c69d77fb2ca1084bdb49cc9781e724a6a5e0cc1376eb59"
     },
     {
       "path": "ordering-consistency.md",
-      "byte_size": 14872,
-      "sha256": "12370ed4906a982590d3577e049ee30a67859ca740bb98994911fe6775cc0958"
+      "byte_size": 14768,
+      "sha256": "2f9ca8f6c67de254b73e61f63cbe96ac565a113dbce1a1a18dd45359d6310c72"
     }
   ]
 }
