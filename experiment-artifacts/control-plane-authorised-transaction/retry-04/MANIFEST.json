@@ -3,23 +3,23 @@
   "files": [
     {
       "path": "cp-brief.json",
-      "byte_size": 2002,
-      "sha256": "18f115f11df00d02a088e8267edf02af80fd3ae5767bfcf06057e8513b6691d3"
+      "byte_size": 1963,
+      "sha256": "c77e2bd367cd01b40a9d31c4d7c20a24d095bfb00b900f26690cd09de80b3102"
     },
     {
       "path": "lease-grant.json",
-      "byte_size": 428,
-      "sha256": "d52afc2e1d43db5761beb07949e526b60b035126dfa638a85bff78cddd9fcf51"
+      "byte_size": 414,
+      "sha256": "2e387051a50ad6b7b39bea532dacc3a191473fc678b7c08c7f7937e7b48b79d5"
     },
     {
       "path": "made-input.json",
-      "byte_size": 2488,
-      "sha256": "d129cf58fd9cb58ee4b2d2204f73b367ea2c936755ee1229894a5c5f619a79f6"
+      "byte_size": 2467,
+      "sha256": "c72128277d044aa5c810f05415eb81a2501bb91c7db4dd35136a96282ab5c3af"
     },
     {
       "path": "prior-lease-closure.json",
-      "byte_size": 2821,
-      "sha256": "39f143f3a97d616edf0caf1d15bb639ff4b3f746f81eb8fd1a2804c936cd1662"
+      "byte_size": 2755,
+      "sha256": "f10eaab47f0277ff35ea9cf95da67cf72d14dae7bc6ea30571bd812c6a180f71"
     },
     {
       "path": "registry-after-grant.db",
@@ -43,18 +43,18 @@
     },
     {
       "path": "retry-result.md",
-      "byte_size": 879,
-      "sha256": "5c65dfd227fcffb46cb4e964cb90867a30466e723d878419d1b59fc585cad119"
+      "byte_size": 866,
+      "sha256": "e9dcebcfefcac4bbca2983b44aaf8e22109cf90da56f2ee102978c0e8917c5f1"
     },
     {
       "path": "t1-evidence.json",
-      "byte_size": 709,
-      "sha256": "790a7c1b3ad5c3ef446e75311cd20debcf6eef9902064c0966e76234876a06b3"
+      "byte_size": 692,
+      "sha256": "2312091e83bf01de60599a8023dead7fd33c3800254f43e9af0e22ebd99c4e0c"
     },
     {
       "path": "transaction-record.json",
-      "byte_size": 4298,
-      "sha256": "e8afb70e670d677e662bce0743683b1721547e4cb1f462661fb5f23139ae0cb6"
+      "byte_size": 4215,
+      "sha256": "aeefa5b0301a7f464808208b2ab354f421490bb40cb8f2bd37b8a00b32b7db63"
     }
   ]
 }
