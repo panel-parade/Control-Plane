@@ -1,0 +1,25 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "brief-candidate.json",
+      "byte_size": 3278,
+      "sha256": "258eb4969635d62d84e8e7317706f8a9e0aaebcf231e5e27e55d5161ca9c742a"
+    },
+    {
+      "path": "PROVISIONING.md",
+      "byte_size": 3490,
+      "sha256": "2007ad40545c25391cced51c48505009b857089017bef6f7315482c6077249d5"
+    },
+    {
+      "path": "registry-snapshot.json",
+      "byte_size": 6129,
+      "sha256": "800d15149541dfd9afdf9b72def9c16be3ec13f1d91b8bff462fd4337ad52294"
+    },
+    {
+      "path": "registry.db",
+      "byte_size": 163840,
+      "sha256": "8a74f6c22014c527687dae6b8cd51eead2736602eeea7d14a5b6bf2b9cba4f92"
+    }
+  ]
+}

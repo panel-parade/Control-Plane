@@ -1,0 +1,87 @@
+{
+  "provisioning": {
+    "registration_call_paths": [
+      "schema.db.open_programme_db",
+      "services.projects.ProjectRegistry.register",
+      "services.register.Register.create"
+    ],
+    "schema_applied": "implementation/schema/schema.sql via schema.db.initialize",
+    "database_path": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\state\\control-plane-authorised-transaction.db",
+    "fresh_database": true,
+    "prior_experiment_database_or_seed_fixture_reused": false
+  },
+  "project": {
+    "project_id": "made-runtime",
+    "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+    "repo_path": "panel-parade/MADE-runtime",
+    "status": "active",
+    "created_at": "2026-12-04T13:36:35.633628+00:00",
+    "last_attested_at": null,
+    "reasoning_budget_calls": 0,
+    "reasoning_budget_ms": 0
+  },
+  "work_item": {
+    "work_id": "made-runtime-cp-authorized-doc-path",
+    "project_id": "made-runtime",
+    "state": "Assigned",
+    "assigned_to": "made-coding-provider",
+    "item_type": "Execution",
+    "work_type": "document",
+    "reasoning_class": "large",
+    "estimated_cost_ms": 600000,
+    "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+    "registered_evidence_refs": []
+  },
+  "lease_candidate_check": {
+    "candidate_count": 1,
+    "work_id_is_candidate": true,
+    "candidate_rows": [
+      {
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "project_id": "made-runtime",
+        "assigned_to": "made-coding-provider",
+        "state": "Assigned",
+        "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+        "block_reason": null,
+        "required": 1,
+        "created_ts": "2026-12-04T13:36:35.636882+00:00",
+        "last_update_ts": "2026-12-04T13:36:35.636882+00:00",
+        "item_type": "Execution",
+        "work_type": "document",
+        "reasoning_class": "large",
+        "estimated_cost_ms": 600000
+      }
+    ],
+    "lease_granted": false,
+    "reason_not_granted": "CP brief has no registered evidence bundle; no MADE handoff was produced."
+  },
+  "cp_compiled_brief_diagnostic": {
+    "bundle_id": "761abaa0a1bc6cab7747f24ab2565c5f8faee677d23494502a9e566a05bcc533",
+    "byte_count": 1449,
+    "canonical": "{\"budget\":{\"max_model_calls\":6,\"max_wall_clock_ms\":600000},\"derived_status\":\"GREEN\",\"done_criterion\":\"README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \\\"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\\\" | expect: exit code 0\",\"evidence_bundle\":[],\"evidence_gap\":true,\"generated_at\":\"2026-12-04T13:36:35.636882+00:00\",\"intent\":\"made-runtime/made-runtime-cp-authorized-doc-path: README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \\\"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\\\" | expect: exit code 0\",\"next_action\":\"activate the item under a reasoning lease\",\"open_exceptions\":[],\"pending_decisions\":[],\"project_id\":\"made-runtime\",\"relevant_observations\":[],\"schema\":\"cp-brief-v1\",\"verification\":{\"command\":\"python -c \\\"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\\\"\",\"expected\":\"exit code 0\"},\"work_id\":\"made-runtime-cp-authorized-doc-path\"}",
+    "payload": {
+      "schema": "cp-brief-v1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "generated_at": "2026-12-04T13:36:35.636882+00:00",
+      "intent": "made-runtime/made-runtime-cp-authorized-doc-path: README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "derived_status": "GREEN",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "open_exceptions": [],
+      "relevant_observations": [],
+      "evidence_gap": true,
+      "pending_decisions": [],
+      "evidence_bundle": [],
+      "verification": {
+        "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+        "expected": "exit code 0"
+      },
+      "budget": {
+        "max_model_calls": 6,
+        "max_wall_clock_ms": 600000
+      },
+      "next_action": "activate the item under a reasoning lease"
+    },
+    "evidence_bundle_empty": true
+  }
+}
