@@ -35,15 +35,18 @@ def _prepare(artifacts, workspace, now=None):
     )
 
 
-def _made_outputs(artifacts, handback, *, provider_result=None):
+def _made_outputs(artifacts, handback, *, consumed=True, provider_result=None):
     stdout_path = artifacts / "made-stdout-source.json"
     handback_path = artifacts / "made-handback-source.json"
     stdout_path.write_text(json.dumps({
         "report": {
             "lease_usage": {
                 "lease_id": handback["lease_id"],
-                "consumed": True,
-                "usage": {"model_calls": handback["used_calls"], "wall_clock_ms": 1500},
+                "consumed": consumed,
+                "usage": {
+                    "model_calls": handback["used_calls"],
+                    "wall_clock_ms": 1500 if consumed else 0,
+                },
             },
             "provider_result": provider_result or {"outcome": "generated"},
         }
@@ -52,14 +55,16 @@ def _made_outputs(artifacts, handback, *, provider_result=None):
     return stdout_path, handback_path
 
 
-def _handback(prepared, *, status="completed", verification=True, digest=None):
+def _handback(
+    prepared, *, status="completed", verification=True, digest=None, used_calls=1
+):
     return {
         "transaction_id": WORK_ID,
         "work_id": WORK_ID,
         "lease_id": prepared["lease_id"],
         "completion_status": status,
         "verification_outcome": verification,
-        "used_calls": 1,
+        "used_calls": used_calls,
         "target_path": TARGET_PATH,
         "resulting_digest": digest,
         "provider_elapsed_ms": 1500,
@@ -184,3 +189,24 @@ def test_complete_rejects_target_outside_authorised_scope(tmp_path):
 
     with pytest.raises(ValueError, match="outside the CP authorised_scope"):
         complete(artifacts, stdout_path, handback_path, workspace_access_root=workspace)
+
+
+def test_complete_closes_explicit_made_rejection_without_usage(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    handback = _handback(
+        prepared, status="failed", verification=False, used_calls=0
+    )
+    stdout_path, handback_path = _made_outputs(
+        artifacts, handback, consumed=False, provider_result={"outcome": "rejected"}
+    )
+
+    result = complete(
+        artifacts, stdout_path, handback_path, workspace_access_root=workspace
+    )
+
+    assert result["made_acceptance"]["consumed"] is False
+    assert result["final_state"] == "Active"
+    assert result["lease_usage_after"]["used_calls"] == 0
+    assert result["lease_release"]["outcome"] == "failed"

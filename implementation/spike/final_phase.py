@@ -432,8 +432,10 @@ def _lease_usage(stdout: dict) -> dict:
     for field in ("model_calls", "wall_clock_ms"):
         if type(usage[field]) is not int or usage[field] < 0:
             raise ValueError(f"MADE usage.{field} must be a non-negative integer")
-    if receipt["consumed"] is not True:
-        raise ValueError("MADE did not acknowledge consuming the CP lease")
+    if type(receipt["consumed"]) is not bool:
+        raise ValueError("MADE lease_usage consumed must be boolean")
+    if receipt["consumed"] is False and any(usage.values()):
+        raise ValueError("MADE cannot report usage when the CP lease was not consumed")
     return receipt
 
 
