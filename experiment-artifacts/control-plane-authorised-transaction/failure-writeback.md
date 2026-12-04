@@ -8,15 +8,15 @@ No file was edited, the target digest remained
 verification was `not_run`. The committed MADE execution evidence measures
 2,426 ms; the handback itself reports one call but no duration.
 
-Control Plane recorded the actual usage as 1 call and 2,426 ms. It recorded the
-work item through its existing `Assigned → Active → Blocked` transitions, with
-the provider-unavailable reason, and added no evidence references. It did not
-mark the item complete or verified.
+CP first attempted the handback's exact lease outcome, `failed`. The API
+rejected it with `ValueError: unknown lease outcome: 'failed'`. The supported
+lease outcomes are `completed`, `parked`, `over_budget`, and `expired`; the
+failure was not mapped to any of them.
 
-CP then attempted the handback's exact lease outcome, `failed`. The API rejected
-it with `ValueError: unknown lease outcome: 'failed'`. The supported lease
-outcomes are `completed`, `parked`, `over_budget`, and `expired`; the failure
-was not mapped to any of them. The lease therefore remains active with
+CP then recorded the actual usage as 1 call and 2,426 ms. It recorded the work
+item through its existing `Assigned → Active → Blocked` transitions, with the
+provider-unavailable reason, and added no evidence references. It did not mark
+the item complete or verified. The lease remains active with
 `released_at=null` and `outcome=null`; lease closure was not achieved.
 
 The CP transaction identifier is the lease ID, while MADE's handback

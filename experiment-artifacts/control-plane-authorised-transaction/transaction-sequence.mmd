@@ -1,0 +1,15 @@
+flowchart TD
+    A["CP selects registered Assigned work item"] --> B["ReasoningLeases.grant succeeds"]
+    B --> C["Lease persisted: lease-made-runtime-cp-authorized-doc-path-1"]
+    C --> D["CP compiles cp-brief-v1 and exact MADE payload"]
+    D --> E["MADE verifies exact payload"]
+    E --> F["One real Strata call"]
+    F -->|"provider_unavailable"| G["No file edit; target digest unchanged"]
+    G --> H["Verification NOT RUN"]
+    G --> I["MADE handback: failed; used_calls=1"]
+    I --> J["CP attempts lease outcome: failed"]
+    J -->|"ValueError: unknown lease outcome: 'failed'"| K["Lease release REJECTED; no mapping"]
+    K --> L["CP accrues 1 call / 2,426 ms"]
+    L --> M["CP item: Assigned -> Active -> Blocked"]
+    M --> N["Active past deadline; released_at=null; outcome=null"]
+    O["Intent Owner context: Strata loopback unavailable while model server downloads; not independently verified"] -.-> F

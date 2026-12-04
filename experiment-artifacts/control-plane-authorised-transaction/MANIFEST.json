@@ -23,8 +23,8 @@
     },
     {
       "path": "failure-writeback.md",
-      "byte_size": 1490,
-      "sha256": "a490f0933b3bab8a40a18e2d7ec9b5dc9f3d5c0aaad79bf188f628c760129c90"
+      "byte_size": 1475,
+      "sha256": "fb3eec8ede1065a3a8e5fb8a95793bc4509d38c6c4f5095934b1127d58d04570"
     },
     {
       "path": "grant-handoff.md",
@@ -87,6 +87,11 @@
       "sha256": "04349a0f2427ba88223b6897c09e29a07dbb97a47c3777181e7f7adcdf866f6c"
     },
     {
+      "path": "proof-summary.md",
+      "byte_size": 2303,
+      "sha256": "3c5880cabfb13f41eacef1337d3d0404c817d7bb2237fffe1ddefcf3ac6b7bdf"
+    },
+    {
       "path": "registry-after-failed-handback.db",
       "byte_size": 163840,
       "sha256": "59ef7f7e7f662a4763538c4794a7d9ce5272c7e7f610271ffad5cbee896460c4"
@@ -110,6 +115,11 @@
       "path": "registry.db",
       "byte_size": 163840,
       "sha256": "8a74f6c22014c527687dae6b8cd51eead2736602eeea7d14a5b6bf2b9cba4f92"
+    },
+    {
+      "path": "transaction-sequence.mmd",
+      "byte_size": 919,
+      "sha256": "fb385fc18cb9bd1d7a66d9f9f5f40011b7b364fa6f36c8f1413b7a29addb7168"
     },
     {
       "path": "writeback-result.json",
