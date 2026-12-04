@@ -1,0 +1,66 @@
+{
+  "anchor": {
+    "bytes": 21514,
+    "line_count": 92,
+    "path": "README.md",
+    "registered_locator": "README.md#L1-L92@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+    "sha256": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+    "t1_audit_id": 4
+  },
+  "audit_history": [
+    {
+      "audit_id": 1,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "audit_id": 2,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "audit_id": 3,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    },
+    {
+      "audit_id": 4,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    }
+  ],
+  "lease_history": [
+    {
+      "deadline": "2026-12-04T21:54:28.301108+00:00",
+      "lease_id": "lease-seek-milestone-35b-scope-proof-01-1",
+      "outcome": "blocked",
+      "project_id": "seek",
+      "used_calls": 0,
+      "used_ms": 0,
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "deadline": "2026-12-04T22:13:10.313643+00:00",
+      "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+      "outcome": null,
+      "project_id": "seek",
+      "used_calls": 0,
+      "used_ms": 0,
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    }
+  ],
+  "new_work_id": "seek-milestone-35b-scope-proof-02",
+  "observed_at": "2026-12-04T21:47:04.039136+00:00",
+  "prior_blocked_work_id": "seek-milestone-35b-scope-proof-01",
+  "target_at_prepare": {
+    "exists": false,
+    "parent_exists": true,
+    "path": "docs/milestone-3-5b-scope-proof.txt"
+  },
+  "workspace_mapping_verified_at_prepare": true,
+  "workspace_root": "/home/wildo/projects/SEEK"
+}

@@ -3,7 +3,7 @@ Control Plane Milestone 3.5 validation
 Command:
 python -m pytest -q test-harness\tests
 
-Result: 952 passed in 29.16s (exit code 0), including the explicit MADE workspace-authorization rejection and zero-usage blocked lease closure.
+Result: 953 passed in 29.69s (exit code 0), including explicit MADE workspace-authorization rejection, zero-usage blocked closure, and a fresh candidate/lease in the same DB.
 
 Command:
 git diff --check
@@ -15,3 +15,6 @@ One attempt; driver exit code 1; stdout error DispatchAuthorizationError; dispat
 
 Control Plane write-back:
 Lease lease-seek-milestone-35b-scope-proof-01-1 released blocked at 2026-12-04T21:40:39.538642+00:00; 0 calls / 0 ms; target absent; work item remains Active.
+
+Follow-up candidate:
+`seek-milestone-35b-scope-proof-02` registered in the same database with fresh README evidence at T1 audit 4. Lease `lease-seek-milestone-35b-scope-proof-02-1` granted for 6 calls / 1,800,000 ms; deadline 2026-12-04T22:13:10.313643+00:00. WSL-hosted MADE dispatch awaits coordinator handback.
