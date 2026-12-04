@@ -1,8 +1,37 @@
 {
   "audit_chains_are_distinct": true,
+  "budget_is_control_plane_scheduling_parameter": true,
   "intent_ref": "/home/wildo/projects/SAGE",
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:17:08.283793+00:00",
+    "granted_at": "2026-12-04T19:57:08.283793+00:00",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "outcome": null,
+    "project_id": "sage",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "sage-shared-slot-demo-01"
+  },
   "lease_granted": false,
+  "made_brief_bundle_id": "6206e1f45599bdb70533e60e3e70183ac62590f3342b5d1d1c98ee723043ebe3",
+  "made_brief_canonical_byte_count": 1821,
+  "made_brief_evidence_bundle": [
+    {
+      "line_end": 3,
+      "line_start": 1,
+      "path": "README.md",
+      "why": "TRANSITION attached README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5 at seq 1"
+    }
+  ],
+  "made_brief_evidence_gap": false,
   "made_handoff_sent": false,
+  "payload_byte_count": 2355,
+  "payload_path": "made-input.json",
+  "payload_sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14",
   "pregrant_checks": {
     "brief_has_nonempty_bundle_and_no_gap": {
       "bundle_id": "08143b6107201063246b1f41c00e2ba47030b3590e4eed6da58aa61db8fc2110",
@@ -69,6 +98,7 @@
   "provider_contacted_by_control_plane": false,
   "provider_endpoint": "http://127.0.0.1:47831/v1",
   "provider_id": "strata",
+  "provider_request_timeout_ms": 120000,
   "provider_timeout_ms": 120000,
   "registered_locator": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
   "repo_path": "/home/wildo/projects/SAGE",
@@ -131,6 +161,7 @@
     }
   ],
   "seek_closed_before_sage": true,
+  "seek_lease_closed_before_grant": true,
   "source_repository_branch": "main",
   "source_repository_head": "567b9d1a737c9db14fe18bf622211d9e91f2ec75",
   "source_sha256_computation_1": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
@@ -141,6 +172,8 @@
     "audit_id": 27,
     "new_state": "Active"
   },
+  "target_file": "docs/shared-slot-sage.txt",
   "target_path": "docs/shared-slot-sage.txt",
+  "target_workspace": "/home/wildo/projects/SAGE",
   "work_id": "sage-shared-slot-demo-01"
 }
