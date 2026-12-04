@@ -89,6 +89,10 @@ def test_prepare_registers_real_evidence_and_writes_scoped_input(tmp_path):
         (workspace / "README.md").read_bytes()
     ).hexdigest()
     assert dispatch["evidence_anchor"]["locator"].startswith("README.md#L1-L2@sha256:")
+    assert dispatch["evidence_anchor"]["t1_audit_id"] > 0
+    assert dispatch["workspace_mapping_verified"] is True
+    assert dispatch["target_existed_at_prepare"] is False
+    assert dispatch["target_parent_existed_at_prepare"] is True
     assert payload["brief"]["bundle_id"] == result["brief_bundle_id"]
     assert result["restart_resumed_same_lease"] is True
     (workspace / TARGET_PATH).write_bytes(TARGET_TEXT)
@@ -114,6 +118,8 @@ def test_complete_verifies_scoped_target_writes_back_and_closes_lease(tmp_path):
 
     assert result["made_acceptance"]["consumed"] is True
     assert result["provider_result"] == {"outcome": "generated"}
+    assert len(result["made_stdout_sha256"]) == 64
+    assert len(result["made_handback_sha256"]) == 64
     assert result["target_verification"]["passed"] is True
     assert result["final_state"] == "Complete"
     assert result["lease_usage_before"]["used_calls"] == 0

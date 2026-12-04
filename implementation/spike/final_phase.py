@@ -361,7 +361,11 @@ def prepare(
                 "bytes": len(anchor_bytes),
                 "sha256": anchor_digest,
                 "line_count": anchor_lines,
+                "t1_audit_id": activated.audit_id,
             },
+            "workspace_mapping_verified": True,
+            "target_existed_at_prepare": False,
+            "target_parent_existed_at_prepare": target_file.parent.is_dir(),
             "provider_base_url": PROVIDER_BASE_URL,
             "timeout_ms": PROVIDER_TIMEOUT_MS,
             "project_attested_at": projects.get(PROJECT_ID).last_attested_at,
@@ -459,6 +463,7 @@ def complete(
     stdout = json.loads(raw_stdout)
     handback = json.loads(raw_handback)
     receipt = _lease_usage(stdout)
+    stdout_report = stdout.get("report", stdout)
     dispatch = json.loads(dispatch_path.read_text(encoding="utf-8"))
     payload = json.loads(payload_path.read_text(encoding="utf-8"))
     payload_bytes = payload_path.read_bytes()
@@ -618,7 +623,14 @@ def complete(
             "received_at": received_at.isoformat(),
             "made_input_digest": payload_digest,
             "made_acceptance": receipt,
-            "provider_result": handback.get("provider_result"),
+            "provider_result": (
+                handback.get("provider_result")
+                if handback.get("provider_result") is not None
+                else stdout_report.get("provider_result")
+                if isinstance(stdout_report, dict) else None
+            ),
+            "made_stdout_sha256": hashlib.sha256(raw_stdout.encode("utf-8")).hexdigest(),
+            "made_handback_sha256": hashlib.sha256(raw_handback.encode("utf-8")).hexdigest(),
             "handback": handback,
             "target_verification": {
                 "target_path": handback["target_path"],
