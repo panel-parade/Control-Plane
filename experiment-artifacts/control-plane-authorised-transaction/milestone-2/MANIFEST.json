@@ -32,12 +32,42 @@
       "sha256": "4cac9241066d9168d008d0f740709164eb74a82e33c339346374b688502a4234"
     },
     {
+      "path": "seek/grant-result.json",
+      "byte_size": 591,
+      "sha256": "25ab198821a48940412a228fe0de7b9728e1c70a3036d80b9c7c15b18edcdae8"
+    },
+    {
+      "path": "seek/lease-grant.json",
+      "byte_size": 1637,
+      "sha256": "ab6395a1b475563a514371f1de90a027f6a2fc9ccefd16d35386c3f434d30d00"
+    },
+    {
+      "path": "seek/lease-payload.md",
+      "byte_size": 908,
+      "sha256": "13b1413af513f95469c3fc250cbbdea514aef87c1b123c923e269c591122d638"
+    },
+    {
+      "path": "seek/made-input.json",
+      "byte_size": 2355,
+      "sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8"
+    },
+    {
       "path": "seek/registration-result.json",
       "byte_size": 1572,
       "sha256": "b28045d72a54588c656eb969865a3a7a76fc33ace9f197c3e2e31720b3a643f6"
     },
     {
+      "path": "seek/registry-after-grant.db",
+      "byte_size": 172032,
+      "sha256": "a84450eea98211f55bae2d8defdcc3ae3fc9199ef0bb36d69ada063a90c3451d"
+    },
+    {
       "path": "seek/registry-after-t1.db",
+      "byte_size": 172032,
+      "sha256": "d20689b84d8810ef9ed6b533c48516045b75fd00a2913e091d2cb1e9a5d2c9e7"
+    },
+    {
+      "path": "seek/registry-before-grant.db",
       "byte_size": 172032,
       "sha256": "d20689b84d8810ef9ed6b533c48516045b75fd00a2913e091d2cb1e9a5d2c9e7"
     },
@@ -48,8 +78,8 @@
     },
     {
       "path": "seek/transaction-record.json",
-      "byte_size": 3593,
-      "sha256": "edf3c2b4b46cf1015c62a76e25c661c212daa3eead63f07d68ec6c796505b53f"
+      "byte_size": 1454,
+      "sha256": "64975806cb15a1f5be2f6dd0ff765b514d3fc12d5e5f7b4b8edbff938b1d8118"
     }
   ]
 }
