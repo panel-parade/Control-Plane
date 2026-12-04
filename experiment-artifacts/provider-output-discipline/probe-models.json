@@ -1,0 +1,12 @@
+{
+  "status": 200,
+  "headers": {
+    "Server": "BaseHTTP/0.6 Python/3.12.15",
+    "Date": "Fri, 04 Dec 2026 09:52:31 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "941",
+    "Connection": "close"
+  },
+  "raw_text": "{\"object\": \"list\", \"data\": [{\"id\": \"qwen3.8-flash-next-iq3_xxs\", \"object\": \"model\", \"created\": 1796373362, \"owned_by\": \"strata\", \"status\": {\"value\": \"loaded\"}, \"max_model_len\": 131072, \"context_length\": 131072, \"max_context_length\": 131072, \"limit\": {\"context\": 131072, \"output\": 131064}, \"meta\": {\"n_ctx\": 131072, \"llamaswap\": {\"max_output_tokens\": 131064}}, \"architecture\": {\"input_modalities\": [\"text\", \"image\"], \"output_modalities\": [\"text\"]}, \"aliases\": [\"iq3_xxs\"]}, {\"id\": \"iq3_xxs\", \"object\": \"model\", \"created\": 1796373362, \"owned_by\": \"strata\", \"status\": {\"value\": \"loaded\"}, \"max_model_len\": 131072, \"context_length\": 131072, \"max_context_length\": 131072, \"limit\": {\"context\": 131072, \"output\": 131064}, \"meta\": {\"n_ctx\": 131072, \"llamaswap\": {\"max_output_tokens\": 131064}}, \"architecture\": {\"input_modalities\": [\"text\", \"image\"], \"output_modalities\": [\"text\"]}, \"aliases\": [\"iq3_xxs\"], \"alias_of\": \"qwen3.8-flash-next-iq3_xxs\"}]}",
+  "elapsed_ms": 28
+}

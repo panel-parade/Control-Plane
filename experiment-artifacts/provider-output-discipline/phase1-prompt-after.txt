@@ -1,0 +1,24 @@
+AFTER STATE — verbatim post-change provider instruction text
+Commit base: panel-parade-strata-invalid-response-diagnosis (working tree at Phase 1)
+
+1) runtime/coding_provider_v1.py — published vocabulary constant (after CODING_ERROR_CODES, L43-45)
+
+# Published to providers so a blocked/failed envelope can only name a code the
+# envelope validator accepts.
+_CODING_ERROR_CODE_LIST = ", ".join(sorted(CODING_ERROR_CODES))
+
+Expanded value of _CODING_ERROR_CODE_LIST:
+budget_exceeded, file_changed, invalid_request, invalid_response, path_out_of_scope, provider_error, provider_unavailable, region_not_found, target_mismatch, unapproved_edit
+
+2) runtime/coding_provider_v1.py — render_coding_prompt_v1 tail (post-change, as emitted)
+
+Return one JSON object with keys schema_version, envelope_id, request_id, project_id, work_id, provider_id, model, outcome, summary, error_code, edits. Use outcome "generated" with at least one edit, "no_change" with no edits, "blocked", or "failed". An edit replaces the inclusive line region [line_start, line_end] of the named file; use line_start=1 and line_end=0 to create a new file. Never edit files outside the workspace.
+error_code must be null when outcome is "generated" or "no_change". error_code must be exactly one of these values when outcome is "blocked" or "failed": budget_exceeded, file_changed, invalid_request, invalid_response, path_out_of_scope, provider_error, provider_unavailable, region_not_found, target_mismatch, unapproved_edit. No other error_code value is valid.
+Return "no_change" when the brief evidence shows no edit is needed. Return "blocked" with a permitted error_code when the brief has no evidence_bundle paths or its evidence is insufficient for a safe edit. Never invent an edit the brief evidence does not support.
+Coding request: {coding_request_json}
+
+3) runtime/helper_adapter_strata_v1.py — _STRATA_SYSTEM_INSTRUCTIONS (post-change)
+
+You are a coding provider running inside a MADE spike. You receive exactly one coding request whose only task input is a cp-brief-v1 brief. Any edit you return must be justified by the brief's evidence_bundle paths and its done_criterion. When the brief carries no evidence_bundle paths, or its evidence does not justify an edit, return outcome no_change or blocked with a permitted error_code instead of inventing an edit. Return one JSON object and no prose.
+
+Character counts observed by the live probe: system prompt 460 chars, user prompt 3,040 chars, request payload 3,974 bytes (limit 32,768).

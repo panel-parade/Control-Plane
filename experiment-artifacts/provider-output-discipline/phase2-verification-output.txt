@@ -1,0 +1,43 @@
+Provider Output Discipline - Phase 2 verification evidence
+
+RUN 1 (primary). Command:
+  python -m tools.spike.driver --brief <session files>/phase2-brief.json --work-dir tools/spike/work/phase2 --workspace tools/spike/fixtures/workspace --provider strata --approve-edits
+  driver exit code: 0 (verification verified)
+  hash-chained journal (made_v7_history in tools/spike/work/phase2/cp-spike-state.db):
+    seq 0 spike.brief.loaded         record_hash=4ce9395d1f006169153e87d85cd5b657ea368edcee1f78e0333f4429c95b8cfc
+    seq 1 spike.lease.granted        record_hash=b7c01c2acc233e97aea025efe79ecc0ed5aed96a1670bff6d79f3ddaf9c6440c
+    seq 2 spike.request.started      record_hash=50697624899d7e2a6c1e88370a78cb5ce14fd9ac7e7a20a4d22b6e14b7db3ce1
+    seq 3 spike.envelope.recorded    record_hash=2769d7190bc252e3a3cb437c6a4425430bd4d91aeb4c5becd3a6d0da3bfadd79
+    seq 4 spike.edits.applied        record_hash=424cbcb46d4071c953ab922330b713fb8c08b36a0e5d61959d05bfb9510d60f6
+    seq 5 spike.verification         record_hash=b4c443a78bdb156c461e532772dd2e124d3155aa133af94bf8b326353f564e14
+    seq 6 spike.handed_back          record_hash=febda12b4b87bd07da523e45f2a2b5df102b668203f33a5b7fbd9dd8806c772e
+  spike.envelope.recorded payload: {"brief_sha256": "5e906e5a23db01ef4541a69929a9dea18de564fafe83f1f71f45b755217a32da", "edits": 1, "elapsed_ms": 11085, "error_code": null, "event": "spike.envelope.recorded", "outcome": "generated", "request_id": "req-panel-parade-phase2-verified-edit"}
+  spike.edits.applied payload: {"applied": ["widget_report.py"], "event": "spike.edits.applied", "rejected": [], "request_id": "req-panel-parade-phase2-verified-edit", "unchanged": []}
+  spike.verification payload: {"command": "python -c \"import widget_report; print(widget_report.describe())\"", "event": "spike.verification", "expected": "widget:panel-parade", "output_tail": "widget:panel-parade\n", "request_id": "req-panel-parade-phase2-verified-edit", "returncode": 0, "verified": true}
+  spike.handed_back payload: {"event": "spike.handed_back", "lease_blocked": [], "lease_id": "lease-panel-parade-phase2-verified-edit", "lease_outcome": "completed", "lease_status": null, "queue_state": "succeeded"}
+
+RUN 2 (clean-state repeat, work dir tools/spike/work/phase2b). Same brief, workspace
+  restored to its pre-run state (spike_target.py only). Driver exit code: 0.
+    seq 0 spike.brief.loaded         record_hash=4ce9395d1f006169153e87d85cd5b657ea368edcee1f78e0333f4429c95b8cfc
+    seq 1 spike.lease.granted        record_hash=b7c01c2acc233e97aea025efe79ecc0ed5aed96a1670bff6d79f3ddaf9c6440c
+    seq 2 spike.request.started      record_hash=50697624899d7e2a6c1e88370a78cb5ce14fd9ac7e7a20a4d22b6e14b7db3ce1
+    seq 3 spike.envelope.recorded    record_hash=fcd17f125ca7209c99c3baceed2ec36ba7e45227e08b9f7fb0f56f688d3ba1f3
+    seq 4 spike.edits.applied        record_hash=1eac8785e49aa74a963ec9d4c1e84e4e0b22305ba7232238a2eb805745e8564d
+    seq 5 spike.verification         record_hash=92bac513238c52638729a7a9751dd98219e8d285b3f10fe38ba332be6dc472fa
+    seq 6 spike.handed_back          record_hash=d27efd768861267ab8f7ed58d248e4d775b1218a0fb9aeaa8b488abf6cfa30f1
+
+  Target file created by the provider in run 1, sha256 030725e2bc363642fc58fb08c76e57d82c735913856c0b277bfe26f9f7dbf8f8:
+import spike_target
+
+
+def describe():
+    return f"widget:{spike_target.WIDGET_LABEL}"
+
+STANDALONE re-check of the same verification command, run directly in the provider workspace:
+  cwd: tools\spike\fixtures\workspace
+  command: python -c "import widget_report; print(widget_report.describe())"
+  stdout: widget:panel-parade
+  exit code: 0
+  widget_report.py sha256 at that moment: 553266f249519d6839c5a20a99b61f96fe972f497c6f0c04263aa03ffc7fafc8
+
+Post-demo cleanup: tools/spike/fixtures/workspace restored to spike_target.py only (provider-authored widget_report.py and __pycache__ removed); git status --porcelain clean.

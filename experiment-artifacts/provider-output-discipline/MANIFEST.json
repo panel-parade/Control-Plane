@@ -1,0 +1,324 @@
+{
+  "schema": "provider-output-discipline-manifest-v1",
+  "captured_at": "2026-08-02T03:39:30Z",
+  "repository": "panel-parade/Control-Plane",
+  "branch": "panel-parade-cp-request-side-recon",
+  "forked_from_commit": "3ed0b4459b45355e7b0114fe7902953e4019e5f0",
+  "forked_from_branch": "panel-parade-final-lease-lifecycle-phase",
+  "directory": "experiment-artifacts/provider-output-discipline",
+  "phase1_commit": "29e6ac0621a615752ebe74c111adf23bb693328d",
+  "phase1_commit_repository_branch": "panel-parade-strata-invalid-response-diagnosis",
+  "phase2_result": {
+    "status": "generated",
+    "edits_applied": 1,
+    "verification_verified": true,
+    "runs": 2,
+    "lease_id": "lease-panel-parade-phase2-verified-edit",
+    "lease_final_state": "completed",
+    "lease_grant": "local self-granted"
+  },
+  "secret_scan": {
+    "bearer_key_value_found": false,
+    "redaction_applied": false,
+    "occurrences_of_authorization_token": 20,
+    "occurrences_of_bearer_token": 13,
+    "occurrences_of_client_secret": 15
+  },
+  "byte_integrity": {
+    "captures": 24,
+    "captures_byte_identical_to_source": 24,
+    "captures_with_crlf": 23,
+    "files_with_bom": 1,
+    "eol_conversion": "disabled for every file in this directory by the scoped .gitattributes"
+  },
+  "cross_check": {
+    "reconstructed_user_prompt_sha256": "f72cfb00d6132fd0124acf45433859761def55a56d4d37373b67068b2960b410",
+    "matches_control_plane_side_reconstruction": true
+  },
+  "manifest_excludes_itself": true,
+  "file_count": 26,
+  "files": [
+    {
+      "path": "phase1-live-response.json",
+      "group": "phase1",
+      "bytes": 11101,
+      "sha256": "c594b5909bff26682dd27af8da22b4fc1ae4da2bb2996ed1417fe65cb6918130",
+      "line_endings": "crlf",
+      "crlf_count": 78,
+      "bom": false,
+      "source_sha256": "c594b5909bff26682dd27af8da22b4fc1ae4da2bb2996ed1417fe65cb6918130",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase1-prompt-after.txt",
+      "group": "phase1",
+      "bytes": 2547,
+      "sha256": "bbaffb886cf9959e367a0994027de7da6cdc45e887bcf3ae670ecc1072a6f3ed",
+      "line_endings": "crlf",
+      "crlf_count": 24,
+      "bom": false,
+      "source_sha256": "bbaffb886cf9959e367a0994027de7da6cdc45e887bcf3ae670ecc1072a6f3ed",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase1-prompt-before.txt",
+      "group": "phase1",
+      "bytes": 1968,
+      "sha256": "c1619085f251d1fb62925b4313101f9a91eca12249c4783cc7f4765aaef0e48a",
+      "line_endings": "crlf",
+      "crlf_count": 33,
+      "bom": true,
+      "source_sha256": "c1619085f251d1fb62925b4313101f9a91eca12249c4783cc7f4765aaef0e48a",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase1-prompt-diff.md",
+      "group": "phase1",
+      "bytes": 5385,
+      "sha256": "cb56c1472524b0b69065bf44f977f37922879d5f65e85a1cbc3f2ad4ac983d60",
+      "line_endings": "crlf",
+      "crlf_count": 87,
+      "bom": false,
+      "source_sha256": "cb56c1472524b0b69065bf44f977f37922879d5f65e85a1cbc3f2ad4ac983d60",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase1-validation-result.json",
+      "group": "phase1",
+      "bytes": 4206,
+      "sha256": "5975abdab59fe45a85206919be3ce36dee2d6ee3de5a00cb142c268b0a223287",
+      "line_endings": "crlf",
+      "crlf_count": 78,
+      "bom": false,
+      "source_sha256": "5975abdab59fe45a85206919be3ce36dee2d6ee3de5a00cb142c268b0a223287",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-brief.json",
+      "group": "phase2",
+      "bytes": 1506,
+      "sha256": "e6c1fafd62901df49eaeb6eb4172ba70c066de2f993d064e4b3fe7b0121b2b9d",
+      "line_endings": "none",
+      "crlf_count": 0,
+      "bom": false,
+      "source_sha256": "e6c1fafd62901df49eaeb6eb4172ba70c066de2f993d064e4b3fe7b0121b2b9d",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-journal.json",
+      "group": "phase2",
+      "bytes": 7545,
+      "sha256": "dc6a0e16bc96b2a1945e36c8a9d8d66756e0e5a6f61733fb49c9626cbf837122",
+      "line_endings": "crlf",
+      "crlf_count": 193,
+      "bom": false,
+      "source_sha256": "dc6a0e16bc96b2a1945e36c8a9d8d66756e0e5a6f61733fb49c9626cbf837122",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-provider-response.json",
+      "group": "phase2",
+      "bytes": 4426,
+      "sha256": "7c7288cf995babb5fb954d34536943a31d29f0140fec6c2053b0d3c7bd666373",
+      "line_endings": "crlf",
+      "crlf_count": 102,
+      "bom": false,
+      "source_sha256": "7c7288cf995babb5fb954d34536943a31d29f0140fec6c2053b0d3c7bd666373",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-report.md",
+      "group": "phase2",
+      "bytes": 13733,
+      "sha256": "e09d5d56e4f93b6f9c53b65293ccb68bb4c6bbb5a5f54ef34920b4bf58582f3e",
+      "line_endings": "crlf",
+      "crlf_count": 138,
+      "bom": false,
+      "source_sha256": "e09d5d56e4f93b6f9c53b65293ccb68bb4c6bbb5a5f54ef34920b4bf58582f3e",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-target-after.json",
+      "group": "phase2",
+      "bytes": 2051,
+      "sha256": "fddc4b3938f40d499b5f3ce26e1d943ae84a0ff876c1987fceda0cda171f30c3",
+      "line_endings": "crlf",
+      "crlf_count": 45,
+      "bom": false,
+      "source_sha256": "fddc4b3938f40d499b5f3ce26e1d943ae84a0ff876c1987fceda0cda171f30c3",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-target-before.json",
+      "group": "phase2",
+      "bytes": 734,
+      "sha256": "98e093d003e597942075472a240d86f910d5013f851c5e9f883ac9200850920e",
+      "line_endings": "crlf",
+      "crlf_count": 13,
+      "bom": false,
+      "source_sha256": "98e093d003e597942075472a240d86f910d5013f851c5e9f883ac9200850920e",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "phase2-verification-output.txt",
+      "group": "phase2",
+      "bytes": 3951,
+      "sha256": "590edd18c905ec805968113ac84c59c9c0eb3f0d997ffbe04ae145398a4d5250",
+      "line_endings": "crlf",
+      "crlf_count": 43,
+      "bom": false,
+      "source_sha256": "590edd18c905ec805968113ac84c59c9c0eb3f0d997ffbe04ae145398a4d5250",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "contract-mismatch.md",
+      "group": "diagnosis",
+      "bytes": 4894,
+      "sha256": "0d86f4a6482b70cb22aeeb6b3aee30b64f219e8be9593df59f43eb61b4649e68",
+      "line_endings": "crlf",
+      "crlf_count": 58,
+      "bom": false,
+      "source_sha256": "0d86f4a6482b70cb22aeeb6b3aee30b64f219e8be9593df59f43eb61b4649e68",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "diagnosis-strata-invalid-response.md",
+      "group": "diagnosis",
+      "bytes": 20725,
+      "sha256": "ad0313a22183b6e8282f216fc2e35ac44baf385a8c656e272367f398e6c2ddd6",
+      "line_endings": "crlf",
+      "crlf_count": 264,
+      "bom": false,
+      "source_sha256": "ad0313a22183b6e8282f216fc2e35ac44baf385a8c656e272367f398e6c2ddd6",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "probe-live-response-repro1.json",
+      "group": "diagnosis",
+      "bytes": 11221,
+      "sha256": "e8cccc6161e0c7dcaefe3303604ca0847dc85599857bfaf5672c5c0e6975851f",
+      "line_endings": "crlf",
+      "crlf_count": 73,
+      "bom": false,
+      "source_sha256": "e8cccc6161e0c7dcaefe3303604ca0847dc85599857bfaf5672c5c0e6975851f",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "probe-live-response-repro2.json",
+      "group": "diagnosis",
+      "bytes": 11278,
+      "sha256": "8b06a5a1c17ab13d42660566d0513210878b729d3520280afd26fb2e8db10400",
+      "line_endings": "crlf",
+      "crlf_count": 73,
+      "bom": false,
+      "source_sha256": "8b06a5a1c17ab13d42660566d0513210878b729d3520280afd26fb2e8db10400",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "probe-live-response.json",
+      "group": "diagnosis",
+      "bytes": 11221,
+      "sha256": "e8cccc6161e0c7dcaefe3303604ca0847dc85599857bfaf5672c5c0e6975851f",
+      "line_endings": "crlf",
+      "crlf_count": 73,
+      "bom": false,
+      "source_sha256": "e8cccc6161e0c7dcaefe3303604ca0847dc85599857bfaf5672c5c0e6975851f",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "probe-models.json",
+      "group": "diagnosis",
+      "bytes": 1336,
+      "sha256": "7c9d0858ff668d6a70809a984bde7c15f15c3177219a5f01ecad97c78e6add79",
+      "line_endings": "crlf",
+      "crlf_count": 11,
+      "bom": false,
+      "source_sha256": "7c9d0858ff668d6a70809a984bde7c15f15c3177219a5f01ecad97c78e6add79",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "probe-response-enumfix.json",
+      "group": "diagnosis",
+      "bytes": 12021,
+      "sha256": "8bc633d904a1a908eae66030598c8ef4a7160b254ad9597cb6f868d7b2f30f6e",
+      "line_endings": "crlf",
+      "crlf_count": 92,
+      "bom": false,
+      "source_sha256": "8bc633d904a1a908eae66030598c8ef4a7160b254ad9597cb6f868d7b2f30f6e",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "probe-response-format-json.json",
+      "group": "diagnosis",
+      "bytes": 12760,
+      "sha256": "2b27da585f717cdc52f8f2b00b3f819f4b29127525c27b64decc9949988c6962",
+      "line_endings": "crlf",
+      "crlf_count": 93,
+      "bom": false,
+      "source_sha256": "2b27da585f717cdc52f8f2b00b3f819f4b29127525c27b64decc9949988c6962",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "reconstructed-strata-request.json",
+      "group": "diagnosis",
+      "bytes": 3268,
+      "sha256": "f47eafedcc537181848ee6a2a032d281c8bff52d837dc936c08dc310d6fcaea6",
+      "line_endings": "crlf",
+      "crlf_count": 15,
+      "bom": false,
+      "source_sha256": "f47eafedcc537181848ee6a2a032d281c8bff52d837dc936c08dc310d6fcaea6",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "reconstructed-user-prompt.txt",
+      "group": "diagnosis",
+      "bytes": 2482,
+      "sha256": "162f809eabbec61d69e5feca068efa8d6d04544bfe054854fa01d8a36bfedf6f",
+      "line_endings": "crlf",
+      "crlf_count": 4,
+      "bom": false,
+      "source_sha256": "162f809eabbec61d69e5feca068efa8d6d04544bfe054854fa01d8a36bfedf6f",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "reconstruction-summary.json",
+      "group": "diagnosis",
+      "bytes": 958,
+      "sha256": "2eb4d22695c0dbfea373adaeab9a3ecb429da93b27a2a29f3adee5a5823a6c74",
+      "line_endings": "crlf",
+      "crlf_count": 25,
+      "bom": false,
+      "source_sha256": "2eb4d22695c0dbfea373adaeab9a3ecb429da93b27a2a29f3adee5a5823a6c74",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": "request-path-diagram.md",
+      "group": "diagnosis",
+      "bytes": 2006,
+      "sha256": "38a0400b8231a7d58fd6e1c70140c040afe47490f3f35f9556e91e60c6a506d2",
+      "line_endings": "crlf",
+      "crlf_count": 28,
+      "bom": false,
+      "source_sha256": "38a0400b8231a7d58fd6e1c70140c040afe47490f3f35f9556e91e60c6a506d2",
+      "byte_identical_to_source": true
+    },
+    {
+      "path": ".gitattributes",
+      "group": "metadata",
+      "bytes": 89,
+      "sha256": "1e2d5d1f7047423f7df3e15349543a5e30a18f100414d13facfad0481cb40da5",
+      "line_endings": "lf",
+      "crlf_count": 0,
+      "bom": false
+    },
+    {
+      "path": "README.md",
+      "group": "metadata",
+      "bytes": 4819,
+      "sha256": "84b389fccae4f723c3f734da71b4f4505f6d78e903814fc7816912ff1b18f144",
+      "line_endings": "lf",
+      "crlf_count": 0,
+      "bom": false
+    }
+  ]
+}

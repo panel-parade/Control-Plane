@@ -1,0 +1,33 @@
+﻿=== runtime/coding_provider_v1.py L112-135 (render_coding_prompt_v1) ===
+def render_coding_prompt_v1(coding_request_json: str, schema_version: str) -> str:
+    """Deterministic instruction envelope for a coding provider.
+
+    The brief remains the only task input; this is the interface contract that
+    tells the provider which envelope to return.
+    """
+    if schema_version != CODING_SCHEMA_VERSION:
+        raise CodingError("schema_version must be the coding schema version")
+    return (
+        f"{CODING_PROMPT_ARTIFACT_ID} v{CODING_PROMPT_VERSION}\n"
+        "You are a coding provider for one queued work item. The task input is a "
+        "cp-brief-v1 brief plus the coding request envelope below. Read only the "
+        "evidence paths named in the brief. Return exactly one JSON object and no "
+        "prose, fenced as:\n"
+        '{"schema_version":"coding_envelope_v1","envelope_id":"...",'
+        '"request_id":"...","project_id":"...","work_id":"...",'
+        '"provider_id":"...","model":"...","outcome":"generated|no_change|blocked|failed",'
+        '"summary":"...","error_code":null,'
+        '"edits":[{"path":"relative/path","line_start":1,"line_end":10,'
+        '"content":"replacement text","why":"..."}]}\n'
+        "An edit replaces the inclusive line region [line_start, line_end] of the "
+        "named file; use line_start=1 and line_end=0 to create a new file. Use "
+        'outcome "no_change" when the evidence shows no edit is needed. Never edit '
+        "files outside the workspace.\n"
+
+=== runtime/helper_adapter_strata_v1.py L45-50 (_STRATA_SYSTEM_INSTRUCTIONS) ===
+_STRATA_SYSTEM_INSTRUCTIONS = (
+    "You are a coding provider running inside a MADE spike. You receive exactly "
+    "one coding request whose only task input is a cp-brief-v1 brief. Base every "
+    "edit on the brief's evidence_bundle paths and its done_criterion. Return one "
+    "JSON object and no prose."
+)
