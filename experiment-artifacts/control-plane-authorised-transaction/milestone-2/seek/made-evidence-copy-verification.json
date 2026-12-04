@@ -1,0 +1,105 @@
+{
+  "all_source_entries_verified": true,
+  "copied_entries": [
+    {
+      "byte_size": 272,
+      "copied_path": "made-evidence/evidence-window.txt",
+      "git_blob_oid": "a6beb29308148c29327e2b4fe90e05ab4b2b3d02",
+      "sha256": "5f3043f8697ff92dc48090aa9d0f5241cbb942ace39255428aa75cafbc13f364",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/evidence-window.txt",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 3402,
+      "copied_path": "made-evidence/execution-evidence.json",
+      "git_blob_oid": "8e80cf081c49b02b735f70068f008004464a0937",
+      "sha256": "f4ffcb6e91dcdf788346a6f0c440c2d0f35d84fe7c2bfe7f78dd5ac1de256135",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/execution-evidence.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 365,
+      "copied_path": "made-evidence/made-handback.json",
+      "git_blob_oid": "6122dd7c47a7ab72d83f4f8f379caeb1516ef396",
+      "sha256": "594bdfe1a726fbf9296a02364c6660455338ee769936ca2cfdfd0c217cb913a2",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-handback.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2355,
+      "copied_path": "made-evidence/made-input.json",
+      "git_blob_oid": "e03d82c583c738b022b115d5308dfb6baf22e92e",
+      "sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-input.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 855,
+      "copied_path": "made-evidence/provider-envelope.json",
+      "git_blob_oid": "622b04a0e4f94ef3fce5cd8280d4e1af7020849b",
+      "sha256": "9f2d737cde68ef3aad3c61a91a2e5aa032557f58f39c80cff4c9e01ad6333b9a",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/provider-envelope.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2235,
+      "copied_path": "made-evidence/provider-request.json",
+      "git_blob_oid": "cbc8aab24a0e98aa5e2e5a1f3ed46625e29488d7",
+      "sha256": "f42f9db5facd43c9d6e4f6c1fda9e35003e4a4cfe75b0eca376173c7daec0f9e",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/provider-request.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 8853,
+      "copied_path": "made-evidence/provider-wire-response.raw",
+      "git_blob_oid": "44ed5e768d278f7422e85686cdb84abad6c8e964",
+      "sha256": "964b01178194296d4d71895bef36bb4cffcedf1c54a49c71158e2983b257db2b",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/provider-wire-response.raw",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 360,
+      "copied_path": "made-evidence/readiness-response.raw",
+      "git_blob_oid": "0cd23b4bd521b450c1e6f265b6be94a58c6a9c63",
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/readiness-response.raw",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2278,
+      "copied_path": "made-evidence/readiness.json",
+      "git_blob_oid": "f985d03a0ce1a70b2f03048802bf9199658e07b6",
+      "sha256": "162343d7953c4dca7dd5b8e20f1fde00edf3e7ecd2518be2e90f30fbf56b1ca2",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/readiness.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 106,
+      "copied_path": "made-evidence/seek-target-content.txt",
+      "git_blob_oid": "c4ecf98e2a1f1eb2786a273ad48dc0e2886049b5",
+      "sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/seek-target-content.txt",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 509,
+      "copied_path": "made-evidence/verification.json",
+      "git_blob_oid": "55f35ccc57c096521c82513b89fe4037756f4c0d",
+      "sha256": "5a4875c2c96fff241f7581226f8a7f3f466ec366e4f969ceec5eeee84b50391e",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/verification.json",
+      "verified_against_committed_blob": true
+    }
+  ],
+  "provider_invocations": 1,
+  "resulting_target_sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+  "source_branch": "panel-parade-authorized-provider-transaction",
+  "source_commit": "7bfef7283f2957779899917796c35c321603368a",
+  "source_manifest_entries_verified": 11,
+  "source_manifest_entry_count": 11,
+  "source_manifest_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/manifest.json",
+  "source_manifest_sha256": "0c686fb5d36c8905e28bd2de8f4f668d91b9ea6223ee3544ae13f451678b8794",
+  "source_repository": "panel-parade/MADE-runtime",
+  "target_bytes": 106,
+  "target_copy_matches_actual_workspace_bytes": true,
+  "verification_returncode": 0
+}

@@ -1,0 +1,3 @@
+# SEEK exploratory prototype
+
+This is a local, single-user prototype. It implements Manual and Assisted Mode exploration loops using an abstract exploration-engine boundary and a local Ollama adapter, plus read-only Historical Replay and user-controlled Portable Outputs.

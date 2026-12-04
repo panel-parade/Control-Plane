@@ -1,0 +1,10 @@
+{
+  "completion_status": "completed",
+  "lease_id": "lease-seek-shared-slot-demo-01-1",
+  "resulting_digest": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+  "target_path": "docs/shared-slot-seek.txt",
+  "transaction_id": "seek-shared-slot-demo-01",
+  "used_calls": 1,
+  "verification_outcome": true,
+  "work_id": "seek-shared-slot-demo-01"
+}

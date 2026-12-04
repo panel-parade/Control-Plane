@@ -1,6 +1,62 @@
 {
+  "active_lease_after": null,
+  "audit_entries": [
+    {
+      "actor": "control-plane",
+      "audit_id": 22,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T19:47:59.767845+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 23,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T19:47:59.770695+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 24,
+      "event_type": "TRANSITION",
+      "new_state": "Claimed Complete",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T19:55:02.720419+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "actor": "control-plane-verifier",
+      "audit_id": 25,
+      "event_type": "TRANSITION",
+      "new_state": "Complete",
+      "old_state": "Claimed Complete",
+      "timestamp": "2026-12-04T19:55:02.720419+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    }
+  ],
   "bundle_id": "fb4347d6a29baa2afb0e663a859975845db9a14a2aed7a83da7bfdf29ce91e8c",
   "canonical_byte_count": 1821,
+  "classification": "SEEK completed: CP grant, distinct evidence-backed brief, MADE execution in SEEK workspace, target verified, CP usage write-back, state transition to Complete, and explicit lease closure.",
+  "completion_status": "completed",
+  "cp_python3_rerun_returncode": 0,
+  "cp_usage_accrual": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:08:46.502055+00:00",
+    "granted_at": "2026-12-04T19:48:46.502055+00:00",
+    "lease_id": "lease-seek-shared-slot-demo-01-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 1,
+    "used_ms": 18045,
+    "work_id": "seek-shared-slot-demo-01"
+  },
   "evidence_bundle": [
     {
       "line_end": 3,
@@ -10,6 +66,53 @@
     }
   ],
   "evidence_gap": false,
+  "evidence_refs_final": [
+    {
+      "audit_id": 23,
+      "evidence_id": "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+      "project_id": "seek",
+      "seq": 1,
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 24,
+      "evidence_id": "docs/shared-slot-seek.txt@sha256:313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+      "project_id": "seek",
+      "seq": 2,
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 24,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/made-handback.json@sha256:594bdfe1a726fbf9296a02364c6660455338ee769936ca2cfdfd0c217cb913a2",
+      "project_id": "seek",
+      "seq": 3,
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 24,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/verification.json@sha256:5a4875c2c96fff241f7581226f8a7f3f466ec366e4f969ceec5eeee84b50391e",
+      "project_id": "seek",
+      "seq": 4,
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 24,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/execution-evidence.json@sha256:f4ffcb6e91dcdf788346a6f0c440c2d0f35d84fe7c2bfe7f78dd5ac1de256135",
+      "project_id": "seek",
+      "seq": 5,
+      "work_id": "seek-shared-slot-demo-01"
+    }
+  ],
+  "handback": {
+    "completion_status": "completed",
+    "lease_id": "lease-seek-shared-slot-demo-01-1",
+    "resulting_digest": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+    "target_path": "docs/shared-slot-seek.txt",
+    "transaction_id": "seek-shared-slot-demo-01",
+    "used_calls": 1,
+    "verification_outcome": true,
+    "work_id": "seek-shared-slot-demo-01"
+  },
   "intent_ref": "/home/wildo/projects/SEEK",
   "lease": {
     "budget_calls": 6,
@@ -25,18 +128,100 @@
     "used_ms": 0,
     "work_id": "seek-shared-slot-demo-01"
   },
+  "lease_final": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:08:46.502055+00:00",
+    "granted_at": "2026-12-04T19:48:46.502055+00:00",
+    "lease_id": "lease-seek-shared-slot-demo-01-1",
+    "outcome": "completed",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T19:55:02.720419+00:00",
+    "used_calls": 1,
+    "used_ms": 18045,
+    "work_id": "seek-shared-slot-demo-01"
+  },
+  "made_exact_verification_command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
   "made_handoff_sent": false,
+  "made_handoff_sent_by_control_plane": false,
+  "made_source_commit": "7bfef7283f2957779899917796c35c321603368a",
+  "made_source_manifest_entries_verified": 11,
+  "made_verification_returncode": 0,
   "payload_byte_count": 2355,
   "payload_path": "made-input.json",
   "payload_sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8",
+  "project_budget_after": {
+    "reasoning_budget_calls": 1,
+    "reasoning_budget_ms": 18045
+  },
   "project_id": "seek",
   "provider_contacted_by_control_plane": false,
+  "provider_elapsed_ms": 18045,
   "provider_endpoint": "http://127.0.0.1:47831/v1",
+  "provider_http_status": 200,
   "provider_id": "strata",
+  "provider_invocations": 1,
+  "provider_model_id": "iq3_xxs",
+  "provider_outcome": "generated",
+  "provider_readiness_http_status": 200,
   "provider_request_timeout_ms": 120000,
   "repo_path": "/home/wildo/projects/SEEK",
+  "resulting_digest": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+  "sage_work_item_created": false,
+  "state_transitions": {
+    "T4": {
+      "accepted": true,
+      "audit_id": 24,
+      "detail": null,
+      "new_state": "Claimed Complete",
+      "reason_code": null,
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    "T4_evidence_refs": [
+      "docs/shared-slot-seek.txt@sha256:313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/made-handback.json@sha256:594bdfe1a726fbf9296a02364c6660455338ee769936ca2cfdfd0c217cb913a2",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/verification.json@sha256:5a4875c2c96fff241f7581226f8a7f3f466ec366e4f969ceec5eeee84b50391e",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/execution-evidence.json@sha256:f4ffcb6e91dcdf788346a6f0c440c2d0f35d84fe7c2bfe7f78dd5ac1de256135"
+    ],
+    "T5": {
+      "accepted": true,
+      "audit_id": 25,
+      "detail": null,
+      "new_state": "Complete",
+      "reason_code": null,
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    "T5_evidence_argument": "MADE verification passed (exit code 0): python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\"; CP WSL python3 rerun exited 0; target docs/shared-slot-seek.txt@sha256:313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a; verification evidence experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/verification.json@sha256:5a4875c2c96fff241f7581226f8a7f3f466ec366e4f969ceec5eeee84b50391e"
+  },
+  "target_bytes": 106,
   "target_file": "docs/shared-slot-seek.txt",
+  "target_git_head_after_provider": "f236a3c615717683a84f292dbae1264541265b7d",
+  "target_git_status_after_provider": "?? docs/shared-slot-seek.txt",
   "target_path_exists_before_provider_execution": false,
   "target_workspace": "/home/wildo/projects/SEEK",
-  "work_id": "seek-shared-slot-demo-01"
+  "verification_outcome": true,
+  "work_id": "seek-shared-slot-demo-01",
+  "work_item_final": {
+    "assigned_to": "made-coding-provider",
+    "block_reason": null,
+    "created_ts": "2026-12-04T19:47:59.767845+00:00",
+    "done_criterion": "Create only `docs/shared-slot-seek.txt` as the local SEEK Milestone 2 demonstration artefact. Include the heading `# SEEK shared-slot demonstration` and a short sentence identifying this as the SEEK side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\" | expect: exit code 0",
+    "estimated_cost_ms": 1200000,
+    "evidence_refs": [
+      "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+      "docs/shared-slot-seek.txt@sha256:313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/made-handback.json@sha256:594bdfe1a726fbf9296a02364c6660455338ee769936ca2cfdfd0c217cb913a2",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/verification.json@sha256:5a4875c2c96fff241f7581226f8a7f3f466ec366e4f969ceec5eeee84b50391e",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-evidence/execution-evidence.json@sha256:f4ffcb6e91dcdf788346a6f0c440c2d0f35d84fe7c2bfe7f78dd5ac1de256135"
+    ],
+    "item_type": "Execution",
+    "last_update_ts": "2026-12-04T19:55:02.720419+00:00",
+    "project_id": "seek",
+    "reasoning_class": "large",
+    "required": true,
+    "state": "Complete",
+    "work_id": "seek-shared-slot-demo-01",
+    "work_type": "document"
+  }
 }
