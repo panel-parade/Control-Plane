@@ -1,0 +1,35 @@
+{
+  "bundle_id": "08143b6107201063246b1f41c00e2ba47030b3590e4eed6da58aa61db8fc2110",
+  "canonical": "{\"budget\":{\"max_model_calls\":6,\"max_wall_clock_ms\":1200000},\"derived_status\":\"GREEN\",\"done_criterion\":\"Create only `docs/shared-slot-sage.txt` as the local SAGE Milestone 2 demonstration artefact. Include the heading `# SAGE shared-slot demonstration` and a short sentence identifying this as the SAGE side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \\\"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\\\" | expect: exit code 0\",\"evidence_bundle\":[{\"line_end\":3,\"line_start\":1,\"path\":\"README.md\",\"why\":\"TRANSITION attached README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5 at seq 1\"}],\"evidence_gap\":false,\"generated_at\":\"2026-12-04T19:56:33.258693+00:00\",\"intent\":\"sage/sage-shared-slot-demo-01: Create only `docs/shared-slot-sage.txt` as the local SAGE Milestone 2 demonstration artefact. Include the heading `# SAGE shared-slot demonstration` and a short sentence identifying this as the SAGE side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \\\"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\\\" | expect: exit code 0\",\"next_action\":\"implement, then attach evidence and claim complete\",\"open_exceptions\":[],\"pending_decisions\":[],\"project_id\":\"sage\",\"relevant_observations\":[],\"schema\":\"cp-brief-v1\",\"verification\":{\"command\":\"python -c \\\"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\\\"\",\"expected\":\"exit code 0\"},\"work_id\":\"sage-shared-slot-demo-01\"}",
+  "canonical_byte_count": 1821,
+  "payload": {
+    "budget": {
+      "max_model_calls": 6,
+      "max_wall_clock_ms": 1200000
+    },
+    "derived_status": "GREEN",
+    "done_criterion": "Create only `docs/shared-slot-sage.txt` as the local SAGE Milestone 2 demonstration artefact. Include the heading `# SAGE shared-slot demonstration` and a short sentence identifying this as the SAGE side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\" | expect: exit code 0",
+    "evidence_bundle": [
+      {
+        "line_end": 3,
+        "line_start": 1,
+        "path": "README.md",
+        "why": "TRANSITION attached README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5 at seq 1"
+      }
+    ],
+    "evidence_gap": false,
+    "generated_at": "2026-12-04T19:56:33.258693+00:00",
+    "intent": "sage/sage-shared-slot-demo-01: Create only `docs/shared-slot-sage.txt` as the local SAGE Milestone 2 demonstration artefact. Include the heading `# SAGE shared-slot demonstration` and a short sentence identifying this as the SAGE side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\" | expect: exit code 0",
+    "next_action": "implement, then attach evidence and claim complete",
+    "open_exceptions": [],
+    "pending_decisions": [],
+    "project_id": "sage",
+    "relevant_observations": [],
+    "schema": "cp-brief-v1",
+    "verification": {
+      "command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+      "expected": "exit code 0"
+    },
+    "work_id": "sage-shared-slot-demo-01"
+  }
+}

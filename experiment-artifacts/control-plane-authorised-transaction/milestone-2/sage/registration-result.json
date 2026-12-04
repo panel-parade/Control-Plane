@@ -1,0 +1,39 @@
+{
+  "audit_row": {
+    "actor": "made-coding-provider",
+    "audit_id": 27,
+    "event_type": "TRANSITION",
+    "new_state": "Active",
+    "old_state": "Assigned",
+    "timestamp": "2026-12-04T19:56:33.258693+00:00",
+    "work_id": "sage-shared-slot-demo-01"
+  },
+  "evidence_ref": {
+    "audit_id": 27,
+    "evidence_id": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+    "project_id": "sage",
+    "seq": 1,
+    "work_id": "sage-shared-slot-demo-01"
+  },
+  "project": {
+    "intent_ref": "/home/wildo/projects/SAGE",
+    "project_id": "sage",
+    "repo_path": "/home/wildo/projects/SAGE"
+  },
+  "t1_transition": {
+    "accepted": true,
+    "audit_id": 27,
+    "new_state": "Active"
+  },
+  "work_item": {
+    "assigned_to": "made-coding-provider",
+    "done_criterion": "Create only `docs/shared-slot-sage.txt` as the local SAGE Milestone 2 demonstration artefact. Include the heading `# SAGE shared-slot demonstration` and a short sentence identifying this as the SAGE side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\" | expect: exit code 0",
+    "evidence_refs": [
+      "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5"
+    ],
+    "project_id": "sage",
+    "state": "Active",
+    "target_path": "docs/shared-slot-sage.txt",
+    "work_id": "sage-shared-slot-demo-01"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "audit_chains_are_distinct": true,
+  "intent_ref": "/home/wildo/projects/SAGE",
+  "lease_granted": false,
+  "made_handoff_sent": false,
+  "pregrant_checks": {
+    "brief_has_nonempty_bundle_and_no_gap": {
+      "bundle_id": "08143b6107201063246b1f41c00e2ba47030b3590e4eed6da58aa61db8fc2110",
+      "canonical_byte_count": 1821,
+      "evidence_bundle": [
+        {
+          "line_end": 3,
+          "line_start": 1,
+          "path": "README.md",
+          "why": "TRANSITION attached README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5 at seq 1"
+        }
+      ],
+      "evidence_gap": false,
+      "passed": true
+    },
+    "locator_resolves_in_actual_target_workspace": {
+      "anchor_line_count": 3,
+      "anchor_lines": [
+        "# SAGE source insight workbench",
+        "",
+        "This repository contains the V3 design/ratification documents and a deliberately small local source-to-insight prototype. It is not a production SAGE implementation."
+      ],
+      "file_exists": true,
+      "locator": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+      "passed": true,
+      "readme_unc": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SAGE\\README.md",
+      "target_before_execution_exists": false,
+      "workspace_wsl": "/home/wildo/projects/SAGE"
+    },
+    "sha256_reproduced_twice": {
+      "bytes": 41553,
+      "command": [
+        "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-c",
+        "import hashlib; from pathlib import Path; p=Path(r'\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SAGE\\README.md'); print(hashlib.sha256(p.read_bytes()).hexdigest())"
+      ],
+      "computation_1": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+      "computation_2": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+      "passed": true
+    },
+    "work_item_persisted_and_T1_audit_evidence_linked": {
+      "audit_row": {
+        "actor": "made-coding-provider",
+        "audit_id": 27,
+        "event_type": "TRANSITION",
+        "new_state": "Active",
+        "old_state": "Assigned",
+        "timestamp": "2026-12-04T19:56:33.258693+00:00",
+        "work_id": "sage-shared-slot-demo-01"
+      },
+      "evidence_ref": {
+        "audit_id": 27,
+        "evidence_id": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+        "project_id": "sage",
+        "seq": 1,
+        "work_id": "sage-shared-slot-demo-01"
+      },
+      "passed": true,
+      "state": "Active",
+      "work_id": "sage-shared-slot-demo-01"
+    }
+  },
+  "project_id": "sage",
+  "provider_contacted_by_control_plane": false,
+  "provider_endpoint": "http://127.0.0.1:47831/v1",
+  "provider_id": "strata",
+  "provider_timeout_ms": 120000,
+  "registered_locator": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+  "repo_path": "/home/wildo/projects/SAGE",
+  "sage_audit_chain": [
+    {
+      "actor": "control-plane",
+      "audit_id": 26,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T19:56:33.258693+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 27,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T19:56:33.258693+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    }
+  ],
+  "seek_audit_chain": [
+    {
+      "actor": "control-plane",
+      "audit_id": 22,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T19:47:59.767845+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 23,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T19:47:59.770695+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 24,
+      "event_type": "TRANSITION",
+      "new_state": "Claimed Complete",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T19:55:02.720419+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    },
+    {
+      "actor": "control-plane-verifier",
+      "audit_id": 25,
+      "event_type": "TRANSITION",
+      "new_state": "Complete",
+      "old_state": "Claimed Complete",
+      "timestamp": "2026-12-04T19:55:02.720419+00:00",
+      "work_id": "seek-shared-slot-demo-01"
+    }
+  ],
+  "seek_closed_before_sage": true,
+  "source_repository_branch": "main",
+  "source_repository_head": "567b9d1a737c9db14fe18bf622211d9e91f2ec75",
+  "source_sha256_computation_1": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+  "source_sha256_computation_2": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+  "source_workspace": "/home/wildo/projects/SAGE",
+  "t1_transition": {
+    "accepted": true,
+    "audit_id": 27,
+    "new_state": "Active"
+  },
+  "target_path": "docs/shared-slot-sage.txt",
+  "work_id": "sage-shared-slot-demo-01"
+}
