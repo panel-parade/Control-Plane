@@ -103,10 +103,12 @@ Windows checkout. The similarly named `provider_bridge/coding_provider.py`
 range `L103-L112` was not selected: its helper is called only for proposed edit
 paths, not evidence-bundle paths.
 
-No evidence ref was rewritten in the live register. Its only evidence-appending
-transitions are T1, T4, and T7; there is no `Assigned` `made-runtime` item for
-T1, retry-04 is already `Active`, retry-5 is `Blocked`, and T4 would falsely
-claim work completion. Retry-6 registration and grant remain unauthorized.
-The replacement digest is recorded in
-`locator-remediation/provider-worktree-verification.json` for the next
-authorized T1 registration.
+At the time of this investigation, no evidence ref was rewritten in the live
+register: there was no `Assigned` `made-runtime` item for T1, retry-04 was
+already `Active`, retry-5 was `Blocked`, and retry-6 registration was not yet
+authorized. The replacement digest was recorded for a future authorized T1.
+
+Retry-6 registration was subsequently authorized and completed through the
+normal `Register.create` and T1 path. See `retry-06/` for the exact persisted
+locator, audit linkage, four verification checks, and compiled brief. No lease
+was granted and no provider was contacted.

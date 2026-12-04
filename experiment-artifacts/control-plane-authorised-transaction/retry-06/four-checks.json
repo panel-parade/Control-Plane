@@ -1,0 +1,64 @@
+{
+  "check_a_register_persisted": {
+    "audit_row": {
+      "actor": "made-coding-provider",
+      "audit_id": 19,
+      "event_type": "TRANSITION",
+      "evidence_id": "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "seq": 1,
+      "timestamp": "2026-12-04T19:18:48.046646+00:00",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+    },
+    "evidence_refs": [
+      "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3"
+    ],
+    "passed": true,
+    "work_item_state": "Active"
+  },
+  "check_b_brief": {
+    "bundle_id": "4978267dad41b70f581b90ac847e9d42a910b918b01e9b1e938a9a841b41c09c",
+    "canonical_byte_count": 1938,
+    "evidence_bundle": [
+      {
+        "line_end": 13,
+        "line_start": 10,
+        "path": "provider_bridge/cp_brief_translator.py",
+        "why": "TRANSITION attached provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3 at seq 1"
+      }
+    ],
+    "evidence_gap": false,
+    "file_byte_count": 1938,
+    "file_matches_exact_canonical_bytes": true,
+    "passed": true,
+    "payload_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/cp-brief.json"
+  },
+  "check_c_provider_workspace": {
+    "bytes": 13588,
+    "exists": true,
+    "head": "5fee97c1c876b3144b49fd89f6f7520318c9ea7b",
+    "inside_root": true,
+    "passed": true,
+    "path": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\MADE-runtime\\panel-parade-automatic-adventure\\provider_bridge\\cp_brief_translator.py",
+    "sha256": "da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3"
+  },
+  "check_d_digest_reproduction": {
+    "hash_command": "python -c \"import hashlib; from pathlib import Path; p=Path(r'C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\MADE-runtime\\panel-parade-automatic-adventure\\provider_bridge\\cp_brief_translator.py'); b=p.read_bytes(); print(f'bytes={len(b)} sha256={hashlib.sha256(b).hexdigest()}')\"",
+    "passed": true,
+    "run_1_stdout": "bytes=13588 sha256=da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+    "run_2_stdout": "bytes=13588 sha256=da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+    "runs": 2
+  },
+  "work_identity": {
+    "active_lease_count": 0,
+    "bundle_id": "4978267dad41b70f581b90ac847e9d42a910b918b01e9b1e938a9a841b41c09c",
+    "canonical_byte_count": 1938,
+    "evidence_ref_seq": 1,
+    "lease_granted": false,
+    "project_id": "made-runtime",
+    "provider_contacted": false,
+    "t1_audit_id": 19,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-6"
+  }
+}

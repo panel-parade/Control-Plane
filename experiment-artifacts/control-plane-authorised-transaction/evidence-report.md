@@ -219,3 +219,25 @@ Active, and T1 (the permitted evidence-appending transition for an execution
 item) requires `Assigned`. Creating a new item is not authorized before retry-6,
 and T4 would misstate task completion. The corrected digest is prepared for the
 next authorized T1 registration, without changing the database.
+
+### Subsequent retry-6 registration
+
+The preceding status describes the register before the Intent Owner authorized
+retry-6. CP then registered
+`made-runtime-cp-authorized-doc-path-retry-6` and carried the exact replacement
+locator through T1. The item is `Active`; audit ID 19 records the
+`Assigned`-to-`Active` transition by `made-coding-provider`, with evidence ref
+sequence 1. The live row is unchanged except for this newly authorized work
+item; retry-04, retry-5, and other historical entries were not rewritten.
+
+The compiled canonical brief is 1,938 bytes, bundle ID
+`4978267dad41b70f581b90ac847e9d42a910b918b01e9b1e938a9a841b41c09c`,
+`evidence_gap: false`, with one `provider_bridge/cp_brief_translator.py`
+evidence entry. The exact canonical bytes are committed at
+`retry-06/cp-brief.json`. The four checks passed: evidence and audit are
+persisted; the brief has the evidence bundle and no gap; the locator resolves
+inside MADE's actual worktree at the recorded HEAD; and two exact command runs
+reproduce the file digest. No lease has been granted and the provider has not
+been contacted. This CP brief is not a lease-wrapped MADE request; the separate
+lease grant and provider dispatch remain unauthorized pending the coordinator's
+review.
