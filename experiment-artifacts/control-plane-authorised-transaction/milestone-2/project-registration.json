@@ -1,0 +1,29 @@
+{
+  "active_lease_before": null,
+  "after_snapshot": "registry-after-project-registration.db",
+  "before_snapshot": "registry-before-project-registration.db",
+  "database": "state/control-plane-authorised-transaction.db",
+  "preexisting_project_ids": [
+    "made-runtime"
+  ],
+  "registered_projects": [
+    {
+      "created_at": "2026-12-04T19:47:27.410059+00:00",
+      "intent_ref": "/home/wildo/projects/SEEK",
+      "project_id": "seek",
+      "reasoning_budget_calls": 0,
+      "reasoning_budget_ms": 0,
+      "repo_path": "/home/wildo/projects/SEEK",
+      "status": "active"
+    },
+    {
+      "created_at": "2026-12-04T19:47:27.415925+00:00",
+      "intent_ref": "/home/wildo/projects/SAGE",
+      "project_id": "sage",
+      "reasoning_budget_calls": 0,
+      "reasoning_budget_ms": 0,
+      "repo_path": "/home/wildo/projects/SAGE",
+      "status": "active"
+    }
+  ]
+}

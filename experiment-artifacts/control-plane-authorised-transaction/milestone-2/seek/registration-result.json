@@ -1,0 +1,39 @@
+{
+  "audit_row": {
+    "actor": "made-coding-provider",
+    "audit_id": 23,
+    "event_type": "TRANSITION",
+    "new_state": "Active",
+    "old_state": "Assigned",
+    "timestamp": "2026-12-04T19:47:59.770695+00:00",
+    "work_id": "seek-shared-slot-demo-01"
+  },
+  "evidence_ref": {
+    "audit_id": 23,
+    "evidence_id": "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+    "project_id": "seek",
+    "seq": 1,
+    "work_id": "seek-shared-slot-demo-01"
+  },
+  "project": {
+    "intent_ref": "/home/wildo/projects/SEEK",
+    "project_id": "seek",
+    "repo_path": "/home/wildo/projects/SEEK"
+  },
+  "t1_transition": {
+    "accepted": true,
+    "audit_id": 23,
+    "new_state": "Active"
+  },
+  "work_item": {
+    "assigned_to": "made-coding-provider",
+    "done_criterion": "Create only `docs/shared-slot-seek.txt` as the local SEEK Milestone 2 demonstration artefact. Include the heading `# SEEK shared-slot demonstration` and a short sentence identifying this as the SEEK side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\" | expect: exit code 0",
+    "evidence_refs": [
+      "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d"
+    ],
+    "project_id": "seek",
+    "state": "Active",
+    "target_path": "docs/shared-slot-seek.txt",
+    "work_id": "seek-shared-slot-demo-01"
+  }
+}

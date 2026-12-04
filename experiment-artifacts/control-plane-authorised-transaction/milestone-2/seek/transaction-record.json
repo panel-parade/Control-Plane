@@ -1,0 +1,86 @@
+{
+  "intent_ref": "/home/wildo/projects/SEEK",
+  "lease_granted": false,
+  "made_handoff_sent": false,
+  "pregrant_checks": {
+    "brief_has_nonempty_bundle_and_no_gap": {
+      "bundle_id": "7475fe0c75828bf8553a379c41dd0f1b6061fbfaab7c275f6baa7f9d7ec39054",
+      "canonical_byte_count": 1821,
+      "evidence_bundle": [
+        {
+          "line_end": 3,
+          "line_start": 1,
+          "path": "README.md",
+          "why": "TRANSITION attached README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d at seq 1"
+        }
+      ],
+      "evidence_gap": false,
+      "passed": true
+    },
+    "locator_resolves_in_actual_target_workspace": {
+      "anchor_line_count": 3,
+      "anchor_lines": [
+        "# SEEK exploratory prototype",
+        "",
+        "This is a local, single-user prototype. It implements Manual and Assisted Mode exploration loops using an abstract exploration-engine boundary and a local Ollama adapter, plus read-only Historical Replay and user-controlled Portable Outputs."
+      ],
+      "file_exists": true,
+      "locator": "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+      "passed": true,
+      "readme_unc": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SEEK\\README.md",
+      "target_before_execution_exists": false,
+      "workspace_wsl": "/home/wildo/projects/SEEK"
+    },
+    "sha256_reproduced_twice": {
+      "bytes": 21514,
+      "command": [
+        "C:\\Users\\wildo\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-c",
+        "import hashlib; from pathlib import Path; p=Path(r'\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SEEK\\README.md'); print(hashlib.sha256(p.read_bytes()).hexdigest())"
+      ],
+      "computation_1": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+      "computation_2": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+      "passed": true
+    },
+    "work_item_persisted_and_T1_audit_evidence_linked": {
+      "audit_row": {
+        "actor": "made-coding-provider",
+        "audit_id": 23,
+        "event_type": "TRANSITION",
+        "new_state": "Active",
+        "old_state": "Assigned",
+        "timestamp": "2026-12-04T19:47:59.770695+00:00",
+        "work_id": "seek-shared-slot-demo-01"
+      },
+      "evidence_ref": {
+        "audit_id": 23,
+        "evidence_id": "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+        "project_id": "seek",
+        "seq": 1,
+        "work_id": "seek-shared-slot-demo-01"
+      },
+      "passed": true,
+      "state": "Active",
+      "work_id": "seek-shared-slot-demo-01"
+    }
+  },
+  "project_id": "seek",
+  "provider_contacted_by_control_plane": false,
+  "provider_endpoint": "http://127.0.0.1:47831/v1",
+  "provider_id": "strata",
+  "provider_timeout_ms": 120000,
+  "registered_locator": "README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+  "repo_path": "/home/wildo/projects/SEEK",
+  "source_repository_branch": "main",
+  "source_repository_head": "f236a3c615717683a84f292dbae1264541265b7d",
+  "source_sha256_computation_1": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+  "source_sha256_computation_2": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+  "source_workspace": "/home/wildo/projects/SEEK",
+  "t1_transition": {
+    "accepted": true,
+    "audit_id": 23,
+    "new_state": "Active"
+  },
+  "target_path": "docs/shared-slot-seek.txt",
+  "work_id": "seek-shared-slot-demo-01"
+}
