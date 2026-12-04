@@ -7,14 +7,18 @@ re-implemented here; the CLI only parses arguments and renders results.
 from __future__ import annotations
 
 import argparse
+import json
 import sqlite3
 import sys
+from datetime import datetime
+from pathlib import Path
 from typing import Optional, Sequence, TextIO
 
 from schema.db import connect, initialize
 from services.projects import ProjectRegistry
 from services.register import Register, WorkItem
 from services.state_machine import ROLES, Actor, StateMachine, TransitionResult
+from verification.evidence import CheckFailure, EvidenceType, VerificationResult, VerificationStatus
 
 DEFAULT_DB = "control_plane.db"
 EXIT_ACCEPTED = 0
@@ -75,10 +79,46 @@ def cmd_assign(args: argparse.Namespace, reg: Register, sm: StateMachine, out: T
 
 
 def cmd_transition(args: argparse.Namespace, reg: Register, sm: StateMachine, out: TextIO) -> int:
+    verification = _load_verification_result(args.verification_json)
     result = sm.transition(
-        args.work_id, args.to, Actor(args.actor, args.role), args.evidence or None)
+        args.work_id, args.to, Actor(args.actor, args.role), args.evidence or None,
+        verification=verification)
     _render_result(result, out)
     return EXIT_ACCEPTED if result.accepted else EXIT_REJECTED
+
+
+def _load_verification_result(path: Optional[str]) -> Optional[VerificationResult]:
+    if path is None:
+        return None
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or set(payload) != {
+            "status", "checked_ts", "checked_evidence", "detail"}:
+        raise ValueError("verification JSON must contain status, checked_ts, checked_evidence and detail")
+    if not isinstance(payload["checked_evidence"], list) or not all(
+            isinstance(ref, str) for ref in payload["checked_evidence"]):
+        raise ValueError("verification checked_evidence must be a list of strings")
+    if not isinstance(payload["detail"], list):
+        raise ValueError("verification detail must be a list")
+    failures = []
+    for entry in payload["detail"]:
+        if not isinstance(entry, dict) or set(entry) != {"evidence_id", "type", "reason"}:
+            raise ValueError("verification detail entries must contain evidence_id, type and reason")
+        if entry["type"] is not None and not isinstance(entry["type"], str):
+            raise ValueError("verification detail type must be a string or null")
+        try:
+            evidence_type = EvidenceType(entry["type"]) if entry["type"] is not None else None
+        except ValueError as exc:
+            raise ValueError(f"unknown verification evidence type: {entry['type']!r}") from exc
+        if not isinstance(entry["evidence_id"], str) or not isinstance(entry["reason"], str):
+            raise ValueError("verification detail evidence_id and reason must be strings")
+        failures.append(CheckFailure(entry["evidence_id"], evidence_type, entry["reason"]))
+    try:
+        status = VerificationStatus(payload["status"])
+        checked_ts = datetime.fromisoformat(payload["checked_ts"])
+    except (TypeError, ValueError) as exc:
+        raise ValueError("verification status or checked_ts is invalid") from exc
+    return VerificationResult(
+        status, checked_ts, tuple(failures), tuple(payload["checked_evidence"]))
 
 
 def cmd_query(args: argparse.Namespace, reg: Register, sm: StateMachine, out: TextIO) -> int:
@@ -142,6 +182,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--role", required=True, choices=ROLES)
     p.add_argument("--evidence", action="append", default=[],
                    help="evidence reference (repeatable)")
+    p.add_argument("--verification-json",
+                   help="JSON file containing a typed verification result for T5")
     p.set_defaults(func=cmd_transition)
 
     p = sub.add_parser("query", parents=[db_opts], help="list work items")
@@ -207,7 +249,12 @@ def cmd_demo(args: argparse.Namespace, reg: Register, sm: StateMachine, out: Tex
     _step(out, "9. T5 (Claimed Complete -> Complete) by the verifier")
     _render_result(sm.transition(
         "D-1", "Complete", Actor("verifier-1", "verifier"),
-        ["done criterion satisfied: decision recorded"]), out)
+        ["done criterion satisfied: decision recorded"],
+        verification=VerificationResult(
+            VerificationStatus.PASS,
+            datetime.now().astimezone(),
+            checked_evidence=("done criterion satisfied: decision recorded",),
+        )), out)
 
     _step(out, "10. Show D-1 with audit trail")
     _render_item(reg.get("D-1"), out)

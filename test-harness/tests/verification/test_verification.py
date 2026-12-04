@@ -126,6 +126,7 @@ def test_all_checks_pass_returns_pass():
     assert result.status is VerificationStatus.PASS
     assert result.detail == ()
     assert result.checked_ts == NOW
+    assert result.checked_evidence == ("E-1", "E-2")
     assert may_complete(result) is True
 
 
@@ -141,6 +142,7 @@ def test_failed_check_returns_fail_with_failing_check_detail():
     result = verify(WORK, [COMMIT, TESTS], [Check("E-1"), Check("E-2")], source, NOW)
     assert result.status is VerificationStatus.FAIL
     assert may_complete(result) is False
+    assert result.checked_evidence == ("E-1", "E-2")
     assert [(f.evidence_id, f.type, f.reason) for f in result.detail] == [
         ("E-2", EvidenceType.TEST_RESULT, "TEST_RESULT_NOT_PASSING"),
     ]

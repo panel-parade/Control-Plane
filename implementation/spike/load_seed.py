@@ -16,6 +16,7 @@ import json
 import sqlite3
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
@@ -27,6 +28,7 @@ from services.programme import ProgrammeState
 from services.projects import ProjectRegistry
 from services.register import Register
 from services.state_machine import Actor, StateMachine
+from verification.evidence import CheckFailure, VerificationResult, VerificationStatus
 
 SEED_PATH = Path(__file__).with_name("seed.json")
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -159,7 +161,15 @@ def load(
         failure = item.get("verification_failure")
         if failure:
             refs = [locator_text(root, ref) for ref in failure.get("evidence", [])]
-            result = state_machine.verification_failed(work_id, Actor(failure["actor"], "verifier"), refs)
+            verification = VerificationResult(
+                VerificationStatus.FAIL,
+                datetime.now(timezone.utc),
+                (CheckFailure(refs[0] if refs else "", None, "SEEDED_VERIFICATION_FAILURE"),),
+                tuple(refs),
+            )
+            result = state_machine.verification_failed(
+                work_id, Actor(failure["actor"], "verifier"), refs,
+                verification=verification)
             if not result.accepted:
                 raise RuntimeError(
                     f"seed verification failure for {work_id} rejected: {result.reason_code}")

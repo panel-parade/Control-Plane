@@ -149,12 +149,22 @@ def test_project_work_lease_and_evidence_ownership_must_match(conn):
         (audit_id,),
         match="evidence ownership must match its work item and audit",
     )
+    conn.execute(
+        "INSERT INTO observations (observation_id, project_id, work_id, kind, detail, "
+        "recorded_by, recorded_ts) VALUES ('cross-project-observation', 'sage', 'owned', "
+        "'spec_gap', 'cross-project reference', 'tester', 't')"
+    )
+    conn.commit()
+    assert tuple(conn.execute(
+        "SELECT project_id, work_id FROM observations "
+        "WHERE observation_id = 'cross-project-observation'"
+    ).fetchone()) == ("sage", "owned")
     _reject(
         conn,
-        "INSERT INTO observations (observation_id, project_id, work_id, kind, detail, "
-        "recorded_by, recorded_ts) VALUES ('wrong-observation', 'sage', 'owned', "
-        "'spec_gap', 'mismatch', 'tester', 't')",
-        match="observation ownership must match its project and work item",
+        "INSERT INTO observations (observation_id, project_id, kind, detail, "
+        "recorded_by, recorded_ts) VALUES ('unknown-observation', 'unknown', "
+        "'spec_gap', 'unknown project', 'tester', 't')",
+        match="observation project is not registered",
     )
     _reject(
         conn,
@@ -271,7 +281,7 @@ def test_pre_existing_guards_still_hold_after_the_spike_schema(conn):
     _item(conn)
     # Direct state writes are still prohibited.
     _reject(conn, "UPDATE work_items SET state = 'Active' WHERE work_id = 'gi-1'",
-            match="state change requires matching latest transition audit lineage")
+            match="state change requires audit lineage and passing verification")
     # Work items and evidence are still append-only.
     _reject(conn, "DELETE FROM work_items WHERE work_id = 'gi-1'", match="cannot be deleted")
     conn.execute("INSERT INTO audit_log (work_id, event_type, new_state, actor, timestamp) "

@@ -15,6 +15,7 @@ import pytest
 from metrics import run_a
 from metrics.harness import AGGREGATED, Increment, MetricsHarness, estimate_tokens
 from schema.db import open_programme_db
+from services.projects import ProjectRegistry
 
 
 METRIC_KEYS = {
@@ -115,12 +116,15 @@ def test_the_harness_rejects_unknown_metric_names(conn):
 
 
 def test_refusals_are_counted_as_rejection_codes(conn):
+    projects = ProjectRegistry(conn)
+    projects.register("seek", "intent://seek", "/workspace/seek")
+    projects.register("sage", "intent://sage", "/workspace/sage")
     harness = MetricsHarness(conn, "unit", "spike")
     for code in ("duplicate_open_observation", "duplicate_open_observation", "no_new_evidence"):
-        harness.record(project_id="seek", work_id="x", provider_id="p", model_calls=0,
+        harness.record(project_id="seek", work_id=None, provider_id="p", model_calls=0,
                        rejected=1, rejection_code=code)
     for _ in range(2):
-        harness.record(project_id="sage", work_id="y", provider_id="p", model_calls=1,
+        harness.record(project_id="sage", work_id=None, provider_id="p", model_calls=1,
                        accepted=1, rejection_code="trigger_invalid")
     aggregate = harness.aggregate()
     assert aggregate["refusals"] == {"duplicate_open_observation": 2, "no_new_evidence": 1,
@@ -132,9 +136,10 @@ def test_refusals_are_counted_as_rejection_codes(conn):
 
 def test_estimate_tokens_and_increment_ids(conn):
     assert estimate_tokens("x" * 400) == 100
+    ProjectRegistry(conn).register("seek", "intent://seek", "/workspace/seek")
     harness = MetricsHarness(conn, "unit", "spike")
-    first = harness.record(project_id="seek", work_id="x", provider_id="p", model_calls=1)
-    second = harness.record(project_id="seek", work_id="y", provider_id="p", model_calls=1)
+    first = harness.record(project_id="seek", work_id=None, provider_id="p", model_calls=1)
+    second = harness.record(project_id="seek", work_id=None, provider_id="p", model_calls=1)
     assert isinstance(first, Increment)
     assert first.increment_id != second.increment_id
     assert [row["increment_id"] for row in harness.increments()] == [

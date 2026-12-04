@@ -46,6 +46,7 @@ def verify(
             VerificationStatus.FAIL, checked_ts, (CheckFailure("", None, "NO_CHECKS"),)
         )
 
+    checked_evidence = tuple(check.evidence_id for check in checks)
     duplicates = {eid for eid, n in Counter(r.evidence_id for r in evidence).items() if n > 1}
     by_id = {r.evidence_id: r for r in evidence}
     failures: list[CheckFailure] = []
@@ -71,8 +72,9 @@ def verify(
             failures.append(CheckFailure(record.evidence_id, record.type, reason))
 
     if failures:
-        return VerificationResult(VerificationStatus.FAIL, checked_ts, tuple(failures))
-    return VerificationResult(VerificationStatus.PASS, checked_ts, ())
+        return VerificationResult(
+            VerificationStatus.FAIL, checked_ts, tuple(failures), checked_evidence)
+    return VerificationResult(VerificationStatus.PASS, checked_ts, (), checked_evidence)
 
 
 def _run_external_check(parsed: ParsedReference, check: Check, source: ExternalSource) -> str | None:

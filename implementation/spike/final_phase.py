@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import ntpath
+import posixpath
+import re
 import subprocess
 import sys
 from dataclasses import asdict
@@ -17,7 +21,7 @@ if __package__ in (None, ""):
 from briefs.compiler import BriefCompiler  # noqa: E402
 from metrics import run_a  # noqa: E402
 from schema.db import open_programme_db  # noqa: E402
-from services.leases import LeaseConflict, ReasoningLeases  # noqa: E402
+from services.leases import Lease, LeaseConflict, ReasoningLeases  # noqa: E402
 from services.programme import ProgrammeState  # noqa: E402
 from services.projects import ProjectRegistry  # noqa: E402
 from services.register import Register  # noqa: E402
@@ -29,6 +33,8 @@ SYNTHETIC_WORK = "synthetic-third-slot-competition"
 LEASE_BUDGET_CALLS = 6
 LEASE_BUDGET_MS = 3_600_000
 SEED_PROJECTS = ("sage", "seek")
+_TARGET_TOKEN = re.compile(r"`([^`]+)`")
+_TARGET_ACTION = re.compile(r"\b(?:create|edit|modify|update|write)\s+(?:only\s+)?$", re.I)
 
 
 def _write_json(path: Path, payload: dict) -> None:
@@ -45,6 +51,94 @@ def _new_services(conn):
     projects = ProjectRegistry(conn)
     programme = ProgrammeState(conn)
     return programme, ReasoningLeases(conn, projects, programme)
+
+
+def _canonical_workspace_root(repo_path: str) -> str:
+    if not isinstance(repo_path, str) or not repo_path.strip():
+        raise ValueError("project repo_path must be an absolute workspace path")
+    if posixpath.isabs(repo_path):
+        if ".." in repo_path.split("/"):
+            raise ValueError("project repo_path must not contain parent traversal")
+        return posixpath.normpath(repo_path)
+    if ntpath.isabs(repo_path):
+        if ".." in repo_path.replace("/", "\\").split("\\"):
+            raise ValueError("project repo_path must not contain parent traversal")
+        return ntpath.normpath(repo_path)
+    raise ValueError("project repo_path must be an absolute workspace path")
+
+
+def _declared_target_paths(done_criterion: str) -> list[str]:
+    task_text = done_criterion.split("| verify:", 1)[0]
+    targets = []
+    for match in _TARGET_TOKEN.finditer(task_text):
+        candidate = match.group(1).strip()
+        prefix = task_text[:match.start()]
+        looks_like_target = (
+            "/" in candidate
+            or "\\" in candidate
+            or bool(posixpath.splitext(candidate)[1])
+            or bool(_TARGET_ACTION.search(prefix))
+        )
+        if not looks_like_target:
+            continue
+        if (not candidate or any(char.isspace() for char in candidate)
+                or "\x00" in candidate or ntpath.splitdrive(candidate)[0]
+                or candidate.startswith(("/", "\\"))):
+            raise ValueError(f"work item target must be workspace-relative: {candidate!r}")
+        normalized = posixpath.normpath(candidate.replace("\\", "/"))
+        if normalized in ("", ".", "..") or normalized.startswith("../"):
+            raise ValueError(f"work item target escapes its workspace: {candidate!r}")
+        targets.append(normalized)
+    if not targets:
+        raise ValueError("work item done_criterion must declare a target path")
+    return sorted(set(targets))
+
+
+def authorised_scope(conn, lease: Lease) -> dict:
+    """Derive the provider edit boundary from the CP project and work register."""
+    project = ProjectRegistry(conn).get(lease.project_id)
+    if project is None:
+        raise ValueError(f"project is not registered: {lease.project_id}")
+    item = Register(conn).get(lease.work_id)
+    if item is None or item.project_id != lease.project_id:
+        raise ValueError("lease work item does not belong to its registered project")
+    return {
+        "workspace_root": _canonical_workspace_root(project.repo_path),
+        "target_paths": _declared_target_paths(item.done_criterion),
+    }
+
+
+def build_made_input(conn, lease: Lease, brief: Brief) -> dict:
+    """Package one CP lease/brief and its separately declared authorised scope."""
+    persisted = ReasoningLeases(
+        conn, ProjectRegistry(conn), ProgrammeState(conn)
+    ).get(lease.lease_id)
+    if persisted is None or persisted != lease or persisted.released_at is not None:
+        raise ValueError("MADE input requires the exact active Control Plane lease")
+    if (brief.payload.get("project_id") != lease.project_id
+            or brief.payload.get("work_id") != lease.work_id):
+        raise ValueError("MADE input brief does not match the Control Plane lease")
+    if (brief.payload.get("evidence_gap") is not False
+            or not brief.payload.get("evidence_bundle")):
+        raise ValueError("MADE input brief requires a non-empty evidence bundle")
+    if json.loads(brief.canonical) != brief.payload:
+        raise ValueError("MADE input brief canonical text does not match its payload")
+    if hashlib.sha256(brief.canonical.encode("utf-8")).hexdigest() != brief.bundle_id:
+        raise ValueError("MADE input brief bundle_id does not match its canonical bytes")
+    return {
+        "lease": asdict(lease),
+        "brief": {
+            "bundle_id": brief.bundle_id,
+            "byte_count": brief.byte_count,
+            "canonical": brief.canonical,
+        },
+        "authorised_scope": authorised_scope(conn, lease),
+    }
+
+
+def made_input_digest(payload: dict) -> str:
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def _git_value(*args: str) -> str:

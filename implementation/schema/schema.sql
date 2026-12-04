@@ -143,6 +143,53 @@ BEGIN
     SELECT RAISE(ABORT, 'evidence ownership must match its work item and audit');
 END;
 
+CREATE TABLE IF NOT EXISTS verification_results (
+    audit_id             INTEGER PRIMARY KEY REFERENCES audit_log (audit_id),
+    work_id              TEXT NOT NULL REFERENCES work_items (work_id),
+    project_id           TEXT NOT NULL CHECK (length(project_id) > 0),
+    status               TEXT NOT NULL CHECK (status IN ('pass', 'fail')),
+    checked_ts           TEXT NOT NULL CHECK (length(trim(checked_ts)) > 0),
+    checked_evidence_json TEXT NOT NULL,
+    detail_json          TEXT NOT NULL
+);
+
+CREATE TRIGGER IF NOT EXISTS verification_results_insert_guard
+BEFORE INSERT ON verification_results
+WHEN NOT EXISTS (
+    SELECT 1
+    FROM work_items w
+    JOIN audit_log a ON a.audit_id = NEW.audit_id
+    WHERE w.work_id = NEW.work_id
+      AND w.project_id = NEW.project_id
+      AND a.work_id = NEW.work_id
+      AND (
+          (NEW.status = 'pass'
+           AND a.event_type = 'TRANSITION'
+           AND a.old_state = 'Claimed Complete'
+           AND a.new_state = 'Complete')
+          OR
+          (NEW.status = 'fail'
+           AND a.event_type = 'VERIFICATION_FAILURE'
+           AND a.old_state = 'Claimed Complete'
+           AND a.new_state = 'Claimed Complete')
+      )
+)
+BEGIN
+    SELECT RAISE(ABORT, 'verification result must match its work item and audit');
+END;
+
+CREATE TRIGGER IF NOT EXISTS verification_results_no_update
+BEFORE UPDATE ON verification_results
+BEGIN
+    SELECT RAISE(ABORT, 'verification_results is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS verification_results_no_delete
+BEFORE DELETE ON verification_results
+BEGIN
+    SELECT RAISE(ABORT, 'verification_results is append-only');
+END;
+
 -- Direct writes to state are prohibited: only the state machine may set it.
 -- register_guard is retained for compatibility, but no longer authorizes state writes.
 CREATE TABLE IF NOT EXISTS register_guard (
@@ -172,7 +219,8 @@ BEGIN
     SELECT RAISE(ABORT, 'register_guard cannot be deleted');
 END;
 
-CREATE TRIGGER IF NOT EXISTS work_items_state_guard
+DROP TRIGGER IF EXISTS work_items_state_guard;
+CREATE TRIGGER work_items_state_guard
 BEFORE UPDATE OF state ON work_items
 WHEN NOT EXISTS (
     SELECT 1
@@ -184,9 +232,19 @@ WHEN NOT EXISTS (
       AND a.event_type = 'TRANSITION'
       AND a.old_state IS OLD.state
       AND a.new_state IS NEW.state
+      AND (
+          NEW.state IS NOT 'Complete'
+          OR EXISTS (
+              SELECT 1 FROM verification_results v
+              WHERE v.audit_id = a.audit_id
+                AND v.work_id = OLD.work_id
+                AND v.status = 'pass'
+                AND v.checked_evidence_json != '[]'
+          )
+      )
 )
 BEGIN
-    SELECT RAISE(ABORT, 'state change requires matching latest transition audit lineage');
+    SELECT RAISE(ABORT, 'state change requires audit lineage and passing verification');
 END;
 
 -- Work items are never deleted (audit integrity).
@@ -226,17 +284,8 @@ WHEN (NEW.project_id IS NOT NULL AND NOT EXISTS (
     SELECT 1 FROM projects p
     WHERE p.project_id = NEW.project_id
 ))
-OR (
-    NEW.project_id IS NOT NULL
-    AND
-    NEW.work_id IS NOT NULL
-    AND NOT EXISTS (
-        SELECT 1 FROM work_items w
-        WHERE w.work_id = NEW.work_id AND w.project_id = NEW.project_id
-    )
-)
 BEGIN
-    SELECT RAISE(ABORT, 'observation ownership must match its project and work item');
+    SELECT RAISE(ABORT, 'observation project is not registered');
 END;
 
 CREATE TRIGGER IF NOT EXISTS observations_ownership_update_guard
