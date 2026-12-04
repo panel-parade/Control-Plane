@@ -1,0 +1,1 @@
+{"object":"list","data":[{"id":"iq3_xxs","object":"model","owned_by":"strata","status":{"value":"loaded"},"architecture":{"input_modalities":["text","image"],"output_modalities":["text"]},"context_length":131072,"meta":{"instanceId":"b23d112e-da18-4fcd-9c69-3dad5365d37a","gpus":[0],"label":"Qwen3.8-Flash-Next IQ3_XXS","aliases":["iq3_xxs"],"n_ctx":131072}}]}

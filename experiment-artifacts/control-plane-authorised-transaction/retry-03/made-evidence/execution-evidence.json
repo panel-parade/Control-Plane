@@ -1,0 +1,102 @@
+{
+  "application": null,
+  "apply_blocker": null,
+  "before_target_sha256": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker",
+    "encode-open_exceptions-objects-to-canonical-json"
+  ],
+  "brief_digest": "c8418ff9c78a84a156aa9fc14501ff39d0c08eab3c111b12a7b197a99d6ec469",
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "endpoint_supplied_by": "Intent Owner, via coordinator",
+  "handback": {
+    "completion_status": "blocked",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+    "project_id": "made-runtime",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+    "target_path": "README_runtime.md",
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-3",
+    "used_calls": 1,
+    "verification_outcome": false,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-3"
+  },
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T17:15:49.930502+00:00",
+    "granted_at": "2026-12-04T17:05:49.930502+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-3"
+  },
+  "model_id": "iq3_xxs",
+  "provider_elapsed_ms": 13792,
+  "provider_error_code": "invalid_request",
+  "provider_exception": null,
+  "provider_http_status": 200,
+  "provider_invocations": 1,
+  "provider_outcome": "blocked",
+  "provider_started_at": "2026-12-04T17:08:18.640941+00:00",
+  "provider_summary": "Brief has no evidence_bundle paths, so no safe edit to README_runtime.md can be justified.",
+  "readiness_get": {
+    "http_status": 200,
+    "model_record": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "context_length": 131072,
+      "id": "iq3_xxs",
+      "meta": {
+        "aliases": [
+          "iq3_xxs"
+        ],
+        "gpus": [
+          0
+        ],
+        "instanceId": "b23d112e-da18-4fcd-9c69-3dad5365d37a",
+        "label": "Qwen3.8-Flash-Next IQ3_XXS",
+        "n_ctx": 131072
+      },
+      "object": "model",
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      }
+    },
+    "model_status": "loaded"
+  },
+  "request_brief_sha256": "c8418ff9c78a84a156aa9fc14501ff39d0c08eab3c111b12a7b197a99d6ec469",
+  "request_id": "req-made-runtime-made-runtime-cp-authorized-doc-path-retry-3",
+  "request_sha256": "7e7b14667322f0fbf1f332b9c75a29c317c7fea11fb9269c1c621c88fe1158bb",
+  "source_bundle_id": "a938c37e3305a2de11d25c754efabe0dd18e9efe267d4f95e5e8866a254e649b",
+  "source_byte_count": 1501,
+  "source_cp_commit": "d88263caa441d9aeec030c3fe97d482125d63d95",
+  "source_file_sha256": "b2105f08fa24c82640435e99011d762abc1bf51f651503cdb7d699878f1ef1f3",
+  "timeout_ms": 120000,
+  "translated_open_exceptions": [
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}"
+  ],
+  "verification": {
+    "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+    "expected": "exit code 0",
+    "returncode": 1,
+    "status": "failed",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAssertionError\n",
+    "stdout": "",
+    "verified": false
+  }
+}

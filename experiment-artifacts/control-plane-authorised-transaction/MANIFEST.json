@@ -263,8 +263,8 @@
     },
     {
       "path": "retry-03/MANIFEST.json",
-      "byte_size": 997,
-      "sha256": "c74ad496cd270d0bd908aa0077c7ed9d598101ec40258baa4bbae7ce886d60c3"
+      "byte_size": 3199,
+      "sha256": "86aa58a9c989a8cb060db9ccd28323b6540cea99bbcf3534bf2c62b480b81313"
     },
     {
       "path": "retry-03/cp-brief.json",
@@ -277,6 +277,51 @@
       "sha256": "8867269c03f5f9ce834ca5579c20a35b4384b7ff572b2a1aff54cbdee18751c0"
     },
     {
+      "path": "retry-03/made-evidence/execution-evidence.json",
+      "byte_size": 3712,
+      "sha256": "69bb81d71a3404b00c6f545b7b776db1af3918f6a82b7871bcd28f34f0ead00b"
+    },
+    {
+      "path": "retry-03/made-evidence/made-handback.json",
+      "byte_size": 445,
+      "sha256": "b81046c5f34ab49d6ca27769a23be92f2a73f08ecd41ed142d57b722888d4d3c"
+    },
+    {
+      "path": "retry-03/made-evidence/made-input.json",
+      "byte_size": 2179,
+      "sha256": "b2105f08fa24c82640435e99011d762abc1bf51f651503cdb7d699878f1ef1f3"
+    },
+    {
+      "path": "retry-03/made-evidence/provider-envelope.json",
+      "byte_size": 495,
+      "sha256": "a6d74ab5b286d97aa7a011f8af742cccf4e1cd841e40e9b48938368fe85817c0"
+    },
+    {
+      "path": "retry-03/made-evidence/provider-request.json",
+      "byte_size": 2023,
+      "sha256": "7e7b14667322f0fbf1f332b9c75a29c317c7fea11fb9269c1c621c88fe1158bb"
+    },
+    {
+      "path": "retry-03/made-evidence/provider-wire-response.raw",
+      "byte_size": 7140,
+      "sha256": "3027c4e5c64c81741c7ac8a088ca93968887120c629828c8120664a1fe5fe90e"
+    },
+    {
+      "path": "retry-03/made-evidence/readiness-response.raw",
+      "byte_size": 360,
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855"
+    },
+    {
+      "path": "retry-03/made-evidence/readiness.json",
+      "byte_size": 1597,
+      "sha256": "058384ac4b6cf84e545b70e454ce110489ade64049d48c3fd836b4ba9790c815"
+    },
+    {
+      "path": "retry-03/made-evidence/verification.json",
+      "byte_size": 440,
+      "sha256": "67b522973280b1ec85751a762b8928d8c363da352ce1f655869af9a56de360da"
+    },
+    {
       "path": "retry-03/made-input.json",
       "byte_size": 2179,
       "sha256": "b2105f08fa24c82640435e99011d762abc1bf51f651503cdb7d699878f1ef1f3"
@@ -287,14 +332,34 @@
       "sha256": "f45aef943c82948c1854e3ba34305ab15ea41eabebfc454f7c4d8446cf55b676"
     },
     {
+      "path": "retry-03/registry-after-writeback.db",
+      "byte_size": 163840,
+      "sha256": "cdeac228e2a9df3a47318b2e3f2c129d5ace639344ea0c2a48038f90274900ef"
+    },
+    {
       "path": "retry-03/registry-before-expiry.db",
       "byte_size": 163840,
       "sha256": "b5d22583d1165c73b74a165cd1febc8491eb8e42879af45158baa98f94567e30"
     },
     {
+      "path": "retry-03/registry-before-writeback.db",
+      "byte_size": 163840,
+      "sha256": "8e2ac2a9ea22237c51666ad711ce5b5d06c069b8754b4042b14f9ef54950eb81"
+    },
+    {
+      "path": "retry-03/retry-result.md",
+      "byte_size": 1971,
+      "sha256": "f82f45926978ab338ca662a50c6a0338b927517d3a88226dba2f55813991e8c8"
+    },
+    {
       "path": "retry-03/transaction-record.json",
       "byte_size": 9412,
       "sha256": "6242e66d16c394c7f3d5dba4202f8924efce5e40e83adcb9b5f292737f4238c2"
+    },
+    {
+      "path": "retry-03/writeback-result.json",
+      "byte_size": 7588,
+      "sha256": "b039568ab5e477233f4e08809445cc52a562400e5836d640ddcdc8f3f8c91b79"
     },
     {
       "path": "transaction-sequence.mmd",
