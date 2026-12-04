@@ -237,7 +237,16 @@ evidence entry. The exact canonical bytes are committed at
 `retry-06/cp-brief.json`. The four checks passed: evidence and audit are
 persisted; the brief has the evidence bundle and no gap; the locator resolves
 inside MADE's actual worktree at the recorded HEAD; and two exact command runs
-reproduce the file digest. No lease has been granted and the provider has not
-been contacted. This CP brief is not a lease-wrapped MADE request; the separate
-lease grant and provider dispatch remain unauthorized pending the coordinator's
-review.
+reproduce the file digest. At this checkpoint no lease had yet been granted.
+
+The Intent Owner then authorized a lease grant. CP granted
+`lease-made-runtime-cp-authorized-doc-path-retry-6-1` for 6 calls /
+1,200,000 ms at `2026-12-04T19:20:52.172003+00:00`, with deadline
+`2026-12-04T19:40:52.172003+00:00`. The wall-clock budget is a Control Plane
+scheduling parameter, not a Contract v1 constant. CP recompiled the brief at
+the grant time and created the lease-wrapped payload:
+`retry-06/made-input.json`. Its brief bundle is
+`ccb77c75dbaae1e455a4150c28b8f0d42cae8ab28eb7e1a4acec5f1a682231c0`,
+with 1,939 canonical bytes; the complete wrapper is 2,660 bytes on disk.
+Provider request timeout is explicitly recorded as 120,000 ms, distinct from
+the 60,000-ms default. No provider contact or MADE handoff occurred.

@@ -18,8 +18,13 @@
     },
     {
       "path": "four-checks.md",
-      "byte_size": 848,
-      "sha256": "178c323bef389d14297f744b90e8a51f506b1c883d613d44c940a99b0e112211"
+      "byte_size": 1445,
+      "sha256": "1178d2fb16cc05a13dc3a71de7258fcc4771e320d2627a397ad7a21d02dc74fe"
+    },
+    {
+      "path": "made-input.json",
+      "byte_size": 2660,
+      "sha256": "793bd6d023fcfd28f54e317f03457f956f39f1efd1649f9b01fb7d5ab0cd5a5c"
     },
     {
       "path": "registration-result.json",
@@ -27,7 +32,17 @@
       "sha256": "f39bd24c5c91b54dca5eb076fefad187b2f2828d86f42fad84599a06cd61b570"
     },
     {
+      "path": "registry-after-grant.db",
+      "byte_size": 172032,
+      "sha256": "a8c569b0ec3e96dab1654e45599f4528f8809fcff9dfb2a0afb165a1c50f40c1"
+    },
+    {
       "path": "registry-after-t1.db",
+      "byte_size": 172032,
+      "sha256": "ba6c8909e4b6ee7c7bb63a7d6004f66a11740c9d137352b54e33823547cf7092"
+    },
+    {
+      "path": "registry-before-grant.db",
       "byte_size": 172032,
       "sha256": "ba6c8909e4b6ee7c7bb63a7d6004f66a11740c9d137352b54e33823547cf7092"
     },
@@ -35,6 +50,11 @@
       "path": "registry-before-registration.db",
       "byte_size": 172032,
       "sha256": "625788f9c4b514dbf7114c26fcb367fc100cca553716e48caa87d73136eed693"
+    },
+    {
+      "path": "transaction-record.json",
+      "byte_size": 3771,
+      "sha256": "470fd124dff4b3d066299573187ae12f382abbe642af0d093638f3f4c861ccc4"
     }
   ]
 }
