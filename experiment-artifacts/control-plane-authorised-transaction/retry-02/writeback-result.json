@@ -1,0 +1,177 @@
+{
+  "writeback_at": "2026-12-04T16:54:02.345048+00:00",
+  "deadline": "2026-12-04T17:01:08.281087+00:00",
+  "handback": {
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-2",
+    "project_id": "made-runtime",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1",
+    "completion_status": "blocked",
+    "verification_outcome": "not_run",
+    "used_calls": 0,
+    "target_path": "README_runtime.md",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb"
+  },
+  "made_blocker": {
+    "exact_error": "BriefError: open_exceptions entry must be a string",
+    "classification": "CP/MADE brief-translation contract incompatibility",
+    "brief_payload_sha256": "6beb5d6114fa48d601748c773b0496c93e5c61dd5150b3cde7f73bf65db4ae27",
+    "brief_payload_bytes": 2179,
+    "declared_bundle_id": "f39188e43dfbec0bea419ad1e3b1dd2389f59e0aa5d1f4e4c940a519be65d8f3",
+    "declared_byte_count": 1501,
+    "no_endpoint_probe": true,
+    "provider_calls": 0,
+    "file_edit": false,
+    "verification_outcome": "not_run"
+  },
+  "first_encounter_note": "Attempts 1 and retry-01 had no open_exceptions entries; retry-02 is the first transaction whose CP-compiled open_exceptions object entries reached MADE translator.",
+  "lease_outcome_attempt": {
+    "requested": "blocked",
+    "accepted": false,
+    "rejection": {
+      "exception_type": "ValueError",
+      "message": "unknown lease outcome: 'blocked'"
+    },
+    "supported_outcomes": [
+      "completed",
+      "parked",
+      "over_budget",
+      "expired"
+    ]
+  },
+  "usage_accrual": {
+    "calls": 0,
+    "ms": 0,
+    "lease_after": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T16:51:08.281087+00:00",
+      "deadline": "2026-12-04T17:01:08.281087+00:00",
+      "released_at": null,
+      "outcome": null
+    }
+  },
+  "item_state_writeback": {
+    "accepted": true,
+    "transitions": [
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+        "new_state": "Active",
+        "audit_id": 8,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+        "new_state": "Blocked",
+        "audit_id": 9,
+        "reason_code": null,
+        "detail": null
+      }
+    ],
+    "block_reason": "MADE translate_cp_brief() rejected CP open_exceptions object shape: BriefError: open_exceptions entry must be a string; zero provider calls; no endpoint probe, edit, or verification"
+  },
+  "before": {
+    "captured_at": "2026-12-04T16:54:02.345048+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T16:51:08.281087+00:00",
+      "deadline": "2026-12-04T17:01:08.281087+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "item": {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Assigned",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": null,
+      "required": true,
+      "created_ts": "2026-12-04T16:51:08.281087+00:00",
+      "last_update_ts": "2026-12-04T16:51:08.281087+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 2426
+    },
+    "database_sha256": "e5ce7e83e613debba549cb1cbf5f32ec515d431a9c57575ebb46b481b4f93f29"
+  },
+  "after": {
+    "captured_at": "2026-12-04T16:54:02.361707+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T16:51:08.281087+00:00",
+      "deadline": "2026-12-04T17:01:08.281087+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "item": {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Blocked",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": "MADE translate_cp_brief() rejected CP open_exceptions object shape: BriefError: open_exceptions entry must be a string; zero provider calls; no endpoint probe, edit, or verification",
+      "required": true,
+      "created_ts": "2026-12-04T16:51:08.281087+00:00",
+      "last_update_ts": "2026-12-04T16:54:02.361707+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 2426
+    },
+    "active_lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1"
+  },
+  "closure_result": {
+    "lease_closed": false,
+    "released_at": null,
+    "outcome": null,
+    "active": true
+  },
+  "classification": "blocked before provider invocation; fresh CP grant/handoff/write-back proven; provider endpoint not probed, no edit or verification"
+}

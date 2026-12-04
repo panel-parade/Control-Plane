@@ -1,0 +1,21 @@
+{
+  "brief": {
+    "bundle_id": "f39188e43dfbec0bea419ad1e3b1dd2389f59e0aa5d1f4e4c940a519be65d8f3",
+    "byte_count": 1501,
+    "canonical": "{\"budget\":{\"max_model_calls\":6,\"max_wall_clock_ms\":600000},\"derived_status\":\"RED\",\"done_criterion\":\"README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \\\"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\\\" | expect: exit code 0\",\"evidence_bundle\":[],\"evidence_gap\":true,\"generated_at\":\"2026-12-04T16:51:08.281087+00:00\",\"intent\":\"made-runtime/made-runtime-cp-authorized-doc-path-retry-2: README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \\\"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\\\" | expect: exit code 0\",\"next_action\":\"activate the item under a reasoning lease\",\"open_exceptions\":[{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}],\"pending_decisions\":[],\"project_id\":\"made-runtime\",\"relevant_observations\":[],\"schema\":\"cp-brief-v1\",\"verification\":{\"command\":\"python -c \\\"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\\\"\",\"expected\":\"exit code 0\"},\"work_id\":\"made-runtime-cp-authorized-doc-path-retry-2\"}"
+  },
+  "lease": {
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-2-1",
+    "project_id": "made-runtime",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+    "provider_id": "strata",
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "used_calls": 0,
+    "used_ms": 0,
+    "granted_at": "2026-12-04T16:51:08.281087+00:00",
+    "deadline": "2026-12-04T17:01:08.281087+00:00",
+    "released_at": null,
+    "outcome": null
+  }
+}

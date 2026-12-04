@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "C:\Users\wildo\.copilot\repos\copilot-worktrees\MADE-runtime\panel-parade-automatic-adventure\provider_bridge\cp_brief_translator.py", line 160, in translate_cp_brief
+    return _translate_cp_section(section, [CONVERSION_ENVELOPE_UNWRAP], INPUT_CP_ENVELOPE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wildo\.copilot\repos\copilot-worktrees\MADE-runtime\panel-parade-automatic-adventure\provider_bridge\cp_brief_translator.py", line 225, in _translate_cp_section
+    brief = CpBriefV1.from_mapping(mapping)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wildo\.copilot\repos\copilot-worktrees\MADE-runtime\panel-parade-automatic-adventure\provider_bridge\cp_brief.py", line 230, in from_mapping
+    open_exceptions=_text_tuple(mapping.get("open_exceptions"), "open_exceptions"),
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wildo\.copilot\repos\copilot-worktrees\MADE-runtime\panel-parade-automatic-adventure\provider_bridge\cp_brief.py", line 81, in _text_tuple
+    return tuple(_require_text(item, f"{name} entry") for item in value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wildo\.copilot\repos\copilot-worktrees\MADE-runtime\panel-parade-automatic-adventure\provider_bridge\cp_brief.py", line 81, in <genexpr>
+    return tuple(_require_text(item, f"{name} entry") for item in value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wildo\.copilot\repos\copilot-worktrees\MADE-runtime\panel-parade-automatic-adventure\provider_bridge\cp_brief.py", line 57, in _require_text
+    raise BriefError(f"{name} must be a string")
+provider_bridge.cp_brief.BriefError: open_exceptions entry must be a string
