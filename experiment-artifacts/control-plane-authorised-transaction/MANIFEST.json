@@ -12,9 +12,39 @@
       "sha256": "258eb4969635d62d84e8e7317706f8a9e0aaebcf231e5e27e55d5161ca9c742a"
     },
     {
+      "path": "cp-brief.json",
+      "byte_size": 1449,
+      "sha256": "761abaa0a1bc6cab7747f24ab2565c5f8faee677d23494502a9e566a05bcc533"
+    },
+    {
       "path": "evidence-report.md",
       "byte_size": 8273,
       "sha256": "3ebdb77ff092d9b35347697bbe3c9a7379e6062c62ada3bfed2d731eb9af2b17"
+    },
+    {
+      "path": "grant-handoff.md",
+      "byte_size": 2789,
+      "sha256": "09d6686d66bcc0edfd742244f81e88deea7213722b96152f346024c32f88430d"
+    },
+    {
+      "path": "grant-result.json",
+      "byte_size": 5337,
+      "sha256": "590f19fa370d6da36039365de4c5445c474c81c9730d657da766330ce3817ecb"
+    },
+    {
+      "path": "lease-grant.json",
+      "byte_size": 398,
+      "sha256": "18ca5db70dd7d4547080d5faf90813baf4482ea2a33fb5f1c58cd554a91a0e5d"
+    },
+    {
+      "path": "made-input.json",
+      "byte_size": 2105,
+      "sha256": "04349a0f2427ba88223b6897c09e29a07dbb97a47c3777181e7f7adcdf866f6c"
+    },
+    {
+      "path": "registry-after-grant.db",
+      "byte_size": 163840,
+      "sha256": "d85a2df13cbe4c3cd60ed60501cc9d7822b765fa1108d404ffd2a9ab5f474f1f"
     },
     {
       "path": "registry-snapshot.json",

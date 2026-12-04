@@ -1,0 +1,122 @@
+{
+  "transaction_id": "lease-made-runtime-cp-authorized-doc-path-1",
+  "authority_source": {
+    "database_path": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\state\\control-plane-authorised-transaction.db",
+    "grant_service": "services.leases.ReasoningLeases.grant",
+    "provider_id": "strata",
+    "grant_call": "ReasoningLeases.grant(provider_id=\"strata\")"
+  },
+  "authorized_scope": {
+    "project_id": "made-runtime",
+    "work_id": "made-runtime-cp-authorized-doc-path",
+    "target_path": "README_runtime.md",
+    "objective": "Document that coding-provider evidence paths are resolved relative to the provider workspace root.",
+    "expected_outcome": "Verification command exits successfully after the sentence appears in README_runtime.md.",
+    "verification": {
+      "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+      "expected": "exit code 0"
+    },
+    "provider_workspace_evidence_paths": [],
+    "evidence_gap": true
+  },
+  "lease_granted": true,
+  "lease": {
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+    "project_id": "made-runtime",
+    "work_id": "made-runtime-cp-authorized-doc-path",
+    "provider_id": "strata",
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "used_calls": 0,
+    "used_ms": 0,
+    "granted_at": "2026-12-04T14:41:55.852881+00:00",
+    "deadline": "2026-12-04T14:51:55.852881+00:00",
+    "released_at": null,
+    "outcome": null
+  },
+  "brief": {
+    "schema": "cp-brief-v1",
+    "bundle_id": "761abaa0a1bc6cab7747f24ab2565c5f8faee677d23494502a9e566a05bcc533",
+    "byte_count": 1449,
+    "canonical_sha256": "761abaa0a1bc6cab7747f24ab2565c5f8faee677d23494502a9e566a05bcc533",
+    "canonical_path": "cp-brief.json"
+  },
+  "before_state": {
+    "work_item": {
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Assigned",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": null,
+      "required": true,
+      "created_ts": "2026-12-04T13:36:35.636882+00:00",
+      "last_update_ts": "2026-12-04T13:36:35.636882+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 0,
+      "reasoning_budget_ms": 0
+    },
+    "active_lease": null,
+    "lease_history_for_work": [],
+    "candidate_work_ids": [
+      "made-runtime-cp-authorized-doc-path"
+    ]
+  },
+  "after_grant_state": {
+    "work_item": {
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Assigned",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": null,
+      "required": true,
+      "created_ts": "2026-12-04T13:36:35.636882+00:00",
+      "last_update_ts": "2026-12-04T13:36:35.636882+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 0,
+      "reasoning_budget_ms": 0
+    },
+    "active_lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T14:41:55.852881+00:00",
+      "deadline": "2026-12-04T14:51:55.852881+00:00",
+      "released_at": null,
+      "outcome": null
+    }
+  },
+  "made_input_path": "made-input.json",
+  "made_input_sha256": "04349a0f2427ba88223b6897c09e29a07dbb97a47c3777181e7f7adcdf866f6c",
+  "lifecycle_status": "CP_GRANTED_AWAITING_MADE_EXECUTION"
+}
