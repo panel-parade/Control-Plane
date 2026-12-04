@@ -1,0 +1,241 @@
+{
+  "writeback_attempted_at": "2026-12-04T14:49:31.749809+00:00",
+  "cp_registry_db_path": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\state\\control-plane-authorised-transaction.db",
+  "cp_lease_transaction_id": "lease-made-runtime-cp-authorized-doc-path-1",
+  "made_handback_transaction_id": "made-runtime-cp-authorized-doc-path",
+  "transaction_id_match": false,
+  "correlation_basis": [
+    "lease_id",
+    "project_id",
+    "work_id"
+  ],
+  "made_handback": {
+    "completion_status": "failed",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+    "project_id": "made-runtime",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+    "target_path": "README_runtime.md",
+    "transaction_id": "made-runtime-cp-authorized-doc-path",
+    "used_calls": 1,
+    "verification_outcome": "not_run",
+    "work_id": "made-runtime-cp-authorized-doc-path"
+  },
+  "made_execution": {
+    "provider_id": "strata",
+    "provider_outcome": "failed",
+    "provider_error_code": "provider_unavailable",
+    "transport_error": {
+      "type": "ConnectError",
+      "detail": "All connection attempts failed"
+    },
+    "provider_invocations": 1,
+    "provider_elapsed_ms": 2426,
+    "usage_ms_source": "committed MADE execution-evidence.json; handback JSON omits used_ms",
+    "verification": {
+      "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+      "expected": "exit code 0",
+      "returncode": null,
+      "stderr": "",
+      "stdout": "",
+      "verified": false
+    },
+    "before_target_sha256": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb"
+  },
+  "cp_usage_accrual": {
+    "accepted": true,
+    "lease_after_accrual": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 1,
+      "used_ms": 2426,
+      "granted_at": "2026-12-04T14:41:55.852881+00:00",
+      "deadline": "2026-12-04T14:51:55.852881+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "calls": 1,
+    "ms": 2426
+  },
+  "cp_item_state_writeback": {
+    "accepted": true,
+    "transitions": [
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "new_state": "Active",
+        "audit_id": 2,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "new_state": "Blocked",
+        "audit_id": 3,
+        "reason_code": null,
+        "detail": null
+      }
+    ],
+    "block_reason": "provider_unavailable: ConnectError: All connection attempts failed; no edits available; verification not_run",
+    "completion_or_verification_success_claimed": false
+  },
+  "failed_lease_release_attempt": {
+    "requested_outcome": "failed",
+    "accepted": false,
+    "rejection": {
+      "exception_type": "ValueError",
+      "message": "unknown lease outcome: 'failed'"
+    },
+    "supported_outcomes": [
+      "completed",
+      "parked",
+      "over_budget",
+      "expired"
+    ]
+  },
+  "before": {
+    "captured_at": "2026-12-04T14:49:31.749809+00:00",
+    "registry_db_path": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\Control-Plane\\panel-parade-super-barnacle\\state\\control-plane-authorised-transaction.db",
+    "registry_db_sha256": "87eb506b3d460147688589b88e592955905018fe9644fe629d62878e88055bed",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T14:41:55.852881+00:00",
+      "deadline": "2026-12-04T14:51:55.852881+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "work_item": {
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Assigned",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": null,
+      "required": true,
+      "created_ts": "2026-12-04T13:36:35.636882+00:00",
+      "last_update_ts": "2026-12-04T13:36:35.636882+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 0,
+      "reasoning_budget_ms": 0
+    },
+    "evidence_ref_count": 0,
+    "audit_entries": [
+      {
+        "audit_id": 1,
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "event_type": "CREATE",
+        "old_state": null,
+        "new_state": "Assigned",
+        "actor": "control-plane-authorised-transaction",
+        "timestamp": "2026-12-04T13:36:35.636882+00:00"
+      }
+    ]
+  },
+  "after": {
+    "captured_at": "2026-12-04T14:49:31.765611+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 1,
+      "used_ms": 2426,
+      "granted_at": "2026-12-04T14:41:55.852881+00:00",
+      "deadline": "2026-12-04T14:51:55.852881+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "work_item": {
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Blocked",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": "provider_unavailable: ConnectError: All connection attempts failed; no edits available; verification not_run",
+      "required": true,
+      "created_ts": "2026-12-04T13:36:35.636882+00:00",
+      "last_update_ts": "2026-12-04T14:49:31.761736+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 2426
+    },
+    "evidence_ref_count": 0,
+    "audit_entries": [
+      {
+        "audit_id": 1,
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "event_type": "CREATE",
+        "old_state": null,
+        "new_state": "Assigned",
+        "actor": "control-plane-authorised-transaction",
+        "timestamp": "2026-12-04T13:36:35.636882+00:00"
+      },
+      {
+        "audit_id": 2,
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "event_type": "TRANSITION",
+        "old_state": "Assigned",
+        "new_state": "Active",
+        "actor": "made-coding-provider",
+        "timestamp": "2026-12-04T14:49:31.757733+00:00"
+      },
+      {
+        "audit_id": 3,
+        "work_id": "made-runtime-cp-authorized-doc-path",
+        "event_type": "TRANSITION",
+        "old_state": "Active",
+        "new_state": "Blocked",
+        "actor": "made-coding-provider",
+        "timestamp": "2026-12-04T14:49:31.761736+00:00"
+      }
+    ],
+    "active_lease_id": "lease-made-runtime-cp-authorized-doc-path-1"
+  },
+  "closure_result": {
+    "lease_closed": false,
+    "released_at": null,
+    "outcome": null,
+    "status": "still_active; no supported failed lease outcome; expiry deadline remains 2026-12-04T14:51:55.852881+00:00"
+  },
+  "verification_or_completion_claimed": false,
+  "before_db_snapshot": "registry-before-failed-handback.db",
+  "after_db_snapshot": "registry-after-failed-handback.db"
+}

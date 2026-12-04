@@ -1,0 +1,194 @@
+{
+  "run1_work_phase2": {
+    "database": "tools/spike/work/phase2/cp-spike-state.db",
+    "task_id": "phase2-verified-edit",
+    "events": [
+      {
+        "sequence": 0,
+        "payload": {
+          "brief_sha256": "5e906e5a23db01ef4541a69929a9dea18de564fafe83f1f71f45b755217a32da",
+          "char_count": 1506,
+          "event": "spike.brief.loaded",
+          "prior_events": 0,
+          "project_id": "panel-parade",
+          "resumed": false
+        },
+        "predecessor_hash": null,
+        "record_hash": "4ce9395d1f006169153e87d85cd5b657ea368edcee1f78e0333f4429c95b8cfc"
+      },
+      {
+        "sequence": 1,
+        "payload": {
+          "budget_calls": 2,
+          "event": "spike.lease.granted",
+          "keep_alive_seconds": 120,
+          "lease_id": "lease-panel-parade-phase2-verified-edit"
+        },
+        "predecessor_hash": "4ce9395d1f006169153e87d85cd5b657ea368edcee1f78e0333f4429c95b8cfc",
+        "record_hash": "b7c01c2acc233e97aea025efe79ecc0ed5aed96a1670bff6d79f3ddaf9c6440c"
+      },
+      {
+        "sequence": 2,
+        "payload": {
+          "event": "spike.request.started",
+          "lease_id": "lease-panel-parade-phase2-verified-edit",
+          "provider_id": "strata",
+          "request_id": "req-panel-parade-phase2-verified-edit"
+        },
+        "predecessor_hash": "b7c01c2acc233e97aea025efe79ecc0ed5aed96a1670bff6d79f3ddaf9c6440c",
+        "record_hash": "50697624899d7e2a6c1e88370a78cb5ce14fd9ac7e7a20a4d22b6e14b7db3ce1"
+      },
+      {
+        "sequence": 3,
+        "payload": {
+          "brief_sha256": "5e906e5a23db01ef4541a69929a9dea18de564fafe83f1f71f45b755217a32da",
+          "edits": 1,
+          "elapsed_ms": 11085,
+          "error_code": null,
+          "event": "spike.envelope.recorded",
+          "outcome": "generated",
+          "request_id": "req-panel-parade-phase2-verified-edit"
+        },
+        "predecessor_hash": "50697624899d7e2a6c1e88370a78cb5ce14fd9ac7e7a20a4d22b6e14b7db3ce1",
+        "record_hash": "2769d7190bc252e3a3cb437c6a4425430bd4d91aeb4c5becd3a6d0da3bfadd79"
+      },
+      {
+        "sequence": 4,
+        "payload": {
+          "applied": [
+            "widget_report.py"
+          ],
+          "event": "spike.edits.applied",
+          "rejected": [],
+          "request_id": "req-panel-parade-phase2-verified-edit",
+          "unchanged": []
+        },
+        "predecessor_hash": "2769d7190bc252e3a3cb437c6a4425430bd4d91aeb4c5becd3a6d0da3bfadd79",
+        "record_hash": "424cbcb46d4071c953ab922330b713fb8c08b36a0e5d61959d05bfb9510d60f6"
+      },
+      {
+        "sequence": 5,
+        "payload": {
+          "command": "python -c \"import widget_report; print(widget_report.describe())\"",
+          "event": "spike.verification",
+          "expected": "widget:panel-parade",
+          "output_tail": "widget:panel-parade\n",
+          "request_id": "req-panel-parade-phase2-verified-edit",
+          "returncode": 0,
+          "verified": true
+        },
+        "predecessor_hash": "424cbcb46d4071c953ab922330b713fb8c08b36a0e5d61959d05bfb9510d60f6",
+        "record_hash": "b4c443a78bdb156c461e532772dd2e124d3155aa133af94bf8b326353f564e14"
+      },
+      {
+        "sequence": 6,
+        "payload": {
+          "event": "spike.handed_back",
+          "lease_blocked": [],
+          "lease_id": "lease-panel-parade-phase2-verified-edit",
+          "lease_outcome": "completed",
+          "lease_status": null,
+          "queue_state": "succeeded"
+        },
+        "predecessor_hash": "b4c443a78bdb156c461e532772dd2e124d3155aa133af94bf8b326353f564e14",
+        "record_hash": "febda12b4b87bd07da523e45f2a2b5df102b668203f33a5b7fbd9dd8806c772e"
+      }
+    ]
+  },
+  "run2_work_phase2b": {
+    "database": "tools/spike/work/phase2b/cp-spike-state.db",
+    "task_id": "phase2-verified-edit",
+    "events": [
+      {
+        "sequence": 0,
+        "payload": {
+          "brief_sha256": "5e906e5a23db01ef4541a69929a9dea18de564fafe83f1f71f45b755217a32da",
+          "char_count": 1506,
+          "event": "spike.brief.loaded",
+          "prior_events": 0,
+          "project_id": "panel-parade",
+          "resumed": false
+        },
+        "predecessor_hash": null,
+        "record_hash": "4ce9395d1f006169153e87d85cd5b657ea368edcee1f78e0333f4429c95b8cfc"
+      },
+      {
+        "sequence": 1,
+        "payload": {
+          "budget_calls": 2,
+          "event": "spike.lease.granted",
+          "keep_alive_seconds": 120,
+          "lease_id": "lease-panel-parade-phase2-verified-edit"
+        },
+        "predecessor_hash": "4ce9395d1f006169153e87d85cd5b657ea368edcee1f78e0333f4429c95b8cfc",
+        "record_hash": "b7c01c2acc233e97aea025efe79ecc0ed5aed96a1670bff6d79f3ddaf9c6440c"
+      },
+      {
+        "sequence": 2,
+        "payload": {
+          "event": "spike.request.started",
+          "lease_id": "lease-panel-parade-phase2-verified-edit",
+          "provider_id": "strata",
+          "request_id": "req-panel-parade-phase2-verified-edit"
+        },
+        "predecessor_hash": "b7c01c2acc233e97aea025efe79ecc0ed5aed96a1670bff6d79f3ddaf9c6440c",
+        "record_hash": "50697624899d7e2a6c1e88370a78cb5ce14fd9ac7e7a20a4d22b6e14b7db3ce1"
+      },
+      {
+        "sequence": 3,
+        "payload": {
+          "brief_sha256": "5e906e5a23db01ef4541a69929a9dea18de564fafe83f1f71f45b755217a32da",
+          "edits": 1,
+          "elapsed_ms": 13035,
+          "error_code": null,
+          "event": "spike.envelope.recorded",
+          "outcome": "generated",
+          "request_id": "req-panel-parade-phase2-verified-edit"
+        },
+        "predecessor_hash": "50697624899d7e2a6c1e88370a78cb5ce14fd9ac7e7a20a4d22b6e14b7db3ce1",
+        "record_hash": "fcd17f125ca7209c99c3baceed2ec36ba7e45227e08b9f7fb0f56f688d3ba1f3"
+      },
+      {
+        "sequence": 4,
+        "payload": {
+          "applied": [
+            "widget_report.py"
+          ],
+          "event": "spike.edits.applied",
+          "rejected": [],
+          "request_id": "req-panel-parade-phase2-verified-edit",
+          "unchanged": []
+        },
+        "predecessor_hash": "fcd17f125ca7209c99c3baceed2ec36ba7e45227e08b9f7fb0f56f688d3ba1f3",
+        "record_hash": "1eac8785e49aa74a963ec9d4c1e84e4e0b22305ba7232238a2eb805745e8564d"
+      },
+      {
+        "sequence": 5,
+        "payload": {
+          "command": "python -c \"import widget_report; print(widget_report.describe())\"",
+          "event": "spike.verification",
+          "expected": "widget:panel-parade",
+          "output_tail": "widget:panel-parade\n",
+          "request_id": "req-panel-parade-phase2-verified-edit",
+          "returncode": 0,
+          "verified": true
+        },
+        "predecessor_hash": "1eac8785e49aa74a963ec9d4c1e84e4e0b22305ba7232238a2eb805745e8564d",
+        "record_hash": "92bac513238c52638729a7a9751dd98219e8d285b3f10fe38ba332be6dc472fa"
+      },
+      {
+        "sequence": 6,
+        "payload": {
+          "event": "spike.handed_back",
+          "lease_blocked": [],
+          "lease_id": "lease-panel-parade-phase2-verified-edit",
+          "lease_outcome": "completed",
+          "lease_status": null,
+          "queue_state": "succeeded"
+        },
+        "predecessor_hash": "92bac513238c52638729a7a9751dd98219e8d285b3f10fe38ba332be6dc472fa",
+        "record_hash": "d27efd768861267ab8f7ed58d248e4d775b1218a0fb9aeaa8b488abf6cfa30f1"
+      }
+    ]
+  }
+}

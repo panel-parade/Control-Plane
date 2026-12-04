@@ -1,0 +1,49 @@
+{
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker"
+  ],
+  "brief_digest": "cb35c2f4638c6d66619689bcc5e95312a4e89f48b0c4799e27cd507bf72f1556",
+  "brief_input_form": "cp-lease-envelope",
+  "brief_source_bundle_id": "f7c15ef26825a02bb83b3b0f5df8e3d264e31d95c6e7b6b8bf175982d9d2fe0c",
+  "edits_applied": ["docs/milestone-3-5b-scope-proof.txt"],
+  "edits_rejected": [],
+  "handback": {
+    "lease_blocked": [],
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "lease_outcome": "completed",
+    "lease_status": null,
+    "queue_state": "succeeded"
+  },
+  "journal_events": [
+    "spike.brief.loaded",
+    "spike.lease.granted",
+    "spike.request.started",
+    "spike.envelope.recorded",
+    "spike.edits.applied",
+    "spike.verification",
+    "spike.handed_back"
+  ],
+  "keep_alive_seconds": 1454,
+  "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+  "project_id": "seek",
+  "provider_elapsed_ms": 17365,
+  "provider_error_code": null,
+  "provider_id": "strata",
+  "provider_outcome": "generated",
+  "provider_timeout_ms": 120000,
+  "reply_matches_request": true,
+  "request_brief_sha256": "cb35c2f4638c6d66619689bcc5e95312a4e89f48b0c4799e27cd507bf72f1556",
+  "request_id": "req-seek-seek-milestone-35b-scope-proof-02",
+  "resumed": false,
+  "verification": {
+    "command": "python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\\\n'\"",
+    "detail": "FileNotFoundError",
+    "expected": "exit 0",
+    "returncode": null,
+    "verified": false
+  },
+  "work_id": "seek-milestone-35b-scope-proof-02"
+}

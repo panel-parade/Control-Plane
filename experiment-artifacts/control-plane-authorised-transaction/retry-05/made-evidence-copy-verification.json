@@ -1,0 +1,88 @@
+{
+  "all_entries_verified_against_committed_git_blobs": true,
+  "copied_files": [
+    {
+      "byte_size": 9822,
+      "copied_path": "made-evidence/README_runtime.md",
+      "sha256": "b57eaf7e9bd65339bbb84df170e6f047a6a22d116912741f1dbbd63b97b130a8",
+      "source_path": "README_runtime.md",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 3434,
+      "copied_path": "made-evidence/execution-evidence.json",
+      "sha256": "6316ff50a6af98e97ee669741f578658f233efafcd32a1fa758648087cc5b0a5",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/execution-evidence.json",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 413,
+      "copied_path": "made-evidence/made-handback.json",
+      "sha256": "a07ec658d1bdaa349759f5a858bec863c463a8318bea7eeeba78167c4908986e",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/made-handback.json",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 2556,
+      "copied_path": "made-evidence/made-input.json",
+      "sha256": "5561feeae337f5ddbee0834cc5a8ee7d58dd12798738acf7896ba4af1b593e71",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/made-input.json",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 985,
+      "copied_path": "made-evidence/provider-envelope.json",
+      "sha256": "b7757eddb8836125ae7538555bd29dec5a37de80fb418df2f7ca7c69d4c0c4f5",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/provider-envelope.json",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 2422,
+      "copied_path": "made-evidence/provider-request.json",
+      "sha256": "1e3bc096e050f057dafea5fecb4e30d0614bf9f945e24dc0f0a25a01808d9885",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/provider-request.json",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 9112,
+      "copied_path": "made-evidence/provider-wire-response.raw",
+      "sha256": "4bb01f365373ad8fa65eb02ef09e9bf97f90c4ed1d036d8ab851419169a9018e",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/provider-wire-response.raw",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 360,
+      "copied_path": "made-evidence/readiness-response.raw",
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/readiness-response.raw",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 2101,
+      "copied_path": "made-evidence/readiness.json",
+      "sha256": "ea079be03be64d83ee148008bd5844a9edc718fd186da21e49cae5ae3dc86e3a",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/readiness.json",
+      "verified_against_source_commit_blob": true
+    },
+    {
+      "byte_size": 440,
+      "copied_path": "made-evidence/verification.json",
+      "sha256": "67b522973280b1ec85751a762b8928d8c363da352ce1f655869af9a56de360da",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/verification.json",
+      "verified_against_source_commit_blob": true
+    }
+  ],
+  "source_commit": "5fee97c1c876b3144b49fd89f6f7520318c9ea7b",
+  "source_local_repository_path": "C:\\Users\\wildo\\.copilot\\repos\\MADE-runtime",
+  "source_manifest_entries": 10,
+  "source_manifest_path": "experiment-artifacts/control-plane-authorised-transaction/retry-04b/manifest.json",
+  "source_manifest_sha256": "80a391a809d483f51276979bde9828a20ac53aba3cc4a9f40c71b19c338600e2",
+  "source_repository": "panel-parade/MADE-runtime",
+  "source_result": {
+    "provider_invocations": 1,
+    "provider_outcome": "generated",
+    "resulting_target_sha256": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-5",
+    "verification_returncode": 1
+  }
+}

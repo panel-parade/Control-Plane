@@ -1,0 +1,279 @@
+{
+  "branch": "panel-parade-final-lease-lifecycle-phase",
+  "dispatch_rejection": null,
+  "evidence_anchor_verified_after_dispatch": {
+    "bytes": 21514,
+    "path": "README.md",
+    "sha256": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d"
+  },
+  "final_state": "Complete",
+  "handback": {
+    "completion_status": "completed",
+    "dispatch_elapsed_ms": null,
+    "driver_exit_code": 2,
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "provider_elapsed_ms": 17365,
+    "resulting_digest": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+    "target_path": "docs/milestone-3-5b-scope-proof.txt",
+    "transaction_id": "seek-milestone-35b-scope-proof-02",
+    "used_calls": 1,
+    "verification_outcome": true,
+    "work_id": "seek-milestone-35b-scope-proof-02"
+  },
+  "head": "4eba53be56a2160cf170ae0b25103dca8e83748e",
+  "lease_accrual": {
+    "budget_calls": 6,
+    "budget_ms": 1800000,
+    "deadline": "2026-12-04T22:13:10.313643+00:00",
+    "granted_at": "2026-12-04T21:43:10.313643+00:00",
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 1,
+    "used_ms": 17365,
+    "work_id": "seek-milestone-35b-scope-proof-02"
+  },
+  "lease_release": {
+    "budget_calls": 6,
+    "budget_ms": 1800000,
+    "deadline": "2026-12-04T22:13:10.313643+00:00",
+    "granted_at": "2026-12-04T21:43:10.313643+00:00",
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "outcome": "completed",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T21:53:15.073585+00:00",
+    "used_calls": 1,
+    "used_ms": 17365,
+    "work_id": "seek-milestone-35b-scope-proof-02"
+  },
+  "lease_usage_after": {
+    "budget_calls": 6,
+    "budget_ms": 1800000,
+    "deadline": "2026-12-04T22:13:10.313643+00:00",
+    "granted_at": "2026-12-04T21:43:10.313643+00:00",
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "outcome": "completed",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T21:53:15.073585+00:00",
+    "used_calls": 1,
+    "used_ms": 17365,
+    "work_id": "seek-milestone-35b-scope-proof-02"
+  },
+  "lease_usage_before": {
+    "budget_calls": 6,
+    "budget_ms": 1800000,
+    "deadline": "2026-12-04T22:13:10.313643+00:00",
+    "granted_at": "2026-12-04T21:43:10.313643+00:00",
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "seek-milestone-35b-scope-proof-02"
+  },
+  "made_acceptance": {
+    "consumed": true,
+    "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "usage": {
+      "model_calls": 1,
+      "wall_clock_ms": 17365
+    }
+  },
+  "made_brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker"
+  ],
+  "made_driver_verification": {
+    "command": "python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\\\n'\"",
+    "detail": "FileNotFoundError",
+    "expected": "exit 0",
+    "returncode": null,
+    "verified": false
+  },
+  "made_handback_sha256": "79afc5f5d589ba00afe1825c42d019e96e03c09dd99549fe23fc5d77f8909560",
+  "made_input_digest": "121a5a67a0950a4da0c5d095db2a97381cad7fa48e03acbcf1bb72fd636a7b53",
+  "made_stdout_sha256": "9f354de1a62b2e4a6e6be3f6adefc751ff0df009d2517ab1dd25ab27b29444ba",
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "provider_result": {
+    "error_code": null,
+    "outcome": "generated"
+  },
+  "received_at": "2026-12-04T21:53:15.073585+00:00",
+  "registry_after": {
+    "audit": [
+      {
+        "actor": "control-plane-milestone-3-5b",
+        "audit_id": 3,
+        "event_type": "CREATE",
+        "new_state": "Assigned",
+        "old_state": null,
+        "timestamp": "2026-12-04T21:43:10.956714+00:00"
+      },
+      {
+        "actor": "made-runtime",
+        "audit_id": 4,
+        "event_type": "TRANSITION",
+        "new_state": "Active",
+        "old_state": "Assigned",
+        "timestamp": "2026-12-04T21:43:10.956714+00:00"
+      },
+      {
+        "actor": "made-runtime",
+        "audit_id": 5,
+        "event_type": "TRANSITION",
+        "new_state": "Claimed Complete",
+        "old_state": "Active",
+        "timestamp": "2026-12-04T21:53:15.525241+00:00"
+      },
+      {
+        "actor": "control-plane-verifier",
+        "audit_id": 6,
+        "event_type": "TRANSITION",
+        "new_state": "Complete",
+        "old_state": "Claimed Complete",
+        "timestamp": "2026-12-04T21:53:15.533923+00:00"
+      }
+    ],
+    "lease": {
+      "budget_calls": 6,
+      "budget_ms": 1800000,
+      "deadline": "2026-12-04T22:13:10.313643+00:00",
+      "granted_at": "2026-12-04T21:43:10.313643+00:00",
+      "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+      "outcome": "completed",
+      "project_id": "seek",
+      "provider_id": "strata",
+      "released_at": "2026-12-04T21:53:15.073585+00:00",
+      "used_calls": 1,
+      "used_ms": 17365,
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    },
+    "project": {
+      "created_at": "2026-12-04T21:34:28.301108+00:00",
+      "intent_ref": "intent://seek/milestone-3-5b-scope-proof",
+      "last_attested_at": "2026-12-04T21:34:28.301108+00:00",
+      "project_id": "seek",
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 17365,
+      "repo_path": "/home/wildo/projects/SEEK",
+      "status": "active"
+    },
+    "verification_results": [
+      {
+        "audit_id": 6,
+        "checked_evidence_json": "[\"docs/milestone-3-5b-scope-proof.txt#L1-L1@sha256:9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b\"]",
+        "checked_ts": "2026-12-04T21:53:15.533923+00:00",
+        "status": "pass"
+      }
+    ],
+    "work_item": {
+      "assigned_to": "made-runtime",
+      "block_reason": null,
+      "created_ts": "2026-12-04T21:43:10.956714+00:00",
+      "done_criterion": "Create only `docs/milestone-3-5b-scope-proof.txt` with the exact line Milestone 3.5b scoped dispatch verified. | verify: python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\n'\" | expect: exit 0",
+      "estimated_cost_ms": 1800000,
+      "evidence_refs": [
+        "README.md#L1-L92@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+        "docs/milestone-3-5b-scope-proof.txt#L1-L1@sha256:9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+        "docs/milestone-3-5b-scope-proof.txt#L1-L1@sha256:9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b"
+      ],
+      "item_type": "Execution",
+      "last_update_ts": "2026-12-04T21:53:15.533923+00:00",
+      "project_id": "seek",
+      "reasoning_class": "large",
+      "required": false,
+      "state": "Complete",
+      "work_id": "seek-milestone-35b-scope-proof-02",
+      "work_type": "document"
+    }
+  },
+  "registry_before": {
+    "audit": [
+      {
+        "actor": "control-plane-milestone-3-5b",
+        "audit_id": 3,
+        "event_type": "CREATE",
+        "new_state": "Assigned",
+        "old_state": null,
+        "timestamp": "2026-12-04T21:43:10.956714+00:00"
+      },
+      {
+        "actor": "made-runtime",
+        "audit_id": 4,
+        "event_type": "TRANSITION",
+        "new_state": "Active",
+        "old_state": "Assigned",
+        "timestamp": "2026-12-04T21:43:10.956714+00:00"
+      }
+    ],
+    "lease": {
+      "budget_calls": 6,
+      "budget_ms": 1800000,
+      "deadline": "2026-12-04T22:13:10.313643+00:00",
+      "granted_at": "2026-12-04T21:43:10.313643+00:00",
+      "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+      "outcome": null,
+      "project_id": "seek",
+      "provider_id": "strata",
+      "released_at": null,
+      "used_calls": 0,
+      "used_ms": 0,
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    },
+    "project": {
+      "created_at": "2026-12-04T21:34:28.301108+00:00",
+      "intent_ref": "intent://seek/milestone-3-5b-scope-proof",
+      "last_attested_at": "2026-12-04T21:34:28.301108+00:00",
+      "project_id": "seek",
+      "reasoning_budget_calls": 0,
+      "reasoning_budget_ms": 0,
+      "repo_path": "/home/wildo/projects/SEEK",
+      "status": "active"
+    },
+    "verification_results": [],
+    "work_item": {
+      "assigned_to": "made-runtime",
+      "block_reason": null,
+      "created_ts": "2026-12-04T21:43:10.956714+00:00",
+      "done_criterion": "Create only `docs/milestone-3-5b-scope-proof.txt` with the exact line Milestone 3.5b scoped dispatch verified. | verify: python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\n'\" | expect: exit 0",
+      "estimated_cost_ms": 1800000,
+      "evidence_refs": [
+        "README.md#L1-L92@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d"
+      ],
+      "item_type": "Execution",
+      "last_update_ts": "2026-12-04T21:43:10.956714+00:00",
+      "project_id": "seek",
+      "reasoning_class": "large",
+      "required": false,
+      "state": "Active",
+      "work_id": "seek-milestone-35b-scope-proof-02",
+      "work_type": "document"
+    }
+  },
+  "target_verification": {
+    "actual_sha256": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+    "bytes": 41,
+    "exact_expected_content": true,
+    "exists": true,
+    "passed": true,
+    "reported_sha256": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+    "target_path": "docs/milestone-3-5b-scope-proof.txt"
+  },
+  "timeout_ms": 120000,
+  "typed_verification": {
+    "checked_evidence": [
+      "docs/milestone-3-5b-scope-proof.txt#L1-L1@sha256:9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b"
+    ],
+    "checked_ts": "2026-12-04T21:53:15.533923+00:00",
+    "detail": [],
+    "status": "pass"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "actual_target_bytes": 106,
+  "actual_target_sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+  "actual_target_text": "# SEEK shared-slot demonstration\n\nThis file is the SEEK side of the sequential shared-slot demonstration.\n",
+  "cp_rerun_command": "python3 -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+  "cp_rerun_returncode": 0,
+  "cp_rerun_stderr": "",
+  "cp_rerun_stdout": "",
+  "initial_python_alias_attempt": {
+    "command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+    "returncode": 127,
+    "stderr": "/bin/bash: line 1: python: command not found"
+  },
+  "made_reported_verification_returncode": 0,
+  "made_verification": {
+    "command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+    "expected": "exit code 0",
+    "intended_content_verified": true,
+    "line_endings": "LF",
+    "returncode": 0,
+    "status": "passed",
+    "stderr": "",
+    "stdout": "",
+    "target_bytes": 106,
+    "target_exists": true,
+    "target_sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+    "verified": true
+  },
+  "seek_head_after_provider": "f236a3c615717683a84f292dbae1264541265b7d",
+  "seek_target_git_status": "?? docs/shared-slot-seek.txt",
+  "target_unc_path": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SEEK\\docs\\shared-slot-seek.txt",
+  "target_workspace": "/home/wildo/projects/SEEK"
+}

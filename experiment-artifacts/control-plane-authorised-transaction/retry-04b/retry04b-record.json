@@ -1,0 +1,94 @@
+{
+  "branch": "panel-parade-final-lease-lifecycle-phase",
+  "expired_at_observed": "2026-12-04T17:31:22.924340+00:00",
+  "grant_blocker_at_checkpoint": "The explicit requirements conflict: grant budget_ms=600000 yields a 10-minute deadline because ReasoningLeases.grant sets deadline=granted_at+budget_ms; 20 minutes requires at least 1200000 ms. No lease was issued pending clarification.",
+  "grant_blocker_resolution": "Intent Owner authorized 1,200,000 ms as the CP scheduling budget with max_model_calls unchanged at 6; deadline is granted_at plus 1,200,000 ms.",
+  "head_before_new_commit": "088906fb5dbf96431609ef3e4120497bea84f34b",
+  "locator": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+  "long_term_block_projection_count": 3,
+  "made_handoff_created": false,
+  "open_exceptions_count": 4,
+  "prior_commits": [
+    "60a2163d185aab79fb7a593d7e91719e3b9daf12",
+    "088906fb5dbf96431609ef3e4120497bea84f34b"
+  ],
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "provider_base_url_provenance": "Intent Owner reports coordinator independently verified HTTP 200 and iq3_xxs loaded",
+  "provider_contacted": false,
+  "provider_request_timeout_explicitly_configured": true,
+  "provider_request_timeout_ms": 120000,
+  "provider_request_timeout_seconds": 120,
+  "retry04_lease_expiry": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T17:31:16.619129+00:00",
+    "granted_at": "2026-12-04T17:21:16.619129+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-4-1",
+    "outcome": "expired",
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T17:31:22.924340+00:00",
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  },
+  "retry04_post_expiry_diagnostic_brief": {
+    "bundle_id": "2065d676a75c457169616ea77346a96c23283705e44a0df56b663cbee1fdf1df",
+    "byte_count": 1846,
+    "evidence_bundle_count": 1,
+    "evidence_gap": false,
+    "open_exceptions": [
+      {
+        "age_min": 0,
+        "kind": "LONG_TERM_BLOCK"
+      },
+      {
+        "age_min": 0,
+        "kind": "LONG_TERM_BLOCK"
+      },
+      {
+        "age_min": 0,
+        "kind": "LONG_TERM_BLOCK"
+      },
+      {
+        "age_min": 0,
+        "kind": "PROGRESS_GAP"
+      }
+    ],
+    "open_ledger_record_count": 4
+  },
+  "retry5": {
+    "candidate_work_ids": [
+      "made-runtime-cp-authorized-doc-path-retry-5"
+    ],
+    "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+    "evidence_refs": [
+      "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+    ],
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "state": "Active",
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-5",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "retry5_grant": {
+    "budget_ms": 1200000,
+    "bundle_id": "4e4cfa06774e14290bdf04ba87adf7c53cf4ae81a8e09457a4566ec1a2f667ca",
+    "canonical_byte_count": 1847,
+    "deadline": "2026-12-04T17:51:54.299221+00:00",
+    "evidence_gap": false,
+    "granted_at": "2026-12-04T17:31:54.299221+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-5-1",
+    "made_input_path": "made-input.json",
+    "max_model_calls": 6,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-5"
+  },
+  "same_item_grant_attempt": {
+    "attempted_at": "2026-12-04T17:31:22.924340+00:00",
+    "exception_type": "LookupError",
+    "message": "no slot-eligible work",
+    "reason": "ReasoningLeases.candidates excludes all items with any lease history",
+    "result": "rejected"
+  },
+  "status": "retry-04 expired and same-item regrant refusal recorded; retry-5 was registered, T1-activated, and granted after the Intent Owner authorized a 20-minute CP scheduling budget."
+}

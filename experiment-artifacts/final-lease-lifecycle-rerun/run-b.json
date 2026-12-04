@@ -1,0 +1,136 @@
+{
+  "active_slot_contention": {
+    "competing_project": "synthetic-third",
+    "result": "LEASE_ACTIVE"
+  },
+  "arm": "briefs-with-test-only-lease",
+  "branch": "panel-parade-final-lease-lifecycle-phase",
+  "byte_reduction_formula": "(Run A reattach_bytes - Run B brief_bytes) / Run A reattach_bytes * 100",
+  "byte_reduction_percent": 65.58,
+  "head": "f33a6308780f7bd025075c3e14ba237b0590f5ec",
+  "lease_id": "lease-seek-observation-duplicate-check-1",
+  "lease_terms": {
+    "budget_calls": 6,
+    "budget_ms": 3600000,
+    "deadline": "2026-12-03T22:07:23.949738+00:00",
+    "granted_at": "2026-12-03T21:07:23.949738+00:00",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "work_id": "seek-observation-duplicate-check"
+  },
+  "lease_usage_after": {
+    "outcome": "completed",
+    "released_at": "2026-12-03T21:09:27.980494+00:00",
+    "used_calls": 0,
+    "used_ms": 0
+  },
+  "lease_usage_before": {
+    "outcome": null,
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0
+  },
+  "made_usage": {
+    "model_calls": 0,
+    "wall_clock_ms": 0
+  },
+  "next_project_lease": {
+    "budget_calls": 6,
+    "budget_ms": 3600000,
+    "deadline": "2026-12-03T22:09:27.980494+00:00",
+    "granted_at": "2026-12-03T21:09:27.980494+00:00",
+    "lease_id": "lease-synthetic-third-slot-competition-1",
+    "outcome": "completed",
+    "project_id": "synthetic-third",
+    "provider_id": "strata",
+    "released_at": "2026-12-03T21:09:27.992575+00:00",
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "synthetic-third-slot-competition"
+  },
+  "restart_checkpoints": [
+    "prepare closed and reopened lifecycle.db before MADE consumption",
+    "complete process reopened the DB and recompiled the same brief before applying usage"
+  ],
+  "restart_resumed_same_lease_and_brief": true,
+  "run_a_measurement_definition": "Sum of UTF-8 bytes in the compact full project register dump reattached once for each of the five seeded increments.",
+  "run_a_per_project": {
+    "sage": {
+      "reattach_bytes": 12822,
+      "token_measure": "estimated",
+      "work_items": 3
+    },
+    "seek": {
+      "reattach_bytes": 4786,
+      "token_measure": "estimated",
+      "work_items": 2
+    }
+  },
+  "run_a_reattach_bytes": 17608,
+  "run_a_token_measure_labels": [
+    "estimated"
+  ],
+  "run_b_brief_bytes": 6061,
+  "run_b_measurement_definition": "Sum of CP Brief.byte_count UTF-8 bytes for the same five seeded work items.",
+  "run_b_per_project": {
+    "sage": {
+      "brief_bytes": 4035,
+      "byte_reduction_percent": 68.53,
+      "run_a_reattach_bytes": 12822,
+      "work_items": 3
+    },
+    "seek": {
+      "brief_bytes": 2026,
+      "byte_reduction_percent": 57.67,
+      "run_a_reattach_bytes": 4786,
+      "work_items": 2
+    }
+  },
+  "run_id": "run-b",
+  "seeded_item_lease_eligibility": [
+    {
+      "eligible": false,
+      "project_id": "sage",
+      "reason": "state 'Claimed Complete' is not Assigned or Active",
+      "reasoning_class": "large",
+      "state": "Claimed Complete",
+      "work_id": "sage-lease-grant-order"
+    },
+    {
+      "eligible": false,
+      "project_id": "sage",
+      "reason": "state 'Claimed Complete' is not Assigned or Active",
+      "reasoning_class": "large",
+      "state": "Claimed Complete",
+      "work_id": "sage-reinvestigation-limit"
+    },
+    {
+      "eligible": false,
+      "project_id": "sage",
+      "reason": "reasoning_class is not large",
+      "reasoning_class": "small",
+      "state": "Assigned",
+      "work_id": "sage-slot-decision"
+    },
+    {
+      "eligible": false,
+      "project_id": "seek",
+      "reason": "reasoning_class is not large",
+      "reasoning_class": "small",
+      "state": "Assigned",
+      "work_id": "seek-cross-project-observations"
+    },
+    {
+      "eligible": true,
+      "project_id": "seek",
+      "reason": "entered CP lease path",
+      "reasoning_class": "large",
+      "state": "Assigned",
+      "work_id": "seek-observation-duplicate-check"
+    }
+  ],
+  "seeded_work_items": 5,
+  "synthetic_third_in_byte_comparison": false,
+  "token_measure": "unavailable",
+  "token_measure_note": "Run A token_measure is estimated (byte-derived); MADE reports no token fields and no provider key is configured. No byte estimate is reported as model tokens."
+}

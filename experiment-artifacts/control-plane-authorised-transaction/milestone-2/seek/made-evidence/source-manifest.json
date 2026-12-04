@@ -1,0 +1,65 @@
+{
+  "cp_source_commit": "3d2af15d0c4782d658d9e35dd6ca6ed085d343cb",
+  "cp_source_sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8",
+  "entries": [
+    {
+      "git_blob_bytes": 272,
+      "git_blob_sha256": "5f3043f8697ff92dc48090aa9d0f5241cbb942ace39255428aa75cafbc13f364",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/evidence-window.txt"
+    },
+    {
+      "git_blob_bytes": 3402,
+      "git_blob_sha256": "f4ffcb6e91dcdf788346a6f0c440c2d0f35d84fe7c2bfe7f78dd5ac1de256135",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/execution-evidence.json"
+    },
+    {
+      "git_blob_bytes": 365,
+      "git_blob_sha256": "594bdfe1a726fbf9296a02364c6660455338ee769936ca2cfdfd0c217cb913a2",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-handback.json"
+    },
+    {
+      "git_blob_bytes": 2355,
+      "git_blob_sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-input.json"
+    },
+    {
+      "git_blob_bytes": 855,
+      "git_blob_sha256": "9f2d737cde68ef3aad3c61a91a2e5aa032557f58f39c80cff4c9e01ad6333b9a",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/provider-envelope.json"
+    },
+    {
+      "git_blob_bytes": 2235,
+      "git_blob_sha256": "f42f9db5facd43c9d6e4f6c1fda9e35003e4a4cfe75b0eca376173c7daec0f9e",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/provider-request.json"
+    },
+    {
+      "git_blob_bytes": 8853,
+      "git_blob_sha256": "964b01178194296d4d71895bef36bb4cffcedf1c54a49c71158e2983b257db2b",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/provider-wire-response.raw"
+    },
+    {
+      "git_blob_bytes": 360,
+      "git_blob_sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/readiness-response.raw"
+    },
+    {
+      "git_blob_bytes": 2278,
+      "git_blob_sha256": "162343d7953c4dca7dd5b8e20f1fde00edf3e7ecd2518be2e90f30fbf56b1ca2",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/readiness.json"
+    },
+    {
+      "git_blob_bytes": 106,
+      "git_blob_sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/seek-target-content.txt"
+    },
+    {
+      "git_blob_bytes": 509,
+      "git_blob_sha256": "5a4875c2c96fff241f7581226f8a7f3f466ec366e4f969ceec5eeee84b50391e",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/verification.json"
+    }
+  ],
+  "provider_invocations": 1,
+  "target_sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+  "transaction_id": "seek-shared-slot-demo-01",
+  "verification_returncode": 0
+}

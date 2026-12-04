@@ -1,0 +1,95 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "made-evidence/execution-evidence.json",
+      "byte_size": 3434,
+      "sha256": "6316ff50a6af98e97ee669741f578658f233efafcd32a1fa758648087cc5b0a5"
+    },
+    {
+      "path": "made-evidence/made-handback.json",
+      "byte_size": 413,
+      "sha256": "a07ec658d1bdaa349759f5a858bec863c463a8318bea7eeeba78167c4908986e"
+    },
+    {
+      "path": "made-evidence/made-input.json",
+      "byte_size": 2556,
+      "sha256": "5561feeae337f5ddbee0834cc5a8ee7d58dd12798738acf7896ba4af1b593e71"
+    },
+    {
+      "path": "made-evidence/provider-envelope.json",
+      "byte_size": 985,
+      "sha256": "b7757eddb8836125ae7538555bd29dec5a37de80fb418df2f7ca7c69d4c0c4f5"
+    },
+    {
+      "path": "made-evidence/provider-request.json",
+      "byte_size": 2422,
+      "sha256": "1e3bc096e050f057dafea5fecb4e30d0614bf9f945e24dc0f0a25a01808d9885"
+    },
+    {
+      "path": "made-evidence/provider-wire-response.raw",
+      "byte_size": 9112,
+      "sha256": "4bb01f365373ad8fa65eb02ef09e9bf97f90c4ed1d036d8ab851419169a9018e"
+    },
+    {
+      "path": "made-evidence/readiness-response.raw",
+      "byte_size": 360,
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855"
+    },
+    {
+      "path": "made-evidence/readiness.json",
+      "byte_size": 2101,
+      "sha256": "ea079be03be64d83ee148008bd5844a9edc718fd186da21e49cae5ae3dc86e3a"
+    },
+    {
+      "path": "made-evidence/README_runtime.md",
+      "byte_size": 9822,
+      "sha256": "b57eaf7e9bd65339bbb84df170e6f047a6a22d116912741f1dbbd63b97b130a8"
+    },
+    {
+      "path": "made-evidence/source-manifest.json",
+      "byte_size": 2776,
+      "sha256": "80a391a809d483f51276979bde9828a20ac53aba3cc4a9f40c71b19c338600e2"
+    },
+    {
+      "path": "made-evidence/verification.json",
+      "byte_size": 440,
+      "sha256": "67b522973280b1ec85751a762b8928d8c363da352ce1f655869af9a56de360da"
+    },
+    {
+      "path": "made-evidence-copy-verification.json",
+      "byte_size": 4180,
+      "sha256": "4bc2564ce930d946fe55a5fb17b9b4cd442148ca92e13f71684815aa617a04b2"
+    },
+    {
+      "path": "provider-locator-provenance.json",
+      "byte_size": 3086,
+      "sha256": "39de4312316463b44144d7ed4caccdd3a9ae5a67f60da499f61f1923e3c431e0"
+    },
+    {
+      "path": "registry-after-writeback.db",
+      "byte_size": 172032,
+      "sha256": "625788f9c4b514dbf7114c26fcb367fc100cca553716e48caa87d73136eed693"
+    },
+    {
+      "path": "registry-before-writeback.db",
+      "byte_size": 172032,
+      "sha256": "90a6563863d328095fb6dc0434e7e014ce8a972f71a4db685f3836e8c5ec604f"
+    },
+    {
+      "path": "retry-result.md",
+      "byte_size": 1788,
+      "sha256": "da171d95ef6c92f8ca5d25049cf4cfd0a8dddefd1418718d74ddd1afe2d40f86"
+    },
+    {
+      "path": "transaction-record.json",
+      "byte_size": 4715,
+      "sha256": "e35e216f4162f0f89c1cb3be685af2ff2697945194d97f3f9febef2b6e5a4a6e"
+    },
+    {
+      "path": "writeback-result.json",
+      "byte_size": 5685,
+      "sha256": "39db18582b6cb3127f50f0f9acaa5ef05212b7fff103f73a53b0e8ec98dabc6a"
+    }
+  ]
+}

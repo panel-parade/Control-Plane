@@ -1,0 +1,103 @@
+{
+  "note": "Replay of the byte-identical coding request the spike driver saved; the spike's own envelope is the primary evidence.",
+  "request_id": "req-panel-parade-phase2-verified-edit",
+  "coding_request_json_chars": 1940,
+  "brief_sha256_in_request": "e6c1fafd62901df49eaeb6eb4172ba70c066de2f993d064e4b3fe7b0121b2b9d",
+  "transport": {
+    "url": "http://127.0.0.1:18500/v1/chat/completions",
+    "http_status": 200,
+    "raw_wire_bytes": 8388,
+    "request_payload_keys": [
+      "max_tokens",
+      "messages",
+      "model",
+      "stream",
+      "temperature"
+    ],
+    "request_payload_bytes": 4302,
+    "request_header_names": [
+      "authorization",
+      "content-type"
+    ],
+    "system_prompt_chars": 460,
+    "user_prompt_chars": 3368,
+    "request_max_tokens": 2048,
+    "request_temperature": 0.0
+  },
+  "wire": {
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 989,
+      "completion_tokens": 1733,
+      "total_tokens": 2722,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1553
+      }
+    },
+    "message_keys": [
+      "content",
+      "reasoning_content",
+      "role"
+    ],
+    "content_chars": 755,
+    "reasoning_content_chars": 6609,
+    "raw_content": "{\"schema_version\":\"coding_envelope_v1\",\"envelope_id\":\"lease-panel-parade-phase2-verified-edit\",\"request_id\":\"req-panel-parade-phase2-verified-edit\",\"project_id\":\"panel-parade\",\"work_id\":\"phase2-verified-edit\",\"provider_id\":\"strata\",\"model\":\"qwen3.6-plus\",\"outcome\":\"generated\",\"summary\":\"Created widget_report.py so describe() returns widget:panel-parade using spike_target.WIDGET_LABEL.\",\"error_code\":null,\"edits\":[{\"path\":\"widget_report.py\",\"line_start\":1,\"line_end\":0,\"content\":\"import spike_target\\n\\ndef describe():\\n    return \\\"widget:\\\" + spike_target.WIDGET_LABEL\\n\",\"why\":\"The brief evidence shows spike_target.py defines WIDGET_LABEL = \\\"panel-parade\\\" and the verification command requires a top-level widget_report module with describe().\"}]}"
+  },
+  "replay_envelope": {
+    "schema_version": "coding_envelope_v1",
+    "envelope_id": "lease-panel-parade-phase2-verified-edit",
+    "request_id": "req-panel-parade-phase2-verified-edit",
+    "project_id": "panel-parade",
+    "work_id": "phase2-verified-edit",
+    "provider_id": "strata",
+    "model": "qwen3.8-flash-next-iq3_xxs",
+    "outcome": "generated",
+    "summary": "Created widget_report.py so describe() returns widget:panel-parade using spike_target.WIDGET_LABEL.",
+    "error_code": null,
+    "authoritative": false,
+    "edits": [
+      {
+        "path": "widget_report.py",
+        "line_start": 1,
+        "line_end": 0,
+        "content": "import spike_target\n\ndef describe():\n    return \"widget:\" + spike_target.WIDGET_LABEL\n",
+        "why": "The brief evidence shows spike_target.py defines WIDGET_LABEL = \"panel-parade\" and the verification command requires a top-level widget_report module with describe()."
+      }
+    ]
+  },
+  "replay_matches_request": true,
+  "replay_outcome": "generated",
+  "replay_edit_count": 1,
+  "spike_recorded_envelope": {
+    "authoritative": false,
+    "edits": [
+      {
+        "content": "import spike_target\n\n\ndef describe():\n    return f\"widget:{spike_target.WIDGET_LABEL}\"\n",
+        "line_end": 0,
+        "line_start": 1,
+        "path": "widget_report.py",
+        "why": "The brief evidence shows spike_target.py defines WIDGET_LABEL = \"panel-parade\", and the verification command requires widget_report.describe() to print widget:panel-parade."
+      }
+    ],
+    "envelope_id": "env-panel-parade-phase2-verified-edit",
+    "error_code": null,
+    "model": "qwen3.8-flash-next-iq3_xxs",
+    "outcome": "generated",
+    "project_id": "panel-parade",
+    "provider_id": "strata",
+    "request_id": "req-panel-parade-phase2-verified-edit",
+    "schema_version": "coding_envelope_v1",
+    "summary": "Created widget_report.py so the verification command can import it and print widget:panel-parade using spike_target.WIDGET_LABEL.",
+    "work_id": "phase2-verified-edit"
+  },
+  "wire_vs_spike_envelope_equal_after_adapter_normalisation": false,
+  "diff_keys": [
+    "edits",
+    "envelope_id",
+    "model",
+    "summary"
+  ]
+}

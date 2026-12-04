@@ -6,9 +6,12 @@ combination, the implementation must either accept the transition defined in the
 reject it with the spec reason code, leaving the register and audit log unchanged.
 """
 
+from datetime import datetime, timezone
+
 import pytest
 
 from schema.db import connect, initialize
+from services.projects import ProjectRegistry
 from services.register import STATES, Register
 from services.state_machine import (
     ACTOR_NOT_PERMITTED,
@@ -17,6 +20,7 @@ from services.state_machine import (
     Actor,
     StateMachine,
 )
+from verification.evidence import VerificationResult, VerificationStatus
 
 ROLE_IDENTITY = {
     "worker": "alice",  # assigned owner of W-1
@@ -29,6 +33,14 @@ ALL_ROLES = tuple(ROLE_IDENTITY)
 OWNER = "alice"
 DECISION_CRITERION = "Intent Owner decision recorded on CP-02 closure"
 EXECUTION_CRITERION = "commit on origin AND tests pass"
+
+
+def pass_result(*evidence):
+    return VerificationResult(
+        VerificationStatus.PASS,
+        datetime.now(timezone.utc),
+        checked_evidence=tuple(evidence),
+    )
 
 # (from, to) -> (transition id, roles permitted). Every row of §3 requires evidence.
 SPEC_TABLE = {
@@ -74,6 +86,7 @@ def expected_outcome(from_state, to_state, role, has_evidence, is_decision):
 def db():
     conn = connect()
     initialize(conn)
+    ProjectRegistry(conn).register("CONTROL-PLANE", "intent://tests", "/tmp/control-plane")
     yield conn
     conn.close()
 
@@ -87,7 +100,10 @@ def make_item(db, state, is_decision):
     )
     sm = StateMachine(db)
     for role, to_state in PATHS[state]:
-        result = sm.transition("W-1", to_state, Actor(ROLE_IDENTITY[role], role), ["drive"])
+        verification = pass_result("drive") if to_state == "Complete" else None
+        result = sm.transition(
+            "W-1", to_state, Actor(ROLE_IDENTITY[role], role), ["drive"],
+            verification=verification)
         assert result.accepted, result
     return sm
 
@@ -109,7 +125,10 @@ def test_spec_matrix(db, from_state, to_state, role, has_evidence, is_decision):
     before = snapshot(db)
     evidence = ["ref:1"] if has_evidence else None
 
-    result = sm.transition("W-1", to_state, Actor(ROLE_IDENTITY[role], role), evidence)
+    verification = pass_result(*evidence) if to_state == "Complete" and evidence else None
+    result = sm.transition(
+        "W-1", to_state, Actor(ROLE_IDENTITY[role], role), evidence,
+        verification=verification)
 
     if expected is None:
         assert result.accepted, result
@@ -121,7 +140,7 @@ def test_spec_matrix(db, from_state, to_state, role, has_evidence, is_decision):
         assert (audit["event_type"], audit["old_state"], audit["new_state"]) == (
             "TRANSITION", from_state, to_state)
         assert audit["actor"] == ROLE_IDENTITY[role]
-        if SPEC_TABLE[(from_state, to_state)][0] in ("T4", "T7"):
+        if SPEC_TABLE[(from_state, to_state)][0] in ("T1", "T4", "T7"):
             assert Register(db).get("W-1").evidence_refs[-1] == "ref:1"
     else:
         assert not result.accepted
@@ -148,4 +167,6 @@ def test_t7_decision_path_then_t5_is_only_route_to_complete(db):
     before = snapshot(db)
     assert sm.transition("W-1", "Complete", intent_owner, ["ok"]).reason_code == ACTOR_NOT_PERMITTED
     assert snapshot(db) == before
-    assert sm.transition("W-1", "Complete", Actor("verifier-bot", "verifier"), ["ok"]).accepted
+    assert sm.transition(
+        "W-1", "Complete", Actor("verifier-bot", "verifier"), ["ok"],
+        verification=pass_result("ok")).accepted

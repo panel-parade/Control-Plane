@@ -1,0 +1,14 @@
+{
+  "budget_calls": 6,
+  "budget_ms": 900000,
+  "deadline": "2026-12-03T20:57:58.778353+00:00",
+  "granted_at": "2026-12-03T20:42:58.778353+00:00",
+  "lease_id": "lease-seek-observation-duplicate-check-1",
+  "outcome": null,
+  "project_id": "seek",
+  "provider_id": "strata",
+  "released_at": null,
+  "used_calls": 0,
+  "used_ms": 0,
+  "work_id": "seek-observation-duplicate-check"
+}

@@ -1,0 +1,14 @@
+{
+  "command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-seek.txt'); assert p.is_file(); assert '# SEEK shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+  "expected": "exit code 0",
+  "intended_content_verified": true,
+  "line_endings": "LF",
+  "returncode": 0,
+  "status": "passed",
+  "stderr": "",
+  "stdout": "",
+  "target_bytes": 106,
+  "target_exists": true,
+  "target_sha256": "313533a1b7f5329b0ebed3bbacfb49b201a26136154b55b9e3a174617b7ccb7a",
+  "verified": true
+}

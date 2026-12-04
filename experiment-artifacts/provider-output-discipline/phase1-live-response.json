@@ -1,0 +1,79 @@
+{
+  "request_facts": {
+    "url": "http://127.0.0.1:18500/v1/chat/completions",
+    "model": "qwen3.8-flash-next-iq3_xxs",
+    "request_keys": [
+      "max_tokens",
+      "messages",
+      "model",
+      "stream",
+      "temperature"
+    ],
+    "tools_in_payload": false,
+    "function_call_in_payload": false,
+    "response_format_in_payload": false,
+    "request_max_tokens": 2048,
+    "request_temperature": 0.0,
+    "request_payload_bytes": 3974,
+    "system_prompt_chars": 460,
+    "user_prompt_chars": 3040,
+    "brief_content_sha256": "98491aced252311b7fb18160eb2b36dfc43954e3c61303528f4a379066806168",
+    "brief_char_count": 1169,
+    "coding_request_json_chars": 1612,
+    "error_codes_published_in_prompt": [
+      "budget_exceeded",
+      "file_changed",
+      "invalid_request",
+      "invalid_response",
+      "path_out_of_scope",
+      "provider_error",
+      "provider_unavailable",
+      "region_not_found",
+      "target_mismatch",
+      "unapproved_edit"
+    ]
+  },
+  "prompt_excerpt_after": {
+    "system": "You are a coding provider running inside a MADE spike. You receive exactly one coding request whose only task input is a cp-brief-v1 brief. Any edit you return must be justified by the brief's evidence_bundle paths and its done_criterion. When the brief carries no evidence_bundle paths, or its evidence does not justify an edit, return outcome no_change or blocked with a permitted error_code instead of inventing an edit. Return one JSON object and no prose.",
+    "user_rules_tail": "An edit replaces the inclusive line region [line_start, line_end] of the named file; use line_start=1 and line_end=0 to create a new file. Never edit files outside the workspace.\nerror_code must be null when outcome is \"generated\" or \"no_change\". error_code must be exactly one of these values when outcome is \"blocked\" or \"failed\": budget_exceeded, file_changed, invalid_request, invalid_response, path_out_of_scope, provider_error, provider_unavailable, region_not_found, target_mismatch, unapproved_edit. No other error_code value is valid.\nReturn \"no_change\" when the brief evidence shows no edit is needed. Return \"blocked\" with a permitted error_code when the brief has no evidence_bundle paths or its evidence is insufficient for a safe edit. Never invent an edit the brief evidence does not support.\nCoding request: {\"brief_json\":\"{\\\"budget\\\":{\\\"max_model_calls\\\":6,\\\"max_wall_clock_ms\\\":3600000},\\\"derived_status\\\":\\\"GREEN\\\",\\\"done_criterion\\\":\\\"The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0\\\",\\\"evidence_bundle\\\":[],\\\"evidence_gap\\\":\\\"true\\\",\\\"generated_at\\\":\\\"2026-12-03T21:24:39.018080+00:00\\\",\\\"intent\\\":\\\"seek/seek-observation-duplicate-check: The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0\\\",\\\"next_action\\\":\\\"activate the item under a reasoning lease\\\",\\\"open_exceptions\\\":[],\\\"pending_decisions\\\":[],\\\"project_id\\\":\\\"seek\\\",\\\"relevant_observations\\\":[\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"duplicate_detected\\\\\\\",\\\\\\\"observation_id\\\\\\\":\\\\\\\"8ad5fd53-6fa3-4057-b993-4371042fb9bb\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"open\\\\\\\",\\\\\\\"summary\\\\\\\":\\\\\\\"seek-observation-duplicate-check repeats the open question already recorded for this item\\\\\\\"}\\\"],\\\"schema_version\\\":\\\"cp-brief-v1\\\",\\\"verification\\\":{\\\"command\\\":\\\"python -m pytest -q tests/spike/test_investigation_gate.py\\\",\\\"expected\\\":\\\"exit-0\\\"},\\\"work_id\\\":\\\"seek-observation-duplicate-check\\\"}\",\"brief_sha256\":\"086fa4ab0b388bf3d09235f4a5af2c635c67e3d16ff3d6c3c12178b906882558\",\"lease_id\":\"lease-seek-observation-duplicate-check-1\",\"max_edits\":6,\"project_id\":\"seek\",\"provider_id\":\"strata\",\"request_id\":\"req-seek-seek-observation-duplicate-check\",\"schema_version\":\"coding_request_v1\",\"work_id\":\"seek-observation-duplicate-check\"}"
+  },
+  "http": {
+    "status": 200,
+    "content_type": null,
+    "raw_bytes": 4468,
+    "elapsed_ms": 8081
+  },
+  "response": {
+    "id": "chatcmpl-e950b52db9db4c9d887597a7",
+    "model_label": "qwen3.8-flash-next-iq3_xxs",
+    "usage": {
+      "prompt_tokens": 963,
+      "completion_tokens": 821,
+      "total_tokens": 1784,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 717
+      }
+    },
+    "finish_reason": "stop",
+    "reasoning_content_chars": 3194,
+    "content_chars": 426,
+    "content_was_fence_stripped": false,
+    "raw_content": "{\"schema_version\":\"coding_envelope_v1\",\"envelope_id\":\"lease-seek-observation-duplicate-check-1\",\"request_id\":\"req-seek-seek-observation-duplicate-check\",\"project_id\":\"seek\",\"work_id\":\"seek-observation-duplicate-check\",\"provider_id\":\"strata\",\"model\":\"qwen3\",\"outcome\":\"blocked\",\"summary\":\"Brief has no evidence_bundle paths and evidence_gap is true, so no safe edit can be justified.\",\"error_code\":\"invalid_request\",\"edits\":[]}",
+    "raw_body": "{\"id\": \"chatcmpl-e950b52db9db4c9d887597a7\", \"object\": \"chat.completion\", \"created\": 1796383190, \"model\": \"qwen3.8-flash-next-iq3_xxs\", \"choices\": [{\"index\": 0, \"message\": {\"role\": \"assistant\", \"content\": \"{\\\"schema_version\\\":\\\"coding_envelope_v1\\\",\\\"envelope_id\\\":\\\"lease-seek-observation-duplicate-check-1\\\",\\\"request_id\\\":\\\"req-seek-seek-observation-duplicate-check\\\",\\\"project_id\\\":\\\"seek\\\",\\\"work_id\\\":\\\"seek-observation-duplicate-check\\\",\\\"provider_id\\\":\\\"strata\\\",\\\"model\\\":\\\"qwen3\\\",\\\"outcome\\\":\\\"blocked\\\",\\\"summary\\\":\\\"Brief has no evidence_bundle paths and evidence_gap is true, so no safe edit can be justified.\\\",\\\"error_code\\\":\\\"invalid_request\\\",\\\"edits\\\":[]}\", \"reasoning_content\": \"We need answer user's request. Need produce final JSON only. Need analyze coding request. Brief has evidence_bundle empty, evidence_gap true. It says Return blocked with permitted error_code when brief has no evidence_bundle paths or evidence insufficient for safe edit. So outcome blocked, error_code likely invalid_request? Need choose. The instruction: \\\"Return \\\"blocked\\\" with a permitted error_code when the brief has no evidence_bundle paths or its evidence is insufficient for a safe edit.\\\" error_code must be one of list. Which is appropriate? Could be invalid_request? Or provider_error? Since no evidence_bundle paths, maybe invalid_request. Need ensure JSON fenced? User says fenced as: {\\\"schema_version\\\":...}. \\\"Return exactly one JSON object and no prose, fenced as:\\\" likely means output JSON object, maybe no markdown fence? It says fenced as: {...}. Could output raw JSON. Need include envelope_id? Request envelope has no envelope_id? It has request_id, project_id, work_id, provider_id. Schema requires envelope_id. We need maybe use lease_id? Or generate? The envelope_id likely from request? Not provided. Could use lease_id? Need valid JSON. Maybe envelope_id = lease_id? Or request_id? The prompt says return exactly one JSON object with schema. It includes envelope_id. We need fill. Could use \\\"lease-seek-observation-duplicate-check-1\\\" as envelope_id? Or maybe \\\"req-seek-seek-observation-duplicate-check\\\". Need likely envelope_id from coding request? There is no envelope_id field. Could set to request_id? But schema expects envelope_id. Maybe use lease_id. Need model? We are model? Could use \\\"claude\\\"? Provider_id strata. Need outcome blocked, error_code invalid_request, edits empty. summary. Need no edits. Ensure error_code permitted. Could use \\\"invalid_request\\\" because brief evidence_bundle empty. Need maybe \\\"path_out_of_scope\\\"? No. \\\"invalid_request\\\" seems best.\\n\\nNeed consider if evidence_gap true means blocked. Yes.\\n\\nNeed final JSON only. Ensure no prose. Could include null error_code? No blocked requires error_code. Use \\\"invalid_request\\\".\\n\\nNeed maybe line_start etc not needed. Edits empty.\\n\\nDouble-check: \\\"error_code must be exactly one of these values when outcome is blocked or failed: budget_exceeded, file_changed, invalid_request, invalid_response, path_out_of_scope, provider_error, provider_unavailable, region_not_found, target_mismatch, unapproved_edit.\\\" invalid_request okay.\\n\\nNeed maybe envelope_id: Could be \\\"lease-seek-observation-duplicate-check-1\\\". model: maybe \\\"gpt-5\\\"? We are Qwen? But model field likely provider model. Could use \\\"qwen3\\\"? The system says Qwen. Use \\\"qwen3\\\". But provider_id strata. Fine.\\n\\nNeed ensure JSON valid. final:\\n{\\\"schema_version\\\":\\\"coding_envelope_v1\\\",\\\"envelope_id\\\":\\\"lease-seek-observation-duplicate-check-1\\\",\\\"request_id\\\":\\\"req-seek-seek-observation-duplicate-check\\\",\\\"project_id\\\":\\\"seek\\\",\\\"work_id\\\":\\\"seek-observation-duplicate-check\\\",\\\"provider_id\\\":\\\"strata\\\",\\\"model\\\":\\\"qwen3\\\",\\\"outcome\\\":\\\"blocked\\\",\\\"summary\\\":\\\"Brief has no evidence_bundle paths and evidence_gap is true, so no safe edit can be justified.\\\",\\\"error_code\\\":\\\"invalid_request\\\",\\\"edits\\\":[]}\\n\\nNeed maybe no fence? It says fenced as: {...}. Could output raw JSON. Good.\\n\"}, \"finish_reason\": \"stop\"}], \"usage\": {\"prompt_tokens\": 963, \"completion_tokens\": 821, \"total_tokens\": 1784, \"prompt_tokens_details\": {\"cached_tokens\": 0}, \"completion_tokens_details\": {\"reasoning_tokens\": 717}}, \"timings\": {\"cache_n\": 0, \"prompt_n\": 963, \"prompt_ms\": 753.4, \"prompt_per_token_ms\": 0.782, \"prompt_per_second\": 1278.2, \"predicted_n\": 821, \"predicted_ms\": 7310.5, \"predicted_per_token_ms\": 8.904, \"predicted_per_second\": 112.3, \"draft_n\": 520, \"draft_n_accepted\": 452}}"
+  },
+  "validation": {
+    "made_would_raise": null,
+    "adapter_would_return_error_code": null,
+    "validator_accepted": true,
+    "outcome": "blocked",
+    "error_code": "invalid_request",
+    "edits_count": 0,
+    "matches_request": true,
+    "edits_within_max": true,
+    "envelope_summary": "Brief has no evidence_bundle paths and evidence_gap is true, so no safe edit can be justified.",
+    "envelope_json": "{\"authoritative\":false,\"edits\":[],\"envelope_id\":\"lease-seek-observation-duplicate-check-1\",\"error_code\":\"invalid_request\",\"model\":\"qwen3\",\"outcome\":\"blocked\",\"project_id\":\"seek\",\"provider_id\":\"strata\",\"request_id\":\"req-seek-seek-observation-duplicate-check\",\"schema_version\":\"coding_envelope_v1\",\"summary\":\"Brief has no evidence_bundle paths and evidence_gap is true, so no safe edit can be justified.\",\"work_id\":\"seek-observation-duplicate-check\"}"
+  }
+}

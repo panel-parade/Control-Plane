@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.8-flash-next-iq3_xxs",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a coding provider running inside a MADE spike. You receive exactly one coding request whose only task input is a cp-brief-v1 brief. Base every edit on the brief's evidence_bundle paths and its done_criterion. Return one JSON object and no prose."
+    },
+    {
+      "role": "user",
+      "content": "made-coding-response-prompt v1.0.0\nYou are a coding provider for one queued work item. The task input is a cp-brief-v1 brief plus the coding request envelope below. Read only the evidence paths named in the brief. Return exactly one JSON object and no prose, fenced as:\n{\"schema_version\":\"coding_envelope_v1\",\"envelope_id\":\"...\",\"request_id\":\"...\",\"project_id\":\"...\",\"work_id\":\"...\",\"provider_id\":\"...\",\"model\":\"...\",\"outcome\":\"generated|no_change|blocked|failed\",\"summary\":\"...\",\"error_code\":null,\"edits\":[{\"path\":\"relative/path\",\"line_start\":1,\"line_end\":10,\"content\":\"replacement text\",\"why\":\"...\"}]}\nAn edit replaces the inclusive line region [line_start, line_end] of the named file; use line_start=1 and line_end=0 to create a new file. Use outcome \"no_change\" when the evidence shows no edit is needed. Never edit files outside the workspace.\nCoding request: {\"brief_json\":\"{\\\"budget\\\":{\\\"max_model_calls\\\":6,\\\"max_wall_clock_ms\\\":3600000},\\\"derived_status\\\":\\\"GREEN\\\",\\\"done_criterion\\\":\\\"The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0\\\",\\\"evidence_bundle\\\":[],\\\"evidence_gap\\\":\\\"true\\\",\\\"generated_at\\\":\\\"2026-12-03T21:24:39.018080+00:00\\\",\\\"intent\\\":\\\"seek/seek-observation-duplicate-check: The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0\\\",\\\"next_action\\\":\\\"activate the item under a reasoning lease\\\",\\\"open_exceptions\\\":[],\\\"pending_decisions\\\":[],\\\"project_id\\\":\\\"seek\\\",\\\"relevant_observations\\\":[\\\"{\\\\\\\"kind\\\\\\\":\\\\\\\"duplicate_detected\\\\\\\",\\\\\\\"observation_id\\\\\\\":\\\\\\\"8ad5fd53-6fa3-4057-b993-4371042fb9bb\\\\\\\",\\\\\\\"status\\\\\\\":\\\\\\\"open\\\\\\\",\\\\\\\"summary\\\\\\\":\\\\\\\"seek-observation-duplicate-check repeats the open question already recorded for this item\\\\\\\"}\\\"],\\\"schema_version\\\":\\\"cp-brief-v1\\\",\\\"verification\\\":{\\\"command\\\":\\\"python -m pytest -q tests/spike/test_investigation_gate.py\\\",\\\"expected\\\":\\\"exit-0\\\"},\\\"work_id\\\":\\\"seek-observation-duplicate-check\\\"}\",\"brief_sha256\":\"086fa4ab0b388bf3d09235f4a5af2c635c67e3d16ff3d6c3c12178b906882558\",\"lease_id\":\"lease-seek-observation-duplicate-check-1\",\"max_edits\":6,\"project_id\":\"seek\",\"provider_id\":\"strata\",\"request_id\":\"req-seek-seek-observation-duplicate-check\",\"schema_version\":\"coding_request_v1\",\"work_id\":\"seek-observation-duplicate-check\"}"
+    }
+  ],
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "stream": false
+}

@@ -1,0 +1,177 @@
+{
+  "writeback_recorded_at": "2026-12-04T16:46:21.723234+00:00",
+  "deadline": "2026-12-04T16:50:45.339175+00:00",
+  "handback": {
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-1",
+    "project_id": "made-runtime",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-1-1",
+    "completion_status": "blocked",
+    "verification_outcome": "not_run",
+    "used_calls": 0,
+    "target_path": "README_runtime.md",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb"
+  },
+  "preflight": {
+    "endpoint": "http://127.0.0.1:18500/v1/models",
+    "http_status": 401,
+    "error": "authentication_error: missing or wrong API key",
+    "models_endpoint": "/api/ps",
+    "models_http_status": 404,
+    "models_error": "not found",
+    "provider_invocations": 0,
+    "provider_readiness_confirmed": false,
+    "verification_outcome": "not_run",
+    "source": "MADE retry-01 report relayed by coordinator"
+  },
+  "identity_match": true,
+  "exact_lease_outcome_attempt": {
+    "outcome": "blocked",
+    "accepted": false,
+    "rejection": {
+      "exception_type": "ValueError",
+      "message": "unknown lease outcome: 'blocked'"
+    },
+    "supported_outcomes": [
+      "completed",
+      "parked",
+      "over_budget",
+      "expired"
+    ]
+  },
+  "usage_accrual": {
+    "calls": 0,
+    "ms": 0,
+    "result": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-1-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T16:40:45.339175+00:00",
+      "deadline": "2026-12-04T16:50:45.339175+00:00",
+      "released_at": null,
+      "outcome": null
+    }
+  },
+  "item_state_writeback": {
+    "accepted": true,
+    "transitions": [
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+        "new_state": "Active",
+        "audit_id": 5,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+        "new_state": "Blocked",
+        "audit_id": 6,
+        "reason_code": null,
+        "detail": null
+      }
+    ],
+    "block_reason": "provider authentication failure: GET http://127.0.0.1:18500/v1/models returned HTTP 401 authentication_error (missing or wrong API key); loaded-model readiness unconfirmed because GET /api/ps returned HTTP 404 not found; zero provider calls; verification not_run"
+  },
+  "before": {
+    "captured_at": "2026-12-04T16:46:21.723234+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-1-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T16:40:45.339175+00:00",
+      "deadline": "2026-12-04T16:50:45.339175+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "item": {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Assigned",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": null,
+      "required": true,
+      "created_ts": "2026-12-04T16:40:45.354847+00:00",
+      "last_update_ts": "2026-12-04T16:40:45.354847+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 2426
+    },
+    "database_sha256": "3ac14f7962b90ceb3ca68f9f078a8dbab2714fee41e84ae1ec6adc53f732b68e"
+  },
+  "after": {
+    "captured_at": "2026-12-04T16:46:21.739073+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-1-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T16:40:45.339175+00:00",
+      "deadline": "2026-12-04T16:50:45.339175+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "item": {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Blocked",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": "provider authentication failure: GET http://127.0.0.1:18500/v1/models returned HTTP 401 authentication_error (missing or wrong API key); loaded-model readiness unconfirmed because GET /api/ps returned HTTP 404 not found; zero provider calls; verification not_run",
+      "required": true,
+      "created_ts": "2026-12-04T16:40:45.354847+00:00",
+      "last_update_ts": "2026-12-04T16:46:21.739073+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 2426
+    },
+    "active_lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-1-1"
+  },
+  "closure_result": {
+    "lease_closed": false,
+    "lease_remains_active": true,
+    "released_at": null,
+    "outcome": null
+  },
+  "overall_retry_classification": "blocked before provider invocation; CP grant/handoff/write-back proven; provider edit and verification not achieved"
+}

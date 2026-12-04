@@ -1,0 +1,182 @@
+{
+  "writeback_at": "2026-12-04T17:10:13.610966+00:00",
+  "deadline": "2026-12-04T17:15:49.930502+00:00",
+  "handback": {
+    "transaction_id": "made-runtime-cp-authorized-doc-path-retry-3",
+    "project_id": "made-runtime",
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+    "completion_status": "blocked",
+    "verification_outcome": false,
+    "used_calls": 1,
+    "target_path": "README_runtime.md",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb"
+  },
+  "provider_result": {
+    "outcome": "blocked",
+    "error_code": "invalid_request",
+    "summary": "Brief has no evidence_bundle paths, so no safe edit to README_runtime.md can be justified.",
+    "http_status": 200,
+    "provider_invocations": 1,
+    "elapsed_ms": 13792,
+    "timeout_ms": 120000,
+    "model_id": "iq3_xxs"
+  },
+  "verification": {
+    "status": "failed",
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAssertionError\n",
+    "verified": false
+  },
+  "resulting_target_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "lease_outcome_attempt": {
+    "requested": "blocked",
+    "accepted": false,
+    "rejection": {
+      "exception_type": "ValueError",
+      "message": "unknown lease outcome: 'blocked'"
+    },
+    "supported_outcomes": [
+      "completed",
+      "parked",
+      "over_budget",
+      "expired"
+    ]
+  },
+  "usage_accrual": {
+    "calls": 1,
+    "ms": 13792,
+    "persisted": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 1,
+      "used_ms": 13792,
+      "granted_at": "2026-12-04T17:05:49.930502+00:00",
+      "deadline": "2026-12-04T17:15:49.930502+00:00",
+      "released_at": null,
+      "outcome": null
+    }
+  },
+  "item_state_writeback": {
+    "accepted": true,
+    "transitions": [
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+        "new_state": "Active",
+        "audit_id": 11,
+        "reason_code": null,
+        "detail": null
+      },
+      {
+        "accepted": true,
+        "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+        "new_state": "Blocked",
+        "audit_id": 12,
+        "reason_code": null,
+        "detail": null
+      }
+    ],
+    "block_reason": "provider error_code=invalid_request; provider summary: Brief has no evidence_bundle paths, so no safe edit to README_runtime.md can be justified. Verification failed: command returned 1 with AssertionError. resulting_digest=6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb"
+  },
+  "before": {
+    "captured_at": "2026-12-04T17:10:13.610966+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 0,
+      "used_ms": 0,
+      "granted_at": "2026-12-04T17:05:49.930502+00:00",
+      "deadline": "2026-12-04T17:15:49.930502+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "item": {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Assigned",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": null,
+      "required": true,
+      "created_ts": "2026-12-04T17:05:49.930502+00:00",
+      "last_update_ts": "2026-12-04T17:05:49.930502+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 1,
+      "reasoning_budget_ms": 2426
+    },
+    "database_sha256": "8e2ac2a9ea22237c51666ad711ce5b5d06c069b8754b4042b14f9ef54950eb81"
+  },
+  "after": {
+    "captured_at": "2026-12-04T17:10:13.628266+00:00",
+    "lease": {
+      "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+      "project_id": "made-runtime",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+      "provider_id": "strata",
+      "budget_calls": 6,
+      "budget_ms": 600000,
+      "used_calls": 1,
+      "used_ms": 13792,
+      "granted_at": "2026-12-04T17:05:49.930502+00:00",
+      "deadline": "2026-12-04T17:15:49.930502+00:00",
+      "released_at": null,
+      "outcome": null
+    },
+    "item": {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+      "project_id": "made-runtime",
+      "assigned_to": "made-coding-provider",
+      "state": "Blocked",
+      "done_criterion": "README_runtime.md documents that coding-provider evidence paths are resolved relative to the provider workspace root. | verify: python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\" | expect: exit code 0",
+      "evidence_refs": [],
+      "block_reason": "provider error_code=invalid_request; provider summary: Brief has no evidence_bundle paths, so no safe edit to README_runtime.md can be justified. Verification failed: command returned 1 with AssertionError. resulting_digest=6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+      "required": true,
+      "created_ts": "2026-12-04T17:05:49.930502+00:00",
+      "last_update_ts": "2026-12-04T17:10:13.627617+00:00",
+      "item_type": "Execution",
+      "work_type": "document",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 600000
+    },
+    "project": {
+      "project_id": "made-runtime",
+      "intent_ref": "experiment-artifacts/control-plane-authorised-transaction/PROVISIONING.md",
+      "repo_path": "panel-parade/MADE-runtime",
+      "status": "active",
+      "created_at": "2026-12-04T13:36:35.633628+00:00",
+      "last_attested_at": null,
+      "reasoning_budget_calls": 2,
+      "reasoning_budget_ms": 16218
+    },
+    "active_lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1"
+  },
+  "closure_result": {
+    "lease_closed": false,
+    "released_at": null,
+    "outcome": null,
+    "active": true
+  },
+  "translation_result": "R2 object-to-canonical-JSON conversion succeeded; MADE digest c8418ff9c78a84a156aa9fc14501ff39d0c08eab3c111b12a7b197a99d6ec469; CP source brief bundle a938c37e3305a2de11d25c754efabe0dd18e9efe267d4f95e5e8866a254e649b",
+  "classification": "Provider invoked once; provider blocked request for empty evidence_bundle; verification failed; CP usage/state write-back recorded; lease blocked release rejected."
+}

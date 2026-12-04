@@ -1,0 +1,66 @@
+{
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker"
+  ],
+  "brief_digest": "4c634123f1afef7d79b28b9bacebbfe960272a0b6bf7ada56eb6d9638f1506a9",
+  "bundle_id": "fb4347d6a29baa2afb0e663a859975845db9a14a2aed7a83da7bfdf29ce91e8c",
+  "canonical_bytes": 1821,
+  "cp_source_commit": "3d2af15d0c4782d658d9e35dd6ca6ed085d343cb",
+  "cp_source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/seek/made-input.json",
+  "cp_wrapper_bytes": 2355,
+  "cp_wrapper_sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8",
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "evidence": {
+    "bytes": 21514,
+    "excerpt": "# SEEK exploratory prototype\n\nThis is a local, single-user prototype. It implements Manual and Assisted Mode exploration loops using an abstract exploration-engine boundary and a local Ollama adapter, plus read-only Historical Replay and user-controlled Portable Outputs.",
+    "line_end": 3,
+    "line_start": 1,
+    "path": "README.md",
+    "sha256_actual": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+    "sha256_expected": "d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d",
+    "verified": true
+  },
+  "explicit_provider_timeout_ms": 120000,
+  "model_id": "iq3_xxs",
+  "readiness_get": {
+    "http_status": 200,
+    "model_id": "iq3_xxs",
+    "model_record": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "context_length": 131072,
+      "id": "iq3_xxs",
+      "meta": {
+        "aliases": [
+          "iq3_xxs"
+        ],
+        "gpus": [
+          0
+        ],
+        "instanceId": "b23d112e-da18-4fcd-9c69-3dad5365d37a",
+        "label": "Qwen3.8-Flash-Next IQ3_XXS",
+        "n_ctx": 131072
+      },
+      "object": "model",
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      }
+    },
+    "model_status": "loaded",
+    "ready": true,
+    "url": "http://127.0.0.1:47831/v1/models"
+  },
+  "target_absent_before_call": true,
+  "workspace": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SEEK"
+}

@@ -1,0 +1,159 @@
+{
+  "projects": [
+    {
+      "project_id": "seek",
+      "intent_ref": "architecture/ADR-006-One-Slot-Two-Projects-Spike-Contract.md",
+      "repo_path": "panel-parade/seek",
+      "intent_owner": "intent-owner-seek"
+    },
+    {
+      "project_id": "sage",
+      "intent_ref": "architecture/ADR-006-One-Slot-Two-Projects-Spike-Contract.md",
+      "repo_path": "panel-parade/sage",
+      "intent_owner": "intent-owner-sage"
+    }
+  ],
+  "work_items": [
+    {
+      "work_id": "seek-cross-project-observations",
+      "project_id": "seek",
+      "item_type": "Validation",
+      "work_type": "verification",
+      "reasoning_class": "small",
+      "estimated_cost_ms": 45000,
+      "assigned_to": "atlas",
+      "required": true,
+      "done_criterion": "A programme-wide cross-project query returns a finding recorded for SEEK to SAGE | verify: python -m pytest -q tests/spike/test_cross_project.py | expect: exit-0"
+    },
+    {
+      "work_id": "seek-observation-duplicate-check",
+      "project_id": "seek",
+      "item_type": "Observation",
+      "work_type": "investigation",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 90000,
+      "assigned_to": "atlas",
+      "required": false,
+      "done_criterion": "The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0"
+    },
+    {
+      "work_id": "sage-lease-grant-order",
+      "project_id": "sage",
+      "item_type": "Execution",
+      "work_type": "code",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 120000,
+      "assigned_to": "atlas",
+      "required": true,
+      "done_criterion": "Lease grant order is derived status RED, then AMBER, then GREEN, oldest work_id within a class | verify: python -m pytest -q tests/spike/test_leases.py | expect: exit-0",
+      "transitions": [
+        {
+          "to_state": "Active",
+          "evidence": [
+            {
+              "path": "implementation/status/derive.py",
+              "line_start": 39,
+              "line_end": 44
+            }
+          ]
+        },
+        {
+          "to_state": "Claimed Complete",
+          "evidence": [
+            {
+              "path": "implementation/status/derive.py",
+              "line_start": 39,
+              "line_end": 44
+            },
+            {
+              "path": "implementation/exceptions/detect.py",
+              "line_start": 45,
+              "line_end": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "work_id": "sage-reinvestigation-limit",
+      "project_id": "sage",
+      "item_type": "Exception",
+      "work_type": "investigation",
+      "reasoning_class": "large",
+      "estimated_cost_ms": 60000,
+      "assigned_to": "atlas",
+      "required": false,
+      "done_criterion": "A third investigation on the same item is refused and escalated to the Intent Owner | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0",
+      "transitions": [
+        {
+          "to_state": "Active",
+          "evidence": [
+            {
+              "path": "implementation/verification/checks.py",
+              "line_start": 1,
+              "line_end": 20
+            }
+          ]
+        },
+        {
+          "to_state": "Claimed Complete",
+          "evidence": [
+            {
+              "path": "implementation/verification/checks.py",
+              "line_start": 1,
+              "line_end": 20
+            }
+          ]
+        }
+      ],
+      "verification_failure": {
+        "actor": "verification-engine",
+        "evidence": [
+          {
+            "path": "specifications/Observation-Registry-Spec.md",
+            "line_start": 60,
+            "line_end": 75
+          }
+        ]
+      }
+    },
+    {
+      "work_id": "sage-slot-decision",
+      "project_id": "sage",
+      "item_type": "Decision",
+      "work_type": "decision",
+      "reasoning_class": "small",
+      "estimated_cost_ms": 0,
+      "assigned_to": null,
+      "required": false,
+      "done_criterion": "The Intent Owner records which project holds the coding slot first"
+    }
+  ],
+  "observations": [
+    {
+      "project_id": "seek",
+      "work_id": "seek-observation-duplicate-check",
+      "kind": "duplicate_detected",
+      "detail": "seek-observation-duplicate-check repeats the open question already recorded for this item",
+      "recorded_by": "atlas"
+    },
+    {
+      "project_id": "seek",
+      "work_id": null,
+      "kind": "stale_reference",
+      "detail": "the derive.py severity table cited by sage-lease-grant-order is the same locator SEEK reviewed",
+      "recorded_by": "atlas",
+      "reference_from": {
+        "work_id": "sage-lease-grant-order",
+        "evidence_index": 0
+      }
+    },
+    {
+      "project_id": "sage",
+      "work_id": "sage-reinvestigation-limit",
+      "kind": "missing_artefact",
+      "detail": "no artefact records the current grant order for the coding slot",
+      "recorded_by": "atlas"
+    }
+  ]
+}

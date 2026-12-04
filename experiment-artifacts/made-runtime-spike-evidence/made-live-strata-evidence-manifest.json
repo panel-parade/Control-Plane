@@ -1,0 +1,85 @@
+{
+  "description": "Sanitized live Strata evidence; raw full server log and provider response body were not retained.",
+  "files": [
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-run1.stdout.bin",
+      "size_bytes": 72,
+      "sha256": "cf44ec03b4b3caf471fda31dca7af85dbc34f42569ad8ea441bb113ea71c2800"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-run1.stderr.bin",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-run2.stdout.json",
+      "size_bytes": 2581,
+      "sha256": "b82d3a6b112a8d793ef638f2313605adf620305ba6d9d8afd6a81d40c771d587"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-run2.stderr.bin",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-commands.json",
+      "size_bytes": 2462,
+      "sha256": "0b4060a891b197559e038a6158d48987758d7fc6766378216e6e58ace82c4521"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-run-window.json",
+      "size_bytes": 229,
+      "sha256": "fede96539c889fe61f2ef5f232333f6147244cd9d01c4ae52918ecb76be8512b"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-run-summary.json",
+      "size_bytes": 1911,
+      "sha256": "39f0c79b40381404ba8dd3861be3b662f85dc0f7b1a74b6db49895c1beb222b1"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-report-extract.json",
+      "size_bytes": 1248,
+      "sha256": "9128dbf8b22f50823a99506c617ca665221a2d4841c17ab354b37e38f6eff13a"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-verification.json",
+      "size_bytes": 58,
+      "sha256": "89bbbf1081dde12d8b477f892ff119e9f2dc2c0d41165ac6a81af436416669b9"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-edits-applied.json",
+      "size_bytes": 54,
+      "sha256": "1217d976bbf5fa46c7c6ec14f059b80f5a95b6e6df72d44bebcdf39bd0f1221e"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-checkpoint.json",
+      "size_bytes": 843,
+      "sha256": "43087f6944fa6de82b553819d6c27d17c6e5b14858f85b7b094bd9d94baacd77"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-trace.json",
+      "size_bytes": 2552,
+      "sha256": "17da810bf84c046d509754f9046980da2aa6b551e8b65d96255e9dd43d55d100"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\strata-live-log-before.json",
+      "size_bytes": 250,
+      "sha256": "a30786cedc327872feb6633f159f1ea83b4c891e140e14c52876129a374a0c82"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\strata-live-log-after.json",
+      "size_bytes": 4600,
+      "sha256": "c8931224fdf2b5853b746f336270c88177e42d16b7b35146a38305e8d3e7b376"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-provider-token-extract.json",
+      "size_bytes": 4259,
+      "sha256": "d86bca4527535e26c56d775d171664a304d888126ac42b59b17c4938beac8f58"
+    },
+    {
+      "path": "C:\\Users\\wildo\\.copilot\\session-state\\248650b8-54a0-448b-b218-1347d203b236\\files\\made-live-strata-log-evidence.md",
+      "size_bytes": 2998,
+      "sha256": "ae6f8e15e26800427b91fc94809bb89b953d973b245c49514e63c1ce435f24d6"
+    }
+  ]
+}

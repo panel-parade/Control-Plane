@@ -1,0 +1,21 @@
+{
+  "brief": {
+    "bundle_id": "77d3bd0bc78788a0dac55ff03fb4f3c568edd35e4cfe193e98db1c7f70fbc1d8",
+    "byte_count": 1140,
+    "canonical": "{\"budget\":{\"max_model_calls\":6,\"max_wall_clock_ms\":900000},\"derived_status\":\"GREEN\",\"done_criterion\":\"The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0\",\"evidence_bundle\":[],\"evidence_gap\":true,\"generated_at\":\"2026-12-03T20:42:58.778353+00:00\",\"intent\":\"seek/seek-observation-duplicate-check: The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0\",\"next_action\":\"activate the item under a reasoning lease\",\"open_exceptions\":[],\"pending_decisions\":[],\"project_id\":\"seek\",\"relevant_observations\":[{\"kind\":\"duplicate_detected\",\"observation_id\":\"9786ad95-adb0-48ea-ad27-85a529b551e4\",\"status\":\"open\",\"summary\":\"seek-observation-duplicate-check repeats the open question already recorded for this item\"}],\"schema\":\"cp-brief-v1\",\"verification\":{\"command\":\"python -m pytest -q tests/spike/test_investigation_gate.py\",\"expected\":\"exit-0\"},\"work_id\":\"seek-observation-duplicate-check\"}"
+  },
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 900000,
+    "deadline": "2026-12-03T20:57:58.778353+00:00",
+    "granted_at": "2026-12-03T20:42:58.778353+00:00",
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "seek-observation-duplicate-check"
+  }
+}

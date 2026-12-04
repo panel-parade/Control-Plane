@@ -1,0 +1,78 @@
+{
+  "phase": "Phase 1 — Option A (prompt-side correction)",
+  "result": "contract-valid response achieved",
+  "guard_that_previously_fired": {
+    "file": "runtime/coding_provider_v1.py",
+    "lines_before_change": "284-285",
+    "lines_after_change": "294-295",
+    "code": "if self.error_code is not None and self.error_code not in CODING_ERROR_CODES: raise CodingError(\"error_code must be a known coding error code\")",
+    "adapter_mapping": "runtime/helper_adapter_strata_v1.py L252-255 maps CodingError from CodingEnvelopeV1.from_json to error_code invalid_response",
+    "status_after_change": "not triggered — error_code is now drawn from the published CODING_ERROR_CODES vocabulary"
+  },
+  "request": {
+    "url": "http://127.0.0.1:18500/v1/chat/completions",
+    "model": "qwen3.8-flash-next-iq3_xxs",
+    "payload_keys": ["model", "messages", "temperature", "max_tokens", "stream"],
+    "tools_in_payload": false,
+    "function_call_in_payload": false,
+    "response_format_in_payload": false,
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "stream": false,
+    "request_payload_bytes": 3974,
+    "system_prompt_chars": 460,
+    "user_prompt_chars": 3040,
+    "brief_content_sha256": "98491aced252311b7fb18160eb2b36dfc43954e3c61303528f4a379066806168",
+    "brief_char_count": 1169,
+    "brief_sha256_field": "086fa4ab0b388bf3d09235f4a5af2c635c67e3d16ff3d6c3c12178b906882558",
+    "byte_exact_against_spike": true,
+    "spike_comparison": "same brief, same endpoint, same max_tokens 2048, no response_format, no tools; prompt grew 2478 -> 3040 chars, payload 3193 -> 3974 bytes (limit 32768)"
+  },
+  "transport": {
+    "http_status": 200,
+    "raw_response_bytes": 4468,
+    "provider_elapsed_ms": 8081,
+    "spike_elapsed_ms_for_comparison": 19045,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 963,
+      "completion_tokens": 821,
+      "total_tokens": 1784,
+      "reasoning_tokens": 717
+    },
+    "reasoning_content_chars": 3194,
+    "content_chars": 426,
+    "content_empty": false,
+    "content_was_fence_stripped": false
+  },
+  "provider_content": "{\"schema_version\":\"coding_envelope_v1\",\"envelope_id\":\"lease-seek-observation-duplicate-check-1\",\"request_id\":\"req-seek-seek-observation-duplicate-check\",\"project_id\":\"seek\",\"work_id\":\"seek-observation-duplicate-check\",\"provider_id\":\"strata\",\"model\":\"qwen3\",\"outcome\":\"blocked\",\"summary\":\"Brief has no evidence_bundle paths and evidence_gap is true, so no safe edit can be justified.\",\"error_code\":\"invalid_request\",\"edits\":[]}",
+  "validator_result": {
+    "parse_stage": "_extract_message_content -> _strip_code_fence -> CodingEnvelopeV1.from_json",
+    "coding_error_raised": null,
+    "adapter_error_code": null,
+    "validator_accepted": true,
+    "outcome": "blocked",
+    "error_code": "invalid_request",
+    "error_code_is_in_CODING_ERROR_CODES": true,
+    "matches_request": true,
+    "edits_count": 0,
+    "edits_within_max": true,
+    "would_be_spike_exit_code": "driver exit for a blocked envelope is unverified/verification-failure path, not adapter invalid_response; the adapter no longer returns invalid_response"
+  },
+  "comparison_with_failed_live_call": {
+    "before": {"outcome": "blocked", "error_code": "evidence_gap", "validator": "CodingError: error_code must be a known coding error code", "adapter": "invalid_response", "spike_exit": 2},
+    "after": {"outcome": "blocked", "error_code": "invalid_request", "validator": "accepted", "adapter": "no error", "spike_exit": "no adapter error raised"}
+  },
+  "artefacts": {
+    "raw_capture": "phase1-live-response.json",
+    "probe_script": "phase1_probe.py",
+    "prompt_before": "phase1-prompt-before.txt",
+    "prompt_after": "phase1-prompt-after.txt",
+    "prompt_diff": "phase1-prompt-diff.md"
+  },
+  "tests": {
+    "command": "python -m pytest tests/runtime/test_coding_provider_v1.py tests/runtime/test_helper_adapter_strata_v1.py tools/spike/tests -q",
+    "result": "36 passed (including the 2 new tests)",
+    "counterfactual": "the 2 new tests fail against git HEAD versions of the two runtime files"
+  }
+}

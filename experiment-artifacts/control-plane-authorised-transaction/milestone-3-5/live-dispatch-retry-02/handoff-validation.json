@@ -1,0 +1,18 @@
+{
+  "initial_transcription": {
+    "made_input_canonical_digest_reported": "121a5a67a0950a4da0c5d095db2a97381cad7fa48e03acbcf1bb72fd636a7b53",
+    "reconstructed_file_bytes": 2249,
+    "reconstructed_file_sha256_prefix": "0e8fa01c",
+    "result": "Rejected before dispatch; no bytes were fed to the driver; mismatching reconstruction was deleted."
+  },
+  "authoritative_source": {
+    "repository_commit": "78266ca10cc64291338375bbc5837908043f7de2",
+    "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-input.json",
+    "file_bytes": 2251,
+    "file_sha256": "f0ed91c4f536c3df066a4cdeb79c8af316b499b5d36e059fd248d94229584294",
+    "canonical_digest": "121a5a67a0950a4da0c5d095db2a97381cad7fa48e03acbcf1bb72fd636a7b53",
+    "verification": "MADE read the committed blob read-only and verified both expected file and canonical digests before dispatch."
+  },
+  "provider_contact_during_correction": false,
+  "retry_count": 0
+}

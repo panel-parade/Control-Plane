@@ -1,0 +1,9 @@
+{
+  "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+  "expected": "exit code 0",
+  "returncode": 1,
+  "status": "failed",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAssertionError\n",
+  "stdout": "",
+  "verified": false
+}

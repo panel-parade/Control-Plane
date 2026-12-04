@@ -1,0 +1,55 @@
+{
+  "brief_digest": "c8418ff9c78a84a156aa9fc14501ff39d0c08eab3c111b12a7b197a99d6ec469",
+  "bundle_id": "a938c37e3305a2de11d25c754efabe0dd18e9efe267d4f95e5e8866a254e649b",
+  "canonical_byte_count": 1501,
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "endpoint_supplied_by": "Intent Owner, via coordinator",
+  "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+  "open_exceptions_conversion": "encode-open_exceptions-objects-to-canonical-json",
+  "readiness_get": {
+    "http_status": 200,
+    "model_id": "iq3_xxs",
+    "model_record": {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "context_length": 131072,
+      "id": "iq3_xxs",
+      "meta": {
+        "aliases": [
+          "iq3_xxs"
+        ],
+        "gpus": [
+          0
+        ],
+        "instanceId": "b23d112e-da18-4fcd-9c69-3dad5365d37a",
+        "label": "Qwen3.8-Flash-Next IQ3_XXS",
+        "n_ctx": 131072
+      },
+      "object": "model",
+      "owned_by": "strata",
+      "status": {
+        "value": "loaded"
+      }
+    },
+    "model_status": "loaded",
+    "model_status_raw": {
+      "value": "loaded"
+    },
+    "ready": true,
+    "url": "http://127.0.0.1:47831/v1/models"
+  },
+  "source_cp_commit": "d88263caa441d9aeec030c3fe97d482125d63d95",
+  "source_file_bytes": 2179,
+  "source_file_sha256": "b2105f08fa24c82640435e99011d762abc1bf51f651503cdb7d699878f1ef1f3",
+  "timeout_ms": 120000,
+  "translated_open_exceptions": [
+    "{\"age_min\":0,\"kind\":\"LONG_TERM_BLOCK\"}"
+  ]
+}

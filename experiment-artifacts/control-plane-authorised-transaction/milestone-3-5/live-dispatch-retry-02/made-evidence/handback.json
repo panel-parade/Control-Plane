@@ -1,0 +1,21 @@
+{
+  "transaction_id": "seek-milestone-35b-scope-proof-02",
+  "work_id": "seek-milestone-35b-scope-proof-02",
+  "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+  "completion_status": "completed",
+  "verification_outcome": true,
+  "used_calls": 1,
+  "used_ms": 17365,
+  "target_path": "docs/milestone-3-5b-scope-proof.txt",
+  "resulting_digest": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+  "provider_elapsed_ms": 17365,
+  "dispatch_elapsed_ms": null,
+  "driver_exit_code": 2,
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "envelope_sha256": "f0ed91c4f536c3df066a4cdeb79c8af316b499b5d36e059fd248d94229584294",
+  "raw_stdout_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stdout.txt",
+  "raw_stderr_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stderr.txt",
+  "verification_rerun_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/verification-rerun.json",
+  "provider_result_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/work/envelopes/req-seek-seek-milestone-35b-scope-proof-02.json",
+  "lease_usage_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/lease-usage.json"
+}

@@ -1,0 +1,27 @@
+{
+  "authorised_scope": {
+    "target_paths": [
+      "docs/controlled.txt"
+    ],
+    "workspace_root": "C:\\cp-test-only\\scope-project"
+  },
+  "brief": {
+    "bundle_id": "e59ea798ff0bea89ac0db6e6fe45c21013adda73f71737234896942b0f94e9bc",
+    "byte_count": 860,
+    "canonical": "{\"budget\":{\"max_model_calls\":6,\"max_wall_clock_ms\":120000},\"derived_status\":\"GREEN\",\"done_criterion\":\"Create only `docs/controlled.txt` | verify: python -c \\\"assert True\\\" | expect: exit-0\",\"evidence_bundle\":[{\"line_end\":1,\"line_start\":1,\"path\":\"README.md\",\"why\":\"TRANSITION attached README.md#L1-L1@sha256:d1905304d7508b9c01258322795bfcf1d66f46af228d851eedb445d32efb5ccf at seq 1\"}],\"evidence_gap\":false,\"generated_at\":\"2026-12-04T12:00:00+00:00\",\"intent\":\"scope-project/scope-work: Create only `docs/controlled.txt` | verify: python -c \\\"assert True\\\" | expect: exit-0\",\"next_action\":\"implement, then attach evidence and claim complete\",\"open_exceptions\":[],\"pending_decisions\":[],\"project_id\":\"scope-project\",\"relevant_observations\":[],\"schema\":\"cp-brief-v1\",\"verification\":{\"command\":\"python -c \\\"assert True\\\"\",\"expected\":\"exit-0\"},\"work_id\":\"scope-work\"}"
+  },
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 120000,
+    "deadline": "2026-12-04T12:02:00+00:00",
+    "granted_at": "2026-12-04T12:00:00+00:00",
+    "lease_id": "lease-scope-work-1",
+    "outcome": null,
+    "project_id": "scope-project",
+    "provider_id": "test-provider",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "scope-work"
+  }
+}

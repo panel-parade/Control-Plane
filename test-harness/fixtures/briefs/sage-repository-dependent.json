@@ -1,0 +1,68 @@
+{
+  "brief": {
+    "budget": {
+      "max_model_calls": 6,
+      "max_wall_clock_ms": 120000
+    },
+    "derived_status": "RED",
+    "done_criterion": "Lease grant order is derived status RED, then AMBER, then GREEN, oldest work_id within a class | verify: python -m pytest -q tests/spike/test_leases.py | expect: exit-0",
+    "evidence_bundle": [
+      {
+        "line_end": 44,
+        "line_start": 39,
+        "path": "implementation/status/derive.py",
+        "why": "TRANSITION attached implementation/status/derive.py#L39-L44@sha256:9404ef1e3f80ee93b1d61e0b1271cb0ec75c488d9829b37449a46bd45532b1d0 at seq 1"
+      },
+      {
+        "line_end": 44,
+        "line_start": 39,
+        "path": "implementation/status/derive.py",
+        "why": "TRANSITION attached implementation/status/derive.py#L39-L44@sha256:9404ef1e3f80ee93b1d61e0b1271cb0ec75c488d9829b37449a46bd45532b1d0 at seq 2"
+      },
+      {
+        "line_end": 60,
+        "line_start": 45,
+        "path": "implementation/exceptions/detect.py",
+        "why": "TRANSITION attached implementation/exceptions/detect.py#L45-L60@sha256:a2b9a75c3fed827c5a078d4cac01380c6ac2ebb5a70fc26f80b146569514fde0 at seq 3"
+      }
+    ],
+    "evidence_gap": false,
+    "generated_at": "2026-01-06T10:00:00+00:00",
+    "intent": "sage/sage-lease-grant-order: Lease grant order is derived status RED, then AMBER, then GREEN, oldest work_id within a class | verify: python -m pytest -q tests/spike/test_leases.py | expect: exit-0",
+    "next_action": "run the declared verification command and attach its evidence",
+    "open_exceptions": [
+      {
+        "age_min": 0,
+        "kind": "VERIFICATION_FAILURE"
+      },
+      {
+        "age_min": 0,
+        "kind": "OWNERSHIP_GAP"
+      }
+    ],
+    "pending_decisions": [
+      "sage-slot-decision"
+    ],
+    "project_id": "sage",
+    "relevant_observations": [
+      {
+        "kind": "stale_reference",
+        "observation_id": "b1eaf93f-ddca-4568-b6b2-744c5a4d404a",
+        "status": "open",
+        "summary": "the derive.py severity table cited by sage-lease-grant-order is the same locator SEEK reviewed"
+      }
+    ],
+    "schema": "cp-brief-v1",
+    "verification": {
+      "command": "python -m pytest -q tests/spike/test_leases.py",
+      "expected": "exit-0"
+    },
+    "work_id": "sage-lease-grant-order"
+  },
+  "generated_at": "2026-01-06T10:00:00+00:00",
+  "name": "sage-repository-dependent",
+  "normalised_bundle_id": "35b4d2363d922a33722fc9df3e1cf448aa1a71c163762952199bc530b4e8f419",
+  "project_id": "sage",
+  "schema": "cp-brief-fixture-v1",
+  "work_id": "sage-lease-grant-order"
+}

@@ -1,0 +1,49 @@
+{
+  "brief": {
+    "budget": {
+      "max_model_calls": 6,
+      "max_wall_clock_ms": 90000
+    },
+    "derived_status": "GREEN",
+    "done_criterion": "The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0",
+    "evidence_bundle": [],
+    "evidence_gap": true,
+    "generated_at": "2026-01-06T10:00:00+00:00",
+    "intent": "seek/seek-observation-duplicate-check: The duplicate-open-observation refusal is recorded against the item that repeats an open question | verify: python -m pytest -q tests/spike/test_investigation_gate.py | expect: exit-0",
+    "next_action": "activate the item under a reasoning lease",
+    "open_exceptions": [],
+    "pending_decisions": [],
+    "project_id": "seek",
+    "relevant_observations": [
+      {
+        "kind": "duplicate_detected",
+        "observation_id": "f45fc7c5-8d43-4762-b89d-8d1df9f5fd43",
+        "status": "open",
+        "summary": "seek-observation-duplicate-check repeats the open question already recorded for this item"
+      },
+      {
+        "kind": "duplicate_detected",
+        "observation_id": "51b7a63d-7096-44a9-9e29-02a23fcb0188",
+        "status": "open",
+        "summary": "REFUSED duplicate_open_observation: open observation f45fc7c5-8d43-4762-b89d-8d1df9f5fd43 of kind duplicate_detected already covers seek-observation-duplicate-check"
+      }
+    ],
+    "schema": "cp-brief-v1",
+    "verification": {
+      "command": "python -m pytest -q tests/spike/test_investigation_gate.py",
+      "expected": "exit-0"
+    },
+    "work_id": "seek-observation-duplicate-check"
+  },
+  "gate_refusal": {
+    "blocking_observation_id": "f45fc7c5-8d43-4762-b89d-8d1df9f5fd43",
+    "code": "duplicate_open_observation",
+    "reason": "open observation f45fc7c5-8d43-4762-b89d-8d1df9f5fd43 of kind duplicate_detected already covers seek-observation-duplicate-check"
+  },
+  "generated_at": "2026-01-06T10:00:00+00:00",
+  "name": "seek-gate-refused",
+  "normalised_bundle_id": "d1be1e8203df8abd612aff8c3414c2995d8ba14c2a3e4188ec76b9e1ff7acf3b",
+  "project_id": "seek",
+  "schema": "cp-brief-fixture-v1",
+  "work_id": "seek-observation-duplicate-check"
+}

@@ -1,0 +1,113 @@
+{
+  "all_source_entries_verified": true,
+  "copied_entries": [
+    {
+      "byte_size": 9907,
+      "copied_path": "made-evidence/README_runtime.md",
+      "git_blob_oid": "3502df6db883a59d5e784c879a8f349148ffe388",
+      "sha256": "c31baddb19dfe8317089de348118e436f06f6de399a885a7fc97848c0922c7a5",
+      "source_path": "README_runtime.md",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 9822,
+      "copied_path": "made-evidence/lease-made-runtime-cp-authorized-doc-path-retry-6-1-README_runtime.md",
+      "git_blob_oid": "5c4ca40958724ab0e61e33d176336696a41e40d2",
+      "sha256": "b57eaf7e9bd65339bbb84df170e6f047a6a22d116912741f1dbbd63b97b130a8",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/backups/lease-made-runtime-cp-authorized-doc-path-retry-6-1-README_runtime.md",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 276,
+      "copied_path": "made-evidence/evidence-window.txt",
+      "git_blob_oid": "1edd14da39d5e913170d12cd4d2612dde25c5501",
+      "sha256": "8ecc66cabdddb4cd494b57a06f1735edff7177e259dce9af5d55acb7945f7905",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/evidence-window.txt",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 4175,
+      "copied_path": "made-evidence/execution-evidence.json",
+      "git_blob_oid": "fa5fa364b7c59794cb98ec671e8a5cc7c9910d3c",
+      "sha256": "b72c8da0a64500267d9b64a615ab370b7703c7f5466e948522ca5f093762f093",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/execution-evidence.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 414,
+      "copied_path": "made-evidence/made-handback.json",
+      "git_blob_oid": "9dc10d8957a9b018f5d643617a8897797d2a1ea9",
+      "sha256": "f669ccad8225c154fb7e629d929331ff26c6ea8ef0c37f6f09b4953fd79ab69b",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-handback.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2660,
+      "copied_path": "made-evidence/made-input.json",
+      "git_blob_oid": "6be117d10019627587866bae014096ac150bd4c8",
+      "sha256": "793bd6d023fcfd28f54e317f03457f956f39f1efd1649f9b01fb7d5ab0cd5a5c",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/made-input.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 1038,
+      "copied_path": "made-evidence/provider-envelope.json",
+      "git_blob_oid": "ab1e4bb461a35bdc0eba53c930d40fa15d5c6426",
+      "sha256": "5aa83e53d322fe3b39efc7682fe569d9c938edbd361897f8b9e6da84d775dc13",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/provider-envelope.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2558,
+      "copied_path": "made-evidence/provider-request.json",
+      "git_blob_oid": "6478136c444a50634724bcd016e3743d1d535dd3",
+      "sha256": "492c6003ca20879e82b2514d0ce6cbd71857079e31f7f760915ab60138b8db59",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/provider-request.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 8843,
+      "copied_path": "made-evidence/provider-wire-response.raw",
+      "git_blob_oid": "e02dfbce5592c2c9df0335dc6daea9acf780d0a5",
+      "sha256": "307a7ba41bba80a624b8d08174a85e38b0f2a691931ce4c48297dab23df3dac1",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/provider-wire-response.raw",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 360,
+      "copied_path": "made-evidence/readiness-response.raw",
+      "git_blob_oid": "0cd23b4bd521b450c1e6f265b6be94a58c6a9c63",
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/readiness-response.raw",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2153,
+      "copied_path": "made-evidence/readiness.json",
+      "git_blob_oid": "cb7fadf86b90b41a289a37f43c2279ca7f37697c",
+      "sha256": "8046c0097ae12d605ff1689bcf2025482484fe23589589268bfc7782ec684216",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/readiness.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 345,
+      "copied_path": "made-evidence/verification.json",
+      "git_blob_oid": "3d01e65e0816c13b7ac1fcc5b8a7c80a5259ecdd",
+      "sha256": "322e2b95e3dd75c61809e564ab85a2fa0f528738704509eea2c676b7d34e9f22",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/verification.json",
+      "verified_against_committed_blob": true
+    }
+  ],
+  "copied_source_manifest_path": "made-evidence/source-manifest.json",
+  "copy_layout": "flat by unique basename; source_path in each mapping preserves original repository path",
+  "provider_invocations": 1,
+  "resulting_target_sha256": "3636288119b7dcf7f97b8f846d216db72e251f55b91eb6330d4060b1cd64d229",
+  "source_branch": "panel-parade-authorized-provider-transaction",
+  "source_commit": "4dc8b2665b289c404eb19884f13a07b82de7be2a",
+  "source_manifest_entries_verified": 12,
+  "source_manifest_entry_count": 12,
+  "source_manifest_path": "experiment-artifacts/control-plane-authorised-transaction/retry-06/manifest.json",
+  "source_manifest_sha256": "1cf7af42ec44aba3e1940bb9b53746a66f15aa7e53bf299a1710121a8abc6c49",
+  "source_repository": "panel-parade/MADE-runtime",
+  "verification_returncode": 0
+}

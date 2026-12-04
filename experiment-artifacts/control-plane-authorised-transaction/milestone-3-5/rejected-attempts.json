@@ -1,0 +1,38 @@
+{
+  "attempts": [
+    {
+      "attempt": "cross-project lease insert",
+      "error": "lease ownership must match its work item",
+      "error_type": "IntegrityError",
+      "operation": "INSERT reasoning_leases with project_id=other for owner-owned-work",
+      "rejected": true,
+      "test": "test_project_work_lease_and_evidence_ownership_must_match"
+    },
+    {
+      "attempt": "register_guard authorization flip",
+      "error": "register_guard is immutable",
+      "error_type": "IntegrityError",
+      "operation": "UPDATE register_guard SET allow_state_write=1",
+      "rejected": true,
+      "test": "test_direct_state_write_is_prohibited"
+    },
+    {
+      "attempt": "completion without audit lineage",
+      "error": "state change requires audit lineage and passing verification",
+      "error_type": "IntegrityError",
+      "operation": "UPDATE work_items SET state=Complete",
+      "rejected": true,
+      "test": "test_complete_without_a_matching_transition_audit_is_rejected"
+    },
+    {
+      "attempt": "complete after failed typed verification",
+      "operation": "StateMachine.transition T5 with VerificationStatus.FAIL",
+      "reason_code": "VERIFICATION_FAILURE",
+      "rejected": true,
+      "state_after": "Claimed Complete",
+      "test": "test_t5_rejects_untyped_and_failed_verification"
+    }
+  ],
+  "database": "disposable in-memory SQLite",
+  "provider_contact": false
+}

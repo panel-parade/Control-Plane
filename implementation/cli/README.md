@@ -44,4 +44,4 @@ python implementation\cli demo --db demo.db
 
 - Actor identity and role are supplied as flags. There is no authentication.
 - `derive_display` is display-only and does not change stored state.
-- Evidence supplied on T1 is required but not stored in `evidence_refs`. Only T4 and T7 attach evidence in the current services (existing behaviour, unchanged here).
+- Evidence supplied for T1 is required and stored in `evidence_refs` against the T1 transition audit, as are T4 and T7 evidence refs.

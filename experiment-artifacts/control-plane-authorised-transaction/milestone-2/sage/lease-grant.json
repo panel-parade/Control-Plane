@@ -1,0 +1,48 @@
+{
+  "budget_calls": 6,
+  "budget_is_control_plane_scheduling_parameter": true,
+  "budget_ms": 1200000,
+  "deadline_formula": "granted_at + 1,200,000 ms",
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:17:08.283793+00:00",
+    "granted_at": "2026-12-04T19:57:08.283793+00:00",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "outcome": null,
+    "project_id": "sage",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "sage-shared-slot-demo-01"
+  },
+  "made_brief_bundle_id": "6206e1f45599bdb70533e60e3e70183ac62590f3342b5d1d1c98ee723043ebe3",
+  "made_brief_canonical_byte_count": 1821,
+  "made_brief_evidence_bundle": [
+    {
+      "line_end": 3,
+      "line_start": 1,
+      "path": "README.md",
+      "why": "TRANSITION attached README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5 at seq 1"
+    }
+  ],
+  "made_brief_evidence_gap": false,
+  "made_handoff_sent": false,
+  "made_input_byte_count": 2355,
+  "made_input_path": "made-input.json",
+  "made_input_sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14",
+  "provider_contacted_by_control_plane": false,
+  "provider_endpoint": "http://127.0.0.1:47831/v1",
+  "provider_id": "strata",
+  "provider_request_timeout_ms": 120000,
+  "seek_lease_closed_before_grant": true,
+  "single_slot_candidate_order_before_grant": [
+    {
+      "project_id": "sage",
+      "work_id": "sage-shared-slot-demo-01"
+    }
+  ],
+  "target_file": "docs/shared-slot-sage.txt",
+  "target_workspace": "/home/wildo/projects/SAGE"
+}

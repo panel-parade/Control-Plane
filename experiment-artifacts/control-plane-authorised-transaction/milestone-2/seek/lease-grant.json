@@ -1,0 +1,48 @@
+{
+  "budget_calls": 6,
+  "budget_is_control_plane_scheduling_parameter": true,
+  "budget_ms": 1200000,
+  "deadline_formula": "granted_at + 1,200,000 ms",
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:08:46.502055+00:00",
+    "granted_at": "2026-12-04T19:48:46.502055+00:00",
+    "lease_id": "lease-seek-shared-slot-demo-01-1",
+    "outcome": null,
+    "project_id": "seek",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "seek-shared-slot-demo-01"
+  },
+  "made_brief_bundle_id": "fb4347d6a29baa2afb0e663a859975845db9a14a2aed7a83da7bfdf29ce91e8c",
+  "made_brief_canonical_byte_count": 1821,
+  "made_brief_evidence_bundle": [
+    {
+      "line_end": 3,
+      "line_start": 1,
+      "path": "README.md",
+      "why": "TRANSITION attached README.md#L1-L3@sha256:d80a251e6720a103106b7648288454814dd08c125fddbf4fa0138e8e4ff8860d at seq 1"
+    }
+  ],
+  "made_brief_evidence_gap": false,
+  "made_handoff_sent": false,
+  "made_input_byte_count": 2355,
+  "made_input_path": "made-input.json",
+  "made_input_sha256": "192596ad7efb1177620cc3b1d0c2b47cc17f0b81543f83a831f06d4e71ca0ff8",
+  "provider_contacted_by_control_plane": false,
+  "provider_endpoint": "http://127.0.0.1:47831/v1",
+  "provider_id": "strata",
+  "provider_request_timeout_ms": 120000,
+  "sage_not_touched_until_seek_lease_closed": true,
+  "single_slot_candidate_order_before_grant": [
+    {
+      "project_id": "seek",
+      "work_id": "seek-shared-slot-demo-01"
+    }
+  ],
+  "target_file": "docs/shared-slot-seek.txt",
+  "target_workspace": "/home/wildo/projects/SEEK"
+}

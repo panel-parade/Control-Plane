@@ -1,0 +1,34 @@
+{
+  "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+  "consumed_calls": 1,
+  "consumed_usage": 17365,
+  "consumed_usage_unit": "ms",
+  "provider_result": {
+    "authoritative": false,
+    "edits": [
+      {
+        "content": "Milestone 3.5b scoped dispatch verified.\n",
+        "line_end": 0,
+        "line_start": 1,
+        "path": "docs/milestone-3-5b-scope-proof.txt",
+        "why": "The brief done_criterion requires creating only docs/milestone-3-5b-scope-proof.txt with the exact line Milestone 3.5b scoped dispatch verified. and the verification expects a trailing newline."
+      }
+    ],
+    "envelope_id": "lease-seek-milestone-35b-scope-proof-02-1",
+    "error_code": null,
+    "model": "iq3_xxs",
+    "outcome": "generated",
+    "project_id": "seek",
+    "provider_id": "strata",
+    "request_id": "req-seek-seek-milestone-35b-scope-proof-02",
+    "schema_version": "coding_envelope_v1",
+    "summary": "Created docs/milestone-3-5b-scope-proof.txt with the exact required line and trailing newline.",
+    "work_id": "seek-milestone-35b-scope-proof-02"
+  },
+  "usage_source": {
+    "provider_elapsed_ms": 17365,
+    "driver_calls": "one gate.record_call(lease_id, elapsed_ms) after the single provider invocation",
+    "raw_reply_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/work/envelopes/req-seek-seek-milestone-35b-scope-proof-02.json",
+    "raw_stdout_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stdout.txt"
+  }
+}

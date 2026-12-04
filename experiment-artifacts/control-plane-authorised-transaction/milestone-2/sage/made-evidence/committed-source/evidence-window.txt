@@ -1,0 +1,3 @@
+# SAGE source insight workbench
+
+This repository contains the V3 design/ratification documents and a deliberately small local source-to-insight prototype. It is not a production SAGE implementation.

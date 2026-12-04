@@ -5,11 +5,14 @@ and the T7 -> T5 sequence only.
 """
 
 import io
+import json
+from datetime import datetime, timezone
 
 import pytest
 
 from cli.app import EXIT_ACCEPTED, EXIT_ERROR, EXIT_REJECTED, derive_display, main
 from schema.db import connect, initialize
+from services.projects import ProjectRegistry
 from services.register import Register
 from services.state_machine import StateMachine
 
@@ -19,6 +22,7 @@ def db(tmp_path):
     path = tmp_path / "cp.db"
     conn = connect(str(path))
     initialize(conn)
+    ProjectRegistry(conn).register("P", "intent://tests", "/tmp/project-p")
     conn.close()
     return str(path)
 
@@ -87,7 +91,7 @@ def test_rejections_return_reason_codes_and_write_no_audit(db):
         conn.close()
 
 
-def test_t7_decision_then_t5_required_before_complete(db):
+def test_t7_decision_then_t5_required_before_complete(db, tmp_path):
     run(db, "create", "--work-id", "D-1", "--project-id", "P", "--done-criterion", "decide",
         "--item-type", "Decision", "--assigned-to", "lucien", "--actor", "pm")
 
@@ -101,12 +105,26 @@ def test_t7_decision_then_t5_required_before_complete(db):
 
     code, _ = run(db, "transition", "--work-id", "D-1", "--to", "Complete",
                   "--actor", "verifier-1", "--role", "verifier", "--evidence", "criterion met")
-    assert code == EXIT_ACCEPTED
+    assert code == EXIT_REJECTED
+
+    verification_path = tmp_path / "verification.json"
+    verification_path.write_text(json.dumps({
+        "status": "pass",
+        "checked_ts": datetime.now(timezone.utc).isoformat(),
+        "checked_evidence": ["criterion met"],
+        "detail": [],
+    }), encoding="utf-8")
+    code, out = run(
+        db, "transition", "--work-id", "D-1", "--to", "Complete",
+        "--actor", "verifier-1", "--role", "verifier", "--evidence", "criterion met",
+        "--verification-json", str(verification_path))
+    assert code == EXIT_ACCEPTED and "ACCEPTED D-1: -> Complete" in out
 
     conn, reg, _ = register(db)
     try:
         item = reg.get("D-1")
-        assert item.state == "Complete" and item.evidence_refs == ("Decision recorded",)
+        assert item.state == "Complete"
+        assert item.evidence_refs == ("Decision recorded", "criterion met")
         assert [r["event_type"] for r in reg.audit_entries("D-1")] == [
             "CREATE", "TRANSITION", "TRANSITION"]
     finally:

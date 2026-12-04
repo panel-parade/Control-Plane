@@ -1,0 +1,11 @@
+{
+  "completion_status": "blocked",
+  "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-3-1",
+  "project_id": "made-runtime",
+  "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "target_path": "README_runtime.md",
+  "transaction_id": "made-runtime-cp-authorized-doc-path-retry-3",
+  "used_calls": 1,
+  "verification_outcome": false,
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-3"
+}

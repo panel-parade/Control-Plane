@@ -1,0 +1,63 @@
+{
+  "application": null,
+  "apply_blocker": null,
+  "base_url": "http://127.0.0.1:18500/v1",
+  "before_target_sha256": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker"
+  ],
+  "brief_digest": "7265101d0ff182401c55a29bf8a72543012a79e143b562a2ea3cfddb47adecd1",
+  "handback": {
+    "completion_status": "failed",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+    "project_id": "made-runtime",
+    "resulting_digest": "6820e2a878679ae7c19760a26c6751b7df5f2bd8e82007f0878f76b275bca8bb",
+    "target_path": "README_runtime.md",
+    "transaction_id": "made-runtime-cp-authorized-doc-path",
+    "used_calls": 1,
+    "verification_outcome": "not_run",
+    "work_id": "made-runtime-cp-authorized-doc-path"
+  },
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T14:51:55.852881+00:00",
+    "granted_at": "2026-12-04T14:41:55.852881+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-1",
+    "outcome": null,
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path"
+  },
+  "model_id": "qwen3.8-flash-next-iq3_xxs",
+  "provider_elapsed_ms": 2426,
+  "provider_error_code": "provider_unavailable",
+  "provider_id": "strata",
+  "provider_invocation_started_at": "2026-12-04T14:45:39.989441+00:00",
+  "provider_invocations": 1,
+  "provider_outcome": "failed",
+  "provider_summary": "provider call failed; no edits are available",
+  "request_brief_sha256": "7265101d0ff182401c55a29bf8a72543012a79e143b562a2ea3cfddb47adecd1",
+  "request_id": "req-made-runtime-made-runtime-cp-authorized-doc-path",
+  "request_sha256": "318e72c167ea04a655078df5a72ba73e1caf2446a528cc58bfcfe73fcde208a9",
+  "source_bundle_id": "761abaa0a1bc6cab7747f24ab2565c5f8faee677d23494502a9e566a05bcc533",
+  "source_byte_count": 1449,
+  "source_cp_commit": "379bb6c5f314c6706c848154e5b474e4f1177b42",
+  "source_file_bytes": 2105,
+  "source_file_sha256": "04349a0f2427ba88223b6897c09e29a07dbb97a47c3777181e7f7adcdf866f6c",
+  "used_calls": 1,
+  "verification": {
+    "command": "python -c \"from pathlib import Path; text = Path('README_runtime.md').read_text(encoding='utf-8'); assert 'Coding provider evidence paths are resolved relative to the provider workspace root.' in text\"",
+    "expected": "exit code 0",
+    "returncode": null,
+    "stderr": "",
+    "stdout": "",
+    "verified": false
+  }
+}

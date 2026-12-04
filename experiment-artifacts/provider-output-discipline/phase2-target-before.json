@@ -1,0 +1,14 @@
+{
+  "workspace_root": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\MADE-runtime\\panel-parade-refactored-goggles\\tools\\spike\\fixtures\\workspace",
+  "files_present_before_run": [
+    "spike_target.py"
+  ],
+  "widget_report_present": false,
+  "contents": {
+    "spike_target.py": {
+      "sha256": "fad203dc2055fbbe201b6b913e644aa814d51c5c0c8ad9e4baeba0f11e483bd0",
+      "lines": 12,
+      "content": "\"\"\"Spike workspace target.\n\nThe brief's evidence bundle points at this file and the coding provider edits\nit. Nothing here inspects the repository; the worker only reads what the brief\nlists.\n\"\"\"\n\nWIDGET_LABEL = \"panel-parade\"\n\n\ndef label() -> str:\n    return WIDGET_LABEL\n"
+    }
+  }
+}

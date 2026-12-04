@@ -1,0 +1,83 @@
+{
+  "application": {
+    "applied": [
+      {
+        "after_sha256": "ef47fc78fc4a64b2ef5ae5aeb0dd3888a68b31805cb8f6ea3d634f71b7a5217c",
+        "backup_path": "",
+        "before_sha256": "",
+        "changed": true,
+        "path": "docs/shared-slot-sage.txt"
+      }
+    ],
+    "rejected": []
+  },
+  "apply_exception": null,
+  "brief_conversions": [
+    "unwrap-lease-envelope",
+    "parse-canonical-json",
+    "rename-schema-to-schema_version",
+    "encode-evidence_gap-boolean-to-text-marker"
+  ],
+  "brief_digest": "d43aec90826215066248be16a5bd7f91c6da51c0ba432423b88d2480435e949d",
+  "bundle_id": "6206e1f45599bdb70533e60e3e70183ac62590f3342b5d1d1c98ee723043ebe3",
+  "canonical_bytes": 1821,
+  "cp_source_commit": "57d7a2846d2c27d8748a5c8954781905e2fbfea0",
+  "cp_source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-input.json",
+  "cp_wrapper_bytes": 2355,
+  "cp_wrapper_sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14",
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "evidence_bytes": 41553,
+  "evidence_lines": {
+    "end": 3,
+    "start": 1
+  },
+  "evidence_sha256": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+  "handback": {
+    "completion_status": "completed",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "resulting_digest": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+    "target_path": "docs/shared-slot-sage.txt",
+    "transaction_id": "sage-shared-slot-demo-01",
+    "used_calls": 1,
+    "verification_outcome": true,
+    "work_id": "sage-shared-slot-demo-01"
+  },
+  "lease": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:17:08.283793+00:00",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "project_id": "sage",
+    "provider_id": "strata",
+    "used_calls": 0,
+    "work_id": "sage-shared-slot-demo-01"
+  },
+  "model_id": "iq3_xxs",
+  "pre_provider_preflight_note": "One initial local guard compared the locator line window digest to the supplied whole-file digest and stopped before the provider call. The exact supplied whole-file byte count and SHA-256 matched; the check was corrected. No provider invocation occurred during that preflight.",
+  "provider_elapsed_ms": 13844,
+  "provider_error_code": null,
+  "provider_exception": null,
+  "provider_http_status": 200,
+  "provider_invocations": 1,
+  "provider_outcome": "generated",
+  "provider_started_unix": 1796414332.6438243,
+  "provider_summary": "Created docs/shared-slot-sage.txt with the required heading and a short SAGE-side sentence.",
+  "readiness_http_status": 200,
+  "target_absent_before_execution": true,
+  "target_snapshot_encoding": "base64",
+  "target_snapshot_file": "sage-target-content.b64",
+  "target_snapshot_sha256": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+  "timeout_ms": 120000,
+  "verification": {
+    "command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+    "expected": "exit code 0",
+    "returncode": 0,
+    "status": "passed",
+    "stderr": "",
+    "stdout": "",
+    "target_bytes": 109,
+    "target_exists": true,
+    "target_sha256": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800"
+  },
+  "workspace": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SAGE"
+}

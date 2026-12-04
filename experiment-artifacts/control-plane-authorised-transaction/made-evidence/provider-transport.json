@@ -1,0 +1,8 @@
+{
+  "http_attempted": true,
+  "http_status": null,
+  "transport_error": {
+    "detail": "All connection attempts failed",
+    "type": "ConnectError"
+  }
+}

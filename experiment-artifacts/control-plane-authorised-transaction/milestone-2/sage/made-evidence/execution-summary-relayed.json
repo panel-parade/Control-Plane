@@ -1,0 +1,19 @@
+{
+  "completion_status": "completed",
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "lease_id": "lease-sage-shared-slot-demo-01-1",
+  "provider_elapsed_ms": 13844,
+  "provider_elapsed_ms_source": "Coordinator-provided MADE execution detail; source execution-evidence.json/manifest pending",
+  "provider_http_status": 200,
+  "provider_id": "strata",
+  "provider_invocations": 1,
+  "provider_outcome": "generated",
+  "provider_timeout_ms": 120000,
+  "readiness_gets": 1,
+  "readiness_http_status": 200,
+  "target_bytes": 109,
+  "target_path": "docs/shared-slot-sage.txt",
+  "target_sha256": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+  "transaction_id": "sage-shared-slot-demo-01",
+  "verification_outcome": true
+}

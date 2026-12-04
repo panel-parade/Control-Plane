@@ -1,0 +1,3 @@
+# SEEK shared-slot demonstration
+
+This file is the SEEK side of the sequential shared-slot demonstration.

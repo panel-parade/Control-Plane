@@ -1,0 +1,32 @@
+{
+  "lease_usage": {
+    "consumed": true,
+    "lease_id": "lease-seek-observation-duplicate-check-1",
+    "usage": {
+      "model_calls": 0,
+      "wall_clock_ms": 0
+    }
+  },
+  "lease_id": "lease-seek-observation-duplicate-check-1",
+  "brief_bundle_id": "3938676b056114b1978046411ae49e032cdc19d42b2cb918ae267c79f69dfd55",
+  "brief_sha256": "b404a4788ae53f13bbf00746d5f73fc770fcdc52a6531d0c3974e068af9366ca",
+  "provider_execution": "synthetic_no_model_call",
+  "provider_outcome": "no_change",
+  "resumed": true,
+  "slot_competition": {
+    "active_lease_id": "lease-seek-observation-duplicate-check-1",
+    "contender_blocked_while_active": true,
+    "contender_brief_sha256": "bf0605dc79b2513e583e3944d7156a5ce2edaabfa7e8fde5424e6e778f7032a9",
+    "contender_ready_after_release": true,
+    "contender_work_id": "synthetic-third-slot-competition",
+    "projects": [
+      "seek",
+      "synthetic-third"
+    ]
+  },
+  "verification": {
+    "detail": "outcome no_change",
+    "verified": false
+  },
+  "edits_applied": []
+}

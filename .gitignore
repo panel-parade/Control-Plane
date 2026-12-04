@@ -7,3 +7,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Programme SQLite databases (ADR-006 §6); never committed
+state/

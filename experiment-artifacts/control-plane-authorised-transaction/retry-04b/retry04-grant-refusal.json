@@ -1,0 +1,77 @@
+{
+  "evidence_bundle_count": 1,
+  "evidence_gap": false,
+  "expired_retry04_lease": {
+    "budget_calls": 6,
+    "budget_ms": 600000,
+    "deadline": "2026-12-04T17:31:16.619129+00:00",
+    "granted_at": "2026-12-04T17:21:16.619129+00:00",
+    "lease_id": "lease-made-runtime-cp-authorized-doc-path-retry-4-1",
+    "outcome": "expired",
+    "project_id": "made-runtime",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T17:31:22.924340+00:00",
+    "used_calls": 0,
+    "used_ms": 0,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  },
+  "open_exceptions_projection": [
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "LONG_TERM_BLOCK"
+    },
+    {
+      "age_min": 0,
+      "kind": "PROGRESS_GAP"
+    }
+  ],
+  "open_ledger_records": [
+    {
+      "detail": "blocked since 2026-12-04T14:49:31.761736+00:00, threshold 1800s",
+      "detected_ts": "2026-12-04T17:31:22.924340+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-LONG_TERM_BLOCK-1",
+      "type": "LONG_TERM_BLOCK",
+      "work_id": "made-runtime-cp-authorized-doc-path"
+    },
+    {
+      "detail": "blocked since 2026-12-04T16:46:21.739073+00:00, threshold 1800s",
+      "detected_ts": "2026-12-04T17:31:22.924340+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-retry-1-LONG_TERM_BLOCK-1",
+      "type": "LONG_TERM_BLOCK",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1"
+    },
+    {
+      "detail": "blocked since 2026-12-04T16:54:02.361707+00:00, threshold 1800s",
+      "detected_ts": "2026-12-04T17:31:22.924340+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-retry-2-LONG_TERM_BLOCK-1",
+      "type": "LONG_TERM_BLOCK",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2"
+    },
+    {
+      "detail": "no update for 606s, threshold 600s",
+      "detected_ts": "2026-12-04T17:31:22.924340+00:00",
+      "exception_id": "made-runtime-cp-authorized-doc-path-retry-4-PROGRESS_GAP-1",
+      "type": "PROGRESS_GAP",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+    }
+  ],
+  "post_expiry_brief_bundle_id": "2065d676a75c457169616ea77346a96c23283705e44a0df56b663cbee1fdf1df",
+  "post_expiry_brief_byte_count": 1846,
+  "projection_count": 4,
+  "projection_reason": "ProgrammeState.ledger produces one open LONG_TERM_BLOCK per blocked work item; BriefCompiler._open_exceptions emits one {kind, age_min} object per open record and omits work_id, so entries with the same floored age are indistinguishable.",
+  "same_item_grant_attempt": {
+    "attempted_at": "2026-12-04T17:31:22.924340+00:00",
+    "exception_type": "LookupError",
+    "message": "no slot-eligible work",
+    "reason": "ReasoningLeases.candidates excludes all items with any lease history",
+    "result": "rejected"
+  }
+}

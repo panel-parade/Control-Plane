@@ -1,0 +1,17 @@
+{
+  "evidence_refs": [
+    "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+  ],
+  "evidence_source": "Intent Owner-approved provider-workspace-relative locator, grounded in PROVISIONING.md",
+  "registered_evidence_locator": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+  "state": "Active",
+  "transition_result": {
+    "accepted": true,
+    "audit_id": 14,
+    "detail": null,
+    "new_state": "Active",
+    "reason_code": null,
+    "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+  },
+  "work_id": "made-runtime-cp-authorized-doc-path-retry-4"
+}

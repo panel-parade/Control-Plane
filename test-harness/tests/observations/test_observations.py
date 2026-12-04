@@ -7,6 +7,7 @@ import pytest
 
 from schema.db import connect, initialize
 from services.observations import ObservationRegistry
+from services.projects import ProjectRegistry
 from services.register import Register
 
 INTENT_OWNER = "owner"
@@ -16,6 +17,8 @@ INTENT_OWNER = "owner"
 def db():
     conn = connect()
     initialize(conn)
+    projects = ProjectRegistry(conn)
+    projects.register("CONTROL-PLANE", "intent://tests", "/tmp/control-plane")
     yield conn
     conn.close()
 
@@ -92,6 +95,7 @@ def test_governance_kind_requires_intent_owner(env, kind):
 
 def test_governance_kind_rejected_when_project_has_no_intent_owner(db):
     registry = ObservationRegistry(db)
+    ProjectRegistry(db).register("OTHER", "intent://other", "/tmp/other")
     Register(db).create("W-3", "OTHER", "criterion", "mgr", assigned_to="alice", item_type="Execution")
     obs = registry.record("OTHER", "policy", "policy point", "alice", work_id="W-3")
     with pytest.raises(PermissionError):
@@ -117,9 +121,10 @@ def test_for_work_item_returns_open_and_resolved_for_that_item_only(env):
     assert {o.status for o in result} == {"open", "resolved"}
 
 
-def test_query_filters_by_project_kind_and_status_alone_and_combined(env):
+def test_query_filters_by_project_kind_and_status_alone_and_combined(env, db):
     s1 = env.record("CONTROL-PLANE", "spec_gap", "s1", "alice", work_id="W-1")
     env.record("CONTROL-PLANE", "decision", "d1", "alice", work_id="W-1")
+    ProjectRegistry(db).register("OTHER-PROJECT", "intent://other", "/tmp/other")
     env.record("OTHER-PROJECT", "spec_gap", "s2", "alice")
     env.resolve(s1.observation_id, "mgr", "manager")
 

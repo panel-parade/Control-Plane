@@ -1,0 +1,37 @@
+{
+  "replacement_locator": "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+  "replacement_hash_command": "python -c \"import hashlib; from pathlib import Path; p=Path(r'C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\MADE-runtime\\panel-parade-automatic-adventure\\provider_bridge\\cp_brief_translator.py'); b=p.read_bytes(); print(f'bytes={len(b)} sha256={hashlib.sha256(b).hexdigest()}')\"",
+  "replacement_runs": [
+    {
+      "run": 1,
+      "exit_code": 0,
+      "stdout": "bytes=13588 sha256=da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3"
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "stdout": "bytes=13588 sha256=da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3"
+    }
+  ],
+  "old_hash_origin": {
+    "expected_sha256": "6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+    "commit": "cc0814c4be187fb7ca401f387419909d8472b8b7",
+    "path": "runtime/coding_provider_v1.py",
+    "old_line_range": "L100-L109",
+    "git_blob_bytes": 21515,
+    "git_blob_sha256": "295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56",
+    "windows_checkout_bytes": 22069,
+    "windows_checkout_sha256": "6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+    "line_endings": "CRLF; core.autocrlf=true",
+    "historical_hash_command": "python -c \"import hashlib,subprocess; repo=r'C:\\Users\\wildo\\.copilot\\repos\\MADE-runtime'; b=subprocess.check_output(['git','-C',repo,'show','cc0814c4be187fb7ca401f387419909d8472b8b7:runtime/coding_provider_v1.py']); w=b.replace(b'\\r\\n',b'\\n').replace(b'\\n',b'\\r\\n'); print(f'git_blob_bytes={len(b)} git_blob_sha256={hashlib.sha256(b).hexdigest()} windows_worktree_bytes={len(w)} windows_worktree_sha256={hashlib.sha256(w).hexdigest()}')\"",
+    "historical_hash_command_output": "git_blob_bytes=21515 git_blob_sha256=295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56 windows_worktree_bytes=22069 windows_worktree_sha256=6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+    "later_revision": {
+      "commit": "29e6ac0621a615752ebe74c111adf23bb693328d",
+      "git_blob_sha256": "dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313",
+      "windows_checkout_sha256": "efb955a6348f345f78a9fb25016598d992f7199fbbd5f613a471a77e6c032077",
+      "matches_expected": false
+    },
+    "move_commit": "83fdee7af121ea7ee458ddc6baf15027d32e6c30",
+    "move_status": "R099 runtime/coding_provider_v1.py -> provider_bridge/coding_provider.py"
+  }
+}

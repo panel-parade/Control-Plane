@@ -1,0 +1,4 @@
+Evidence-path convention: every ``evidence_bundle`` path in a brief is
+provider-workspace-relative - relative to the workspace the coding provider
+edits, never relative to the Control Plane repository. A path that resolves
+outside that workspace is rejected by ``CpBriefV1``.

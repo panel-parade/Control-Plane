@@ -1,0 +1,81 @@
+{
+  "database": "state/control-plane-authorised-transaction.db",
+  "read_mode": "sqlite URI mode=ro",
+  "database_bytes": 172032,
+  "database_sha256": "625788f9c4b514dbf7114c26fcb367fc100cca553716e48caa87d73136eed693",
+  "matches_retry5_after_writeback_snapshot": true,
+  "project_id": "made-runtime",
+  "items": [
+    {
+      "work_id": "made-runtime-cp-authorized-doc-path",
+      "state": "Blocked",
+      "evidence_refs": []
+    },
+    {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-1",
+      "state": "Blocked",
+      "evidence_refs": []
+    },
+    {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-2",
+      "state": "Blocked",
+      "evidence_refs": []
+    },
+    {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-3",
+      "state": "Blocked",
+      "evidence_refs": []
+    },
+    {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-4",
+      "state": "Active",
+      "evidence_refs": [
+        {
+          "seq": 1,
+          "audit_id": 14,
+          "evidence_id": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+        }
+      ]
+    },
+    {
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-5",
+      "state": "Blocked",
+      "evidence_refs": [
+        {
+          "seq": 1,
+          "audit_id": 16,
+          "evidence_id": "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+        }
+      ]
+    }
+  ],
+  "assigned_made_runtime_items": [],
+  "distinct_evidence_values": [
+    "runtime/coding_provider_v1.py#L100-L109@sha256:6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1"
+  ],
+  "source_chain": [
+    {
+      "artifact": "PROVISIONING.md",
+      "role": "Initial locator declaration; now marked historical and superseded"
+    },
+    {
+      "artifact": "retry-04/t1-evidence.json",
+      "role": "Literal locator supplied to T1; source says grounded in PROVISIONING.md",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-4",
+      "audit_id": 14
+    },
+    {
+      "artifact": "retry-04b/retry5-t1-evidence.json",
+      "role": "Same literal locator supplied to T1; source says grounded in PROVISIONING.md",
+      "work_id": "made-runtime-cp-authorized-doc-path-retry-5",
+      "audit_id": 16
+    }
+  ],
+  "correction_status": {
+    "replacement_locator_computed": true,
+    "replacement_locator_persisted_to_live_register": false,
+    "reason": "No Assigned made-runtime item remains for T1. Retry-04 is Active, retry-5 is Blocked, and retry-6 registration is not authorized. T4 would falsely claim completion.",
+    "database_mutated": false,
+    "retry6_registered_or_granted": false
+  }
+}

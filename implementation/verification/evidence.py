@@ -48,6 +48,7 @@ class VerificationResult:
     status: VerificationStatus
     checked_ts: datetime | None
     detail: tuple[CheckFailure, ...] = field(default_factory=tuple)
+    checked_evidence: tuple[str, ...] = field(default_factory=tuple)
 
     @property
     def passed(self) -> bool:
