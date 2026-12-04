@@ -1,0 +1,13 @@
+Control Plane Milestone 3.5 validation
+
+Command:
+python -m pytest -q test-harness\tests
+
+Result: 949 passed in 28.15s (exit code 0).
+
+Command:
+git diff --check
+
+Result: no whitespace errors before the implementation commit.
+
+Provider / MADE: no provider contact; no MADE dispatch.
