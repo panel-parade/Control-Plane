@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "evidence-report.md",
-      "byte_size": 1420,
-      "sha256": "d56929b1cc20d116294f38634aa6c35acabef518acdc4ce0f2dacb5083420417"
+      "byte_size": 2816,
+      "sha256": "78d2b3f92c2f39d16f61f27e3da5bf1d5fc2d2e39fdd6947d2129d5b5ea21f7e"
     },
     {
       "path": "project-registration.json",
@@ -23,8 +23,8 @@
     },
     {
       "path": "sage/audit-chains.json",
-      "byte_size": 1863,
-      "sha256": "d3c9ae95ad058d55710377e74990ecd84bfb28b251330ab86b7c35817eaf2b73"
+      "byte_size": 2417,
+      "sha256": "af856a6973e78e2a6e7c8e919cd6cb45d7640dd14e2477b4efbb4444c786f812"
     },
     {
       "path": "sage/cp-brief.json",
@@ -57,6 +57,86 @@
       "sha256": "ae9cc703820239fe2c74494708be2387d66cbcfcb334eafc25025cc41d682ff7"
     },
     {
+      "path": "sage/made-evidence/committed-source/evidence-window.txt",
+      "byte_size": 199,
+      "sha256": "6ed69d44d6dbe91aa62be75b56b280b5489468040f2f143490a4a4787f7a9a50"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/execution-evidence.json",
+      "byte_size": 3426,
+      "sha256": "4108a2d7f8f814affa9a3c8fe64b7d858b9d5956133152f22a630b8d3e4622df"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/made-handback.json",
+      "byte_size": 365,
+      "sha256": "9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/made-input.json",
+      "byte_size": 2355,
+      "sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/manifest.json",
+      "byte_size": 3427,
+      "sha256": "8fda7e9f529cd31f616f4f9a59d2290f4685b2fc510c926238d1a08627516288"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/provider-envelope.json",
+      "byte_size": 956,
+      "sha256": "67c128273e927b4b8be842b6528d881f01bd7803c67064b659985c9b300fe66f"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/provider-request.json",
+      "byte_size": 2273,
+      "sha256": "09c2a72f754d71fe1865c32cead527996e01bad5eb41cadd34c852df3e3a25e5"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/provider-wire-metadata.json",
+      "byte_size": 652,
+      "sha256": "e8ca8c55b531a1e9b40eb1046d07d9464fe8df083380c665fd328be96d03d4c2"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/provider-wire-response.raw",
+      "byte_size": 7151,
+      "sha256": "f21bcacbce2ae89ea6f7d347b0be7eb6cfa16e3a81eb71d7b55184521c0e4737"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/readiness-response.raw",
+      "byte_size": 360,
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/readiness.json",
+      "byte_size": 226,
+      "sha256": "ebc40ca1e3d6388336724b16f4331f92a09f0b2d820e9ab96a64074f939dd040"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/sage-target-content.b64",
+      "byte_size": 148,
+      "sha256": "fdad7d53590c3169606d0c773dd1a4214b7b9ee843e91367218969c81b48e737"
+    },
+    {
+      "path": "sage/made-evidence/committed-source/verification.json",
+      "byte_size": 428,
+      "sha256": "664db10791afdafa525ca31fd1de3a083c2248af4b97af3989718e0a7c0f0293"
+    },
+    {
+      "path": "sage/made-evidence/execution-summary-relayed.json",
+      "byte_size": 737,
+      "sha256": "26702d2a11f3271ae5dd1cff37414d050629968ef8cb5d4a3d99bb1b0b9d4944"
+    },
+    {
+      "path": "sage/made-evidence/handback-relayed.json",
+      "byte_size": 365,
+      "sha256": "9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f"
+    },
+    {
+      "path": "sage/made-evidence-copy-verification.json",
+      "byte_size": 6133,
+      "sha256": "d11cbacbe4482e384ca10a3cfa6369888daf98a4c3251036e9252ac98e203e72"
+    },
+    {
       "path": "sage/made-input.json",
       "byte_size": 2355,
       "sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14"
@@ -77,6 +157,11 @@
       "sha256": "ef67218d0db6ab52340c5b236337de752d38de4e7c1ab40e3d88d474d22e81d6"
     },
     {
+      "path": "sage/registry-after-writeback.db",
+      "byte_size": 172032,
+      "sha256": "a5e844e7b2d2d9278c3dc2fdc71ed82dc9c73ba86b897143e639241f82816deb"
+    },
+    {
       "path": "sage/registry-before-grant.db",
       "byte_size": 172032,
       "sha256": "ef67218d0db6ab52340c5b236337de752d38de4e7c1ab40e3d88d474d22e81d6"
@@ -87,9 +172,29 @@
       "sha256": "197cd4f6ab81f2f0b56a6246f298e83046ce073d9e06a96990536510a532bbb1"
     },
     {
+      "path": "sage/registry-before-writeback.db",
+      "byte_size": 172032,
+      "sha256": "0e14ff429e9cea3473aaf8e39d2c6f798106b27431e99918da738a170138f9b6"
+    },
+    {
+      "path": "sage/retry-result.md",
+      "byte_size": 1389,
+      "sha256": "9125920204720d81ea873cd2396bbfe1570b9720821d9fe2967f988933262cbf"
+    },
+    {
       "path": "sage/transaction-record.json",
-      "byte_size": 6465,
-      "sha256": "eb1a61e4a5853c1eca658e5b88e7cb88a9bd551079b4dfeb3124f0d805072930"
+      "byte_size": 16407,
+      "sha256": "eafe2f807b1c49cf6d529c03c03f3d42afef476a3a501d4519af7a2688af88d9"
+    },
+    {
+      "path": "sage/verification-result.json",
+      "byte_size": 1845,
+      "sha256": "54f89406e3cd5ddeef848d636ad32444a07481ed0d0100cb0876661179c8b08e"
+    },
+    {
+      "path": "sage/writeback-result.json",
+      "byte_size": 7326,
+      "sha256": "9bcd027feadb5b8b1e75a69d2e71e9fffb26e36acc34b83a850ae6eb14e76d6f"
     },
     {
       "path": "seek/cp-brief.json",
@@ -245,6 +350,11 @@
       "path": "seek/writeback-result.json",
       "byte_size": 6567,
       "sha256": "88059cf07868f9982c2747f588a5f895aed2578e66f61836c17ab0343f99a670"
+    },
+    {
+      "path": "sequence-summary.json",
+      "byte_size": 2684,
+      "sha256": "1f2cc9ca66b9b4099190207f5c8e56d07f115c243f0f70b09e3d105ee2d9bcb6"
     }
   ]
 }

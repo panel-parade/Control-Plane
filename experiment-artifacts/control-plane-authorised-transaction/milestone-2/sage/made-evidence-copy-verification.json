@@ -1,0 +1,116 @@
+{
+  "all_source_entries_verified": true,
+  "copied_entries": [
+    {
+      "byte_size": 199,
+      "copied_path": "made-evidence/committed-source/evidence-window.txt",
+      "git_blob_oid": "7867a86f8802cc6ff3ced892d22a125c69623ffa",
+      "sha256": "6ed69d44d6dbe91aa62be75b56b280b5489468040f2f143490a4a4787f7a9a50",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/evidence-window.txt",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 3426,
+      "copied_path": "made-evidence/committed-source/execution-evidence.json",
+      "git_blob_oid": "0bde1ef7efece57a588be09446d957c6f4f51657",
+      "sha256": "4108a2d7f8f814affa9a3c8fe64b7d858b9d5956133152f22a630b8d3e4622df",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/execution-evidence.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 365,
+      "copied_path": "made-evidence/committed-source/made-handback.json",
+      "git_blob_oid": "20bf83e3ae0bf29c4adbaa834334719c8e94079f",
+      "sha256": "9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-handback.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2355,
+      "copied_path": "made-evidence/committed-source/made-input.json",
+      "git_blob_oid": "ed394296f6ef3450c967f4de2385868e3de59054",
+      "sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-input.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 956,
+      "copied_path": "made-evidence/committed-source/provider-envelope.json",
+      "git_blob_oid": "73adcff1a689ba4ca993ab9e42c2872af683a9a3",
+      "sha256": "67c128273e927b4b8be842b6528d881f01bd7803c67064b659985c9b300fe66f",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/provider-envelope.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 2273,
+      "copied_path": "made-evidence/committed-source/provider-request.json",
+      "git_blob_oid": "52f1be862326f6284a9f3f966e9eca5967486989",
+      "sha256": "09c2a72f754d71fe1865c32cead527996e01bad5eb41cadd34c852df3e3a25e5",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/provider-request.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 652,
+      "copied_path": "made-evidence/committed-source/provider-wire-metadata.json",
+      "git_blob_oid": "cd88084beb5aca0e38c2b6baac6e2281c7999269",
+      "sha256": "e8ca8c55b531a1e9b40eb1046d07d9464fe8df083380c665fd328be96d03d4c2",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/provider-wire-metadata.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 7151,
+      "copied_path": "made-evidence/committed-source/provider-wire-response.raw",
+      "git_blob_oid": "3c5c1854060687a1a5a20dd9a1280e9ab8863abe",
+      "sha256": "f21bcacbce2ae89ea6f7d347b0be7eb6cfa16e3a81eb71d7b55184521c0e4737",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/provider-wire-response.raw",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 360,
+      "copied_path": "made-evidence/committed-source/readiness-response.raw",
+      "git_blob_oid": "0cd23b4bd521b450c1e6f265b6be94a58c6a9c63",
+      "sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/readiness-response.raw",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 226,
+      "copied_path": "made-evidence/committed-source/readiness.json",
+      "git_blob_oid": "3a0660a221f071f4c8cb88df7b48f24a62a0caae",
+      "sha256": "ebc40ca1e3d6388336724b16f4331f92a09f0b2d820e9ab96a64074f939dd040",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/readiness.json",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 148,
+      "copied_path": "made-evidence/committed-source/sage-target-content.b64",
+      "git_blob_oid": "6eb44f78772f3ebf7ecb3e247608362f18ee3c10",
+      "sha256": "fdad7d53590c3169606d0c773dd1a4214b7b9ee843e91367218969c81b48e737",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/sage-target-content.b64",
+      "verified_against_committed_blob": true
+    },
+    {
+      "byte_size": 428,
+      "copied_path": "made-evidence/committed-source/verification.json",
+      "git_blob_oid": "6540cb77ccde9e7684862048c5f82f403f4182f2",
+      "sha256": "664db10791afdafa525ca31fd1de3a083c2248af4b97af3989718e0a7c0f0293",
+      "source_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/verification.json",
+      "verified_against_committed_blob": true
+    }
+  ],
+  "cp_made_input_bytes_exactly_match": true,
+  "cp_made_input_sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14",
+  "provider_elapsed_ms": 13844,
+  "provider_invocations": 1,
+  "source_branch": "panel-parade-authorized-provider-transaction",
+  "source_execution_commit": "e5b47ac731c09adf27ec2ba652ab9c417dfcc8b1",
+  "source_manifest_commit": "dba93937b86d9aceb0c0d5c7786777f2dae756d1",
+  "source_manifest_entries_verified": 12,
+  "source_manifest_entry_count": 12,
+  "source_manifest_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/manifest.json",
+  "source_manifest_sha256": "8fda7e9f529cd31f616f4f9a59d2290f4685b2fc510c926238d1a08627516288",
+  "source_repository": "panel-parade/MADE-runtime",
+  "target_bytes": 109,
+  "target_sha256": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+  "verification_returncode": 0
+}

@@ -1,6 +1,110 @@
 {
+  "active_lease_after": null,
   "audit_chains_are_distinct": true,
+  "audit_entries": [
+    {
+      "actor": "control-plane",
+      "audit_id": 26,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T19:56:33.258693+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 27,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T19:56:33.258693+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 28,
+      "event_type": "TRANSITION",
+      "new_state": "Claimed Complete",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T20:00:32.605668+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "actor": "control-plane-verifier",
+      "audit_id": 29,
+      "event_type": "TRANSITION",
+      "new_state": "Complete",
+      "old_state": "Claimed Complete",
+      "timestamp": "2026-12-04T20:00:32.609669+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    }
+  ],
   "budget_is_control_plane_scheduling_parameter": true,
+  "classification": "SAGE completed: distinct CP project and evidence-backed brief, sequential single-slot grant, MADE execution in SAGE workspace, target verified, CP usage write-back, state transition to Complete, and explicit lease closure.",
+  "completion_status": "completed",
+  "cp_usage_accrual": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:17:08.283793+00:00",
+    "granted_at": "2026-12-04T19:57:08.283793+00:00",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "outcome": null,
+    "project_id": "sage",
+    "provider_id": "strata",
+    "released_at": null,
+    "used_calls": 1,
+    "used_ms": 13844,
+    "work_id": "sage-shared-slot-demo-01"
+  },
+  "cp_verification_rerun_command": "python3 -c from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')",
+  "cp_verification_rerun_returncode": 0,
+  "evidence_refs_final": [
+    {
+      "audit_id": 27,
+      "evidence_id": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+      "project_id": "sage",
+      "seq": 1,
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 28,
+      "evidence_id": "docs/shared-slot-sage.txt@sha256:9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+      "project_id": "sage",
+      "seq": 2,
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 28,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/handback-relayed.json@sha256:9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f",
+      "project_id": "sage",
+      "seq": 3,
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 28,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/execution-summary-relayed.json@sha256:fcb8f5976b02337207fc800c93acc9eac7c1a5d64404473112013a64a57d0e93",
+      "project_id": "sage",
+      "seq": 4,
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "audit_id": 28,
+      "evidence_id": "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/verification-result.json@sha256:acb5f8aba499929df1764fbf956eb958f9c7365413cce0a47b91da922fc2e665",
+      "project_id": "sage",
+      "seq": 5,
+      "work_id": "sage-shared-slot-demo-01"
+    }
+  ],
+  "handback": {
+    "completion_status": "completed",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "resulting_digest": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+    "target_path": "docs/shared-slot-sage.txt",
+    "transaction_id": "sage-shared-slot-demo-01",
+    "used_calls": 1,
+    "verification_outcome": true,
+    "work_id": "sage-shared-slot-demo-01"
+  },
   "intent_ref": "/home/wildo/projects/SAGE",
   "lease": {
     "budget_calls": 6,
@@ -16,6 +120,20 @@
     "used_ms": 0,
     "work_id": "sage-shared-slot-demo-01"
   },
+  "lease_final": {
+    "budget_calls": 6,
+    "budget_ms": 1200000,
+    "deadline": "2026-12-04T20:17:08.283793+00:00",
+    "granted_at": "2026-12-04T19:57:08.283793+00:00",
+    "lease_id": "lease-sage-shared-slot-demo-01-1",
+    "outcome": "completed",
+    "project_id": "sage",
+    "provider_id": "strata",
+    "released_at": "2026-12-04T20:00:32.611668+00:00",
+    "used_calls": 1,
+    "used_ms": 13844,
+    "work_id": "sage-shared-slot-demo-01"
+  },
   "lease_granted": false,
   "made_brief_bundle_id": "6206e1f45599bdb70533e60e3e70183ac62590f3342b5d1d1c98ee723043ebe3",
   "made_brief_canonical_byte_count": 1821,
@@ -28,10 +146,20 @@
     }
   ],
   "made_brief_evidence_gap": false,
+  "made_evidence_commit_pending": false,
+  "made_execution_bundle_commit": "e5b47ac731c09adf27ec2ba652ab9c417dfcc8b1",
   "made_handoff_sent": false,
+  "made_handoff_sent_by_control_plane": false,
+  "made_manifest_commit": "dba93937b86d9aceb0c0d5c7786777f2dae756d1",
+  "made_manifest_entries_verified": 12,
+  "made_manifest_path": "milestone-2/sage/made-evidence/committed-source/manifest.json",
+  "made_manifest_sha256": "8fda7e9f529cd31f616f4f9a59d2290f4685b2fc510c926238d1a08627516288",
+  "made_reported_verification_command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+  "made_worktree_clean": true,
   "payload_byte_count": 2355,
   "payload_path": "made-input.json",
   "payload_sha256": "e49f14db8b346d900cd839f63b39dc6983cdd983cd4c8d500fbf813d4e2c1b14",
+  "pre_provider_preflight_note": "One initial local guard compared the locator line window digest to the supplied whole-file digest and stopped before the provider call. The exact supplied whole-file byte count and SHA-256 matched; the check was corrected. No provider invocation occurred during that preflight.",
   "pregrant_checks": {
     "brief_has_nonempty_bundle_and_no_gap": {
       "bundle_id": "08143b6107201063246b1f41c00e2ba47030b3590e4eed6da58aa61db8fc2110",
@@ -94,14 +222,25 @@
       "work_id": "sage-shared-slot-demo-01"
     }
   },
+  "project_budget_after": {
+    "reasoning_budget_calls": 1,
+    "reasoning_budget_ms": 13844
+  },
   "project_id": "sage",
   "provider_contacted_by_control_plane": false,
+  "provider_elapsed_ms": 13844,
+  "provider_elapsed_ms_source": "Verified against MADE execution-evidence.json and source manifest in commits e5b47ac731c09adf27ec2ba652ab9c417dfcc8b1 and dba93937b86d9aceb0c0d5c7786777f2dae756d1",
   "provider_endpoint": "http://127.0.0.1:47831/v1",
+  "provider_http_status": 200,
   "provider_id": "strata",
+  "provider_invocations": 1,
+  "provider_outcome": "generated",
+  "provider_readiness_http_status": 200,
   "provider_request_timeout_ms": 120000,
   "provider_timeout_ms": 120000,
   "registered_locator": "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
   "repo_path": "/home/wildo/projects/SAGE",
+  "resulting_digest": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
   "sage_audit_chain": [
     {
       "actor": "control-plane",
@@ -122,6 +261,7 @@
       "work_id": "sage-shared-slot-demo-01"
     }
   ],
+  "sage_target_still_untracked": true,
   "seek_audit_chain": [
     {
       "actor": "control-plane",
@@ -161,19 +301,73 @@
     }
   ],
   "seek_closed_before_sage": true,
+  "seek_git_head_after_provider": "f236a3c615717683a84f292dbae1264541265b7d",
+  "seek_git_status_after_provider": "?? docs/shared-slot-seek.txt",
   "seek_lease_closed_before_grant": true,
+  "seek_target_still_untracked": true,
   "source_repository_branch": "main",
   "source_repository_head": "567b9d1a737c9db14fe18bf622211d9e91f2ec75",
   "source_sha256_computation_1": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
   "source_sha256_computation_2": "5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
   "source_workspace": "/home/wildo/projects/SAGE",
+  "state_transitions": {
+    "T4": {
+      "accepted": true,
+      "audit_id": 28,
+      "detail": null,
+      "new_state": "Claimed Complete",
+      "reason_code": null,
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    "T4_evidence_refs": [
+      "docs/shared-slot-sage.txt@sha256:9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/handback-relayed.json@sha256:9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/execution-summary-relayed.json@sha256:fcb8f5976b02337207fc800c93acc9eac7c1a5d64404473112013a64a57d0e93",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/verification-result.json@sha256:acb5f8aba499929df1764fbf956eb958f9c7365413cce0a47b91da922fc2e665"
+    ],
+    "T5": {
+      "accepted": true,
+      "audit_id": 29,
+      "detail": null,
+      "new_state": "Complete",
+      "reason_code": null,
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    "T5_evidence_argument": "MADE completed with verification_outcome true; its exact verification command passed; CP rerun via python3 exited 0: python3 -c from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8'); target docs/shared-slot-sage.txt@sha256:9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800; handback experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/handback-relayed.json@sha256:9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f"
+  },
   "t1_transition": {
     "accepted": true,
     "audit_id": 27,
     "new_state": "Active"
   },
+  "target_bytes": 109,
   "target_file": "docs/shared-slot-sage.txt",
+  "target_git_head_after_provider": "567b9d1a737c9db14fe18bf622211d9e91f2ec75",
+  "target_git_status_after_provider": "?? docs/shared-slot-sage.txt",
   "target_path": "docs/shared-slot-sage.txt",
   "target_workspace": "/home/wildo/projects/SAGE",
-  "work_id": "sage-shared-slot-demo-01"
+  "verification_outcome": true,
+  "work_id": "sage-shared-slot-demo-01",
+  "work_item_final": {
+    "assigned_to": "made-coding-provider",
+    "block_reason": null,
+    "created_ts": "2026-12-04T19:56:33.258693+00:00",
+    "done_criterion": "Create only `docs/shared-slot-sage.txt` as the local SAGE Milestone 2 demonstration artefact. Include the heading `# SAGE shared-slot demonstration` and a short sentence identifying this as the SAGE side of the sequential shared-slot demonstration; do not modify any other file. | verify: python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\" | expect: exit code 0",
+    "estimated_cost_ms": 1200000,
+    "evidence_refs": [
+      "README.md#L1-L3@sha256:5b0f89ac3a218016a8075873310bb6bb2e4e87a90d820d690a5b64db655c85c5",
+      "docs/shared-slot-sage.txt@sha256:9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/handback-relayed.json@sha256:9bb9ae0b1dd601c3b6d0e573d6b9062b7cf90a6f89f4abf696e85ea6de4fef1f",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/made-evidence/execution-summary-relayed.json@sha256:fcb8f5976b02337207fc800c93acc9eac7c1a5d64404473112013a64a57d0e93",
+      "experiment-artifacts/control-plane-authorised-transaction/milestone-2/sage/verification-result.json@sha256:acb5f8aba499929df1764fbf956eb958f9c7365413cce0a47b91da922fc2e665"
+    ],
+    "item_type": "Execution",
+    "last_update_ts": "2026-12-04T20:00:32.609669+00:00",
+    "project_id": "sage",
+    "reasoning_class": "large",
+    "required": true,
+    "state": "Complete",
+    "work_id": "sage-shared-slot-demo-01",
+    "work_type": "document"
+  }
 }

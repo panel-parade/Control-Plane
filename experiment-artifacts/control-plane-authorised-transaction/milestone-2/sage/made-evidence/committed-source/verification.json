@@ -1,0 +1,11 @@
+{
+  "command": "python -c \"from pathlib import Path; p=Path('docs/shared-slot-sage.txt'); assert p.is_file(); assert '# SAGE shared-slot demonstration' in p.read_text(encoding='utf-8')\"",
+  "expected": "exit code 0",
+  "returncode": 0,
+  "status": "passed",
+  "stderr": "",
+  "stdout": "",
+  "target_bytes": 109,
+  "target_exists": true,
+  "target_sha256": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800"
+}

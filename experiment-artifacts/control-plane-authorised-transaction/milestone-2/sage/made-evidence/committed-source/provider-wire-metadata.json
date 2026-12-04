@@ -1,0 +1,18 @@
+{
+  "body_sha256": "f21bcacbce2ae89ea6f7d347b0be7eb6cfa16e3a81eb71d7b55184521c0e4737",
+  "headers": {
+    "access-control-allow-headers": "content-type, authorization, x-api-key, x-strata-client",
+    "access-control-allow-methods": "GET, POST, PATCH, DELETE, OPTIONS",
+    "access-control-allow-origin": "*",
+    "cache-control": "no-cache",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "date": "Fri, 04 Dec 2026 19:59:06 GMT",
+    "keep-alive": "timeout=5",
+    "transfer-encoding": "chunked",
+    "x-accel-buffering": "no",
+    "x-strata-request-id": "req_17120902"
+  },
+  "http_status": 200,
+  "timeout_ms": 120000
+}

@@ -1,0 +1,8 @@
+{
+  "endpoint": "http://127.0.0.1:47831/v1",
+  "http_status": 200,
+  "model_id": "iq3_xxs",
+  "model_status": "loaded",
+  "path": "/models",
+  "raw_sha256": "349b2f89cb132643e3f9aed64accb7c76fa5442aed98420ff2bfc23aafc7a855"
+}

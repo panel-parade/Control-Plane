@@ -1,7 +1,7 @@
 {
   "distinct_work_ids": [
-    "sage-shared-slot-demo-01",
-    "seek-shared-slot-demo-01"
+    "seek-shared-slot-demo-01",
+    "sage-shared-slot-demo-01"
   ],
   "sage_audit_chain": [
     {
@@ -20,6 +20,24 @@
       "new_state": "Active",
       "old_state": "Assigned",
       "timestamp": "2026-12-04T19:56:33.258693+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "actor": "made-coding-provider",
+      "audit_id": 28,
+      "event_type": "TRANSITION",
+      "new_state": "Claimed Complete",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T20:00:32.605668+00:00",
+      "work_id": "sage-shared-slot-demo-01"
+    },
+    {
+      "actor": "control-plane-verifier",
+      "audit_id": 29,
+      "event_type": "TRANSITION",
+      "new_state": "Complete",
+      "old_state": "Claimed Complete",
+      "timestamp": "2026-12-04T20:00:32.609669+00:00",
       "work_id": "sage-shared-slot-demo-01"
     }
   ],

@@ -1,0 +1,10 @@
+{
+  "completion_status": "completed",
+  "lease_id": "lease-sage-shared-slot-demo-01-1",
+  "resulting_digest": "9dfb4469096dab9bb224cb2fc18e6ba4f75e76c8ea928c29ad150015909dc800",
+  "target_path": "docs/shared-slot-sage.txt",
+  "transaction_id": "sage-shared-slot-demo-01",
+  "used_calls": 1,
+  "verification_outcome": true,
+  "work_id": "sage-shared-slot-demo-01"
+}

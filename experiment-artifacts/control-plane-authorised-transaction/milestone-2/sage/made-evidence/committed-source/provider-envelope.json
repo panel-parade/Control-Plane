@@ -1,0 +1,22 @@
+{
+  "authoritative": false,
+  "edits": [
+    {
+      "content": "# SAGE shared-slot demonstration\n\nThis file is the SAGE side of the sequential shared-slot demonstration.\n",
+      "line_end": 0,
+      "line_start": 1,
+      "path": "docs/shared-slot-sage.txt",
+      "why": "The brief's done criterion requires creating only docs/shared-slot-sage.txt with the heading '# SAGE shared-slot demonstration' and a short sentence identifying it as the SAGE side; README.md#L1-L3 is the attached evidence context for the transition."
+    }
+  ],
+  "envelope_id": "env-sage-shared-slot-demo-01",
+  "error_code": null,
+  "model": "iq3_xxs",
+  "outcome": "generated",
+  "project_id": "sage",
+  "provider_id": "strata",
+  "request_id": "req-sage-sage-shared-slot-demo-01",
+  "schema_version": "coding_envelope_v1",
+  "summary": "Created docs/shared-slot-sage.txt with the required heading and a short SAGE-side sentence.",
+  "work_id": "sage-shared-slot-demo-01"
+}
