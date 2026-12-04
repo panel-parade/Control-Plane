@@ -1,8 +1,8 @@
 {
   "entries": [
     {
-      "git_blob_bytes": 9870,
-      "git_blob_sha256": "9b63d82dac4529090370d1860a60ac7639685458ed5b268597b0d73806fa7b29",
+      "git_blob_bytes": 10520,
+      "git_blob_sha256": "193596e164ed62ee5de9e5b29459120c20962f8781347582cf8aeb73d4a68ada",
       "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/closure-evidence.md"
     },
     {
@@ -14,6 +14,11 @@
       "git_blob_bytes": 1181,
       "git_blob_sha256": "e12f2beb9c987c387c2db202f7561c0aea55d8ec74ec4d4df16424f19ff5383c",
       "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/dispatch.json"
+    },
+    {
+      "git_blob_bytes": 984,
+      "git_blob_sha256": "d155befc5b824d1e0f5068f372cdc0907d9865cc2fcd0018b654de36a7ae42d3",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/handoff-validation.json"
     },
     {
       "git_blob_bytes": 1139,
@@ -102,5 +107,5 @@
     }
   ],
   "manifest_version": 1,
-  "source_commit": "5e5db2d5af464fbc554a057f83056ae129409987"
+  "source_commit": "e3e9fda6b4b693ad816a04af50190f78ee1c4a9f"
 }
