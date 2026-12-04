@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "git_blob_bytes": 6185,
+      "git_blob_sha256": "575b9a9b7f3054853d9006ccb593c0bab63d39c584beac8405d7be746b6d41b0",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/closure-evidence.md"
+    },
+    {
+      "git_blob_bytes": 1613,
+      "git_blob_sha256": "9cbf77c56b6baca36d14c30c7265850f2556d9a0814aa67960402251b4645897",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/made-input.json"
+    },
+    {
+      "git_blob_bytes": 1408,
+      "git_blob_sha256": "f1a26a9a88002a62a8de7473862dc5cdbf19920b7dba5aebb6193792707c75ef",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/rejected-attempts.json"
+    },
+    {
+      "git_blob_bytes": 935,
+      "git_blob_sha256": "97ac0dba2dc1e43b92121ace48069dc891010cf040bd1c68c26d9ea150c46112",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/scope-evidence.json"
+    },
+    {
+      "git_blob_bytes": 281,
+      "git_blob_sha256": "acb3a52fdf4c35eaebfea9ed1152b82ae25da3988d996322bde923dcb8aef494",
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/test-results.txt"
+    }
+  ],
+  "manifest_version": 1,
+  "source_commit": "e7af7d1e32d39e26e687d6bd5bc46b02bb317a25"
+}
