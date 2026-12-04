@@ -1,0 +1,15 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "lease-authority-convergence.md",
+      "byte_size": 19247,
+      "sha256": "d1404509751a60de5766984c8c84961fa14219f992421843f004a5c4e82e8ca5"
+    },
+    {
+      "path": "ordering-consistency.md",
+      "byte_size": 14872,
+      "sha256": "12370ed4906a982590d3577e049ee30a67859ca740bb98994911fe6775cc0958"
+    }
+  ]
+}
