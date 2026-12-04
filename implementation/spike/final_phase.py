@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import ntpath
+import os
 import posixpath
 import re
 import subprocess
@@ -13,26 +14,36 @@ import sys
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
+from pathlib import PurePosixPath
 from typing import Optional
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from briefs.compiler import BriefCompiler  # noqa: E402
-from metrics import run_a  # noqa: E402
 from schema.db import open_programme_db  # noqa: E402
-from services.leases import Lease, LeaseConflict, ReasoningLeases  # noqa: E402
+from services.leases import Lease, ReasoningLeases  # noqa: E402
 from services.programme import ProgrammeState  # noqa: E402
 from services.projects import ProjectRegistry  # noqa: E402
 from services.register import Register  # noqa: E402
-from spike.load_seed import build  # noqa: E402
+from services.state_machine import Actor, StateMachine  # noqa: E402
+from verification.evidence import (  # noqa: E402
+    CheckFailure,
+    EvidenceType,
+    VerificationResult,
+    VerificationStatus,
+)
 
 PROVIDER_ID = "strata"
-SYNTHETIC_PROJECT = "synthetic-third"
-SYNTHETIC_WORK = "synthetic-third-slot-competition"
+PROJECT_ID = "seek"
+WORK_ID = "seek-milestone-35b-scope-proof-01"
+WORKER_ID = "made-runtime"
+TARGET_TEXT = b"Milestone 3.5b scoped dispatch verified.\n"
 LEASE_BUDGET_CALLS = 6
-LEASE_BUDGET_MS = 3_600_000
-SEED_PROJECTS = ("sage", "seek")
+LEASE_BUDGET_MS = 1_200_000
+PROVIDER_TIMEOUT_MS = 120_000
+PROVIDER_BASE_URL = "http://127.0.0.1:47831/v1"
+EVIDENCE_ANCHOR = "README.md"
 _TARGET_TOKEN = re.compile(r"`([^`]+)`")
 _TARGET_ACTION = re.compile(r"\b(?:create|edit|modify|update|write)\s+(?:only\s+)?$", re.I)
 
@@ -141,149 +152,263 @@ def made_input_digest(payload: dict) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _workspace_access_root(provider_workspace_root: str, access_root: Path) -> Path:
+    provider_root = _canonical_workspace_root(provider_workspace_root)
+    access = Path(access_root)
+    if not access.is_absolute():
+        raise ValueError("workspace access path must be absolute")
+    resolved = access.resolve(strict=True)
+    if not resolved.is_dir():
+        raise ValueError("workspace access path must be a directory")
+
+    if posixpath.isabs(provider_root) and os.name == "nt":
+        expected = ntpath.normcase(ntpath.normpath(
+            r"\\wsl.localhost\Ubuntu-24.04" + provider_root.replace("/", "\\")
+        ))
+        actual = ntpath.normcase(ntpath.normpath(str(resolved)))
+        if actual != expected:
+            raise ValueError("workspace access path does not map to the registered WSL root")
+    elif ntpath.isabs(provider_root):
+        expected = ntpath.normcase(ntpath.normpath(provider_root))
+        actual = ntpath.normcase(ntpath.normpath(str(resolved)))
+        if actual != expected:
+            raise ValueError("workspace access path does not match the registered root")
+    elif posixpath.normpath(str(resolved)) != provider_root:
+        raise ValueError("workspace access path does not match the registered root")
+    return resolved
+
+
+def _workspace_file(root: Path, relative_path: str, *, must_exist: bool) -> Path:
+    candidate = PurePosixPath(relative_path.replace("\\", "/"))
+    if candidate.is_absolute() or any(part in ("", ".", "..") for part in candidate.parts):
+        raise ValueError(f"workspace path must be normalized and relative: {relative_path!r}")
+    path = root.joinpath(*candidate.parts)
+    resolved = path.resolve(strict=must_exist)
+    boundary = resolved if must_exist else resolved.parent
+    try:
+        common = Path(os.path.commonpath((str(root), str(boundary))))
+    except ValueError as exc:
+        raise ValueError("workspace path is outside the registered root") from exc
+    if os.path.normcase(str(common)) != os.path.normcase(str(root)):
+        raise ValueError("workspace path is outside the registered root")
+    if must_exist and not resolved.is_file():
+        raise ValueError(f"workspace evidence is not a file: {relative_path}")
+    if not must_exist and not resolved.parent.is_dir():
+        raise ValueError(f"workspace target parent does not exist: {relative_path}")
+    return resolved
+
+
+def _done_criterion(target_path: str) -> str:
+    command = (
+        "python -c \"from pathlib import Path; "
+        f"assert Path('{target_path}').read_bytes() == "
+        "b'Milestone 3.5b scoped dispatch verified.\\n'\""
+    )
+    return (
+        f"Create only `{target_path}` with the exact line "
+        "Milestone 3.5b scoped dispatch verified. "
+        f"| verify: {command} | expect: exit 0"
+    )
+
+
+def _registry_snapshot(conn, project_id: str, work_id: str, lease_id: str) -> dict:
+    project = ProjectRegistry(conn).get(project_id)
+    item = Register(conn).get(work_id)
+    lease = ReasoningLeases(
+        conn, ProjectRegistry(conn), ProgrammeState(conn)
+    ).get(lease_id)
+    if project is None or item is None or lease is None:
+        raise AssertionError("registry snapshot is missing a project, work item, or lease")
+    audit = [
+        dict(row) for row in conn.execute(
+            "SELECT audit_id, event_type, old_state, new_state, actor, timestamp "
+            "FROM audit_log WHERE work_id = ? ORDER BY audit_id", (work_id,)
+        )
+    ]
+    verifications = [
+        dict(row) for row in conn.execute(
+            "SELECT audit_id, status, checked_ts, checked_evidence_json "
+            "FROM verification_results WHERE work_id = ? ORDER BY audit_id", (work_id,)
+        )
+    ]
+    return {
+        "project": asdict(project),
+        "work_item": asdict(item),
+        "lease": asdict(lease),
+        "audit": audit,
+        "verification_results": verifications,
+    }
+
+
+def _verification_result_json(result: Optional[VerificationResult]) -> Optional[dict]:
+    if result is None:
+        return None
+    return {
+        "status": result.status.value,
+        "checked_ts": result.checked_ts.isoformat(),
+        "checked_evidence": list(result.checked_evidence),
+        "detail": [
+            {
+                "evidence_id": failure.evidence_id,
+                "type": failure.type.value if failure.type is not None else None,
+                "reason": failure.reason,
+            }
+            for failure in result.detail
+        ],
+    }
+
+
 def _git_value(*args: str) -> str:
     return subprocess.check_output(
         ["git", *args], cwd=Path(__file__).resolve().parents[2], text=True
     ).strip()
 
 
-def prepare(artifacts_dir: Path, *, as_of: Optional[datetime] = None) -> dict:
-    """Run A, create a CP lease and brief, then prove they survive a DB restart."""
+def prepare(
+    artifacts_dir: Path,
+    *,
+    provider_workspace_root: str,
+    workspace_access_root: Path,
+    target_path: str,
+    as_of: Optional[datetime] = None,
+) -> dict:
+    """Register real workspace evidence, grant one lease, and persist the scoped MADE input."""
     artifacts_dir = Path(artifacts_dir)
     artifacts_dir.mkdir(parents=True, exist_ok=True)
     db_path = artifacts_dir / "lifecycle.db"
     if db_path.exists():
         raise FileExistsError(f"refusing to overwrite disposable database: {db_path}")
 
-    baseline = run_a.run(
-        db_path=str(artifacts_dir / "run-a.db"),
-        out_path=artifacts_dir / "run-a.jsonl",
+    canonical_root = _canonical_workspace_root(provider_workspace_root)
+    access_root = _workspace_access_root(canonical_root, workspace_access_root)
+    normalized_targets = _declared_target_paths(_done_criterion(target_path))
+    if normalized_targets != [target_path]:
+        raise ValueError("target_path must already be normalized")
+    target_file = _workspace_file(access_root, target_path, must_exist=False)
+    if target_file.exists():
+        raise FileExistsError(f"refusing to overwrite provider target: {target_path}")
+    anchor_file = _workspace_file(access_root, EVIDENCE_ANCHOR, must_exist=True)
+    anchor_bytes = anchor_file.read_bytes()
+    if not anchor_bytes:
+        raise ValueError("evidence anchor is empty")
+    anchor_digest = hashlib.sha256(anchor_bytes).hexdigest()
+    anchor_lines = len(anchor_bytes.splitlines())
+    if not anchor_lines:
+        raise ValueError("evidence anchor has no lines")
+    evidence_locator = (
+        f"{EVIDENCE_ANCHOR}#L1-L{anchor_lines}@sha256:{anchor_digest}"
     )
-    _write_json(artifacts_dir / "run-a-summary.json", baseline)
-
     now = as_of or datetime.now(timezone.utc)
+    criterion = _done_criterion(target_path)
+
     conn = open_programme_db(str(db_path))
     try:
-        world = build(conn)
-        world.projects.register(
-            SYNTHETIC_PROJECT,
-            "test-only synthetic contention project",
-            "synthetic-third/disposable-test-project",
+        projects = ProjectRegistry(conn)
+        programme = ProgrammeState(conn)
+        leases = ReasoningLeases(conn, projects, programme)
+        register = Register(conn)
+        projects.register(
+            PROJECT_ID,
+            "intent://seek/milestone-3-5b-scope-proof",
+            canonical_root,
+            created_at=now.isoformat(),
         )
-        world.register.create(
-            SYNTHETIC_WORK,
-            SYNTHETIC_PROJECT,
-            "Disposable third-project slot contender",
-            "final-phase-test",
-            assigned_to="final-phase-test",
+        projects.attest(PROJECT_ID, at=now.isoformat())
+        register.create(
+            WORK_ID,
+            PROJECT_ID,
+            criterion,
+            "control-plane-milestone-3-5b",
+            assigned_to=WORKER_ID,
             item_type="Execution",
             work_type="document",
             reasoning_class="large",
             estimated_cost_ms=LEASE_BUDGET_MS,
         )
-        world.projects.attest(SYNTHETIC_PROJECT)
-
-        candidates = [
-            {"project_id": row["project_id"], "work_id": row["work_id"]}
-            for row in world.leases.candidates(now)
-        ]
-        eligible_work = {(row["project_id"], row["work_id"]) for row in candidates}
-        competing_projects = sorted({row["project_id"] for row in candidates})
-        if not set(SEED_PROJECTS).intersection(competing_projects):
-            raise AssertionError("no seeded project is eligible for the coding slot")
-        if SYNTHETIC_PROJECT not in competing_projects:
-            raise AssertionError("synthetic-third did not enter the lease candidate set")
-
-        lease = world.leases.grant(
+        activated = StateMachine(conn).transition(
+            WORK_ID,
+            "Active",
+            Actor(WORKER_ID, "worker"),
+            [evidence_locator],
+        )
+        if not activated.accepted:
+            raise RuntimeError(f"could not activate scoped work item: {activated}")
+        lease = leases.grant(
             provider_id=PROVIDER_ID,
             as_of=now,
             budget_calls=LEASE_BUDGET_CALLS,
             budget_ms=LEASE_BUDGET_MS,
         )
-        if lease.project_id not in SEED_PROJECTS:
-            raise AssertionError("the seeded candidate did not receive the first lease")
-        try:
-            world.leases.grant(provider_id=PROVIDER_ID, as_of=now)
-        except LeaseConflict:
-            second_grant_while_active = "LEASE_ACTIVE"
-        else:
-            raise AssertionError("a second project acquired the occupied single slot")
-        brief = world.compiler.compile(lease.project_id, lease.work_id, as_of=now)
-        request = {
-            "lease": asdict(lease),
-            "brief": {
-                "bundle_id": brief.bundle_id,
-                "byte_count": brief.byte_count,
-                "canonical": brief.canonical,
+        if lease.project_id != PROJECT_ID or lease.work_id != WORK_ID:
+            raise AssertionError("the scoped work item did not receive the CP lease")
+        brief = BriefCompiler(conn, programme).compile(PROJECT_ID, WORK_ID, as_of=now)
+        payload = build_made_input(conn, lease, brief)
+        payload_path = artifacts_dir / "made-input.json"
+        _write_json(payload_path, payload)
+        payload_digest = made_input_digest(payload)
+        payload_bytes = payload_path.read_bytes()
+        dispatch = {
+            "made_input_path": payload_path.name,
+            "made_input_digest": payload_digest,
+            "made_input_file_bytes": len(payload_bytes),
+            "made_input_file_sha256": hashlib.sha256(payload_bytes).hexdigest(),
+            "workspace_root": payload["authorised_scope"]["workspace_root"],
+            "target_paths": payload["authorised_scope"]["target_paths"],
+            "lease_id": lease.lease_id,
+            "brief_bundle_id": brief.bundle_id,
+            "evidence_anchor": {
+                "locator": evidence_locator,
+                "bytes": len(anchor_bytes),
+                "sha256": anchor_digest,
+                "line_count": anchor_lines,
             },
+            "provider_base_url": PROVIDER_BASE_URL,
+            "timeout_ms": PROVIDER_TIMEOUT_MS,
+            "project_attested_at": projects.get(PROJECT_ID).last_attested_at,
+            "prepared_at": now.isoformat(),
         }
-        _write_json(artifacts_dir / "lease-request.json", request)
+        _write_json(artifacts_dir / "dispatch.json", dispatch)
         _append_event(artifacts_dir / "lifecycle.jsonl", {
-            "event": "lease_granted",
+            "event": "scoped_lease_granted",
             "at": now.isoformat(),
             "lease": asdict(lease),
-            "competing_projects": competing_projects,
-            "candidates": candidates,
-            "second_grant_while_active": second_grant_while_active,
+            "evidence_locator": evidence_locator,
+            "made_input_digest": payload_digest,
         })
     finally:
         conn.close()
 
-    # Reopen the same on-disk database before MADE consumes the lease.
     restarted = open_programme_db(str(db_path))
     try:
         programme, leases = _new_services(restarted)
         resumed = leases.active()
         if resumed is None or asdict(resumed) != asdict(lease):
-            raise AssertionError("the active CP lease did not survive the restart")
+            raise AssertionError("the CP lease did not survive the restart")
         resumed_brief = BriefCompiler(restarted, programme).compile(
             resumed.project_id, resumed.work_id, as_of=resumed.granted_at
         )
-        if resumed_brief.bundle_id != brief.bundle_id:
-            raise AssertionError("the CP brief changed across the restart")
-
-        seeded_briefs = []
-        register = Register(restarted)
-        for item in register.query():
-            if item.project_id not in SEED_PROJECTS:
-                continue
-            compiled = BriefCompiler(restarted, programme).compile(
-                item.project_id, item.work_id, as_of=resumed.granted_at
-            )
-            seeded_briefs.append({
-                "project_id": item.project_id,
-                "work_id": item.work_id,
-                "state": item.state,
-                "reasoning_class": item.reasoning_class,
-                "lease_eligible": (item.project_id, item.work_id) in eligible_work,
-                "brief_bytes": compiled.byte_count,
-                "bundle_id": compiled.bundle_id,
-            })
-        if len(seeded_briefs) != baseline["work_items"]:
-            raise AssertionError("Run B did not compile the same seeded work items as Run A")
-        _write_json(artifacts_dir / "run-b-brief-measurements.json", {
-            "run_id": "run-b",
-            "seeded_work_items": len(seeded_briefs),
-            "token_measure": "unavailable",
-            "token_measure_note": "MADE reports no token fields; no provider key is configured.",
-            "per_item": seeded_briefs,
-        })
+        resumed_payload = build_made_input(restarted, resumed, resumed_brief)
+        if (resumed_brief.bundle_id != brief.bundle_id
+                or made_input_digest(resumed_payload) != payload_digest):
+            raise AssertionError("the scoped CP payload changed across the restart")
         _append_event(artifacts_dir / "lifecycle.jsonl", {
-            "event": "restart_resumed_same_lease",
+            "event": "restart_resumed_same_scoped_lease_and_payload",
             "at": datetime.now(timezone.utc).isoformat(),
-            "lease": asdict(resumed),
+            "lease_id": resumed.lease_id,
             "brief_bundle_id": resumed_brief.bundle_id,
+            "made_input_digest": payload_digest,
         })
     finally:
         restarted.close()
 
     return {
         "db_path": str(db_path),
-        "lease_request_path": str(artifacts_dir / "lease-request.json"),
+        "made_input_path": str(artifacts_dir / "made-input.json"),
+        "made_input_digest": payload_digest,
         "lease_id": lease.lease_id,
         "brief_bundle_id": brief.bundle_id,
-        "brief_bytes": brief.byte_count,
-        "competing_projects": competing_projects,
+        "workspace_root": canonical_root,
+        "target_paths": normalized_targets,
         "restart_resumed_same_lease": True,
     }
 
@@ -308,251 +433,264 @@ def _lease_usage(stdout: dict) -> dict:
     return receipt
 
 
-def complete(artifacts_dir: Path, made_stdout_path: Path) -> dict:
-    """Accrue MADE's receipt, release through CP, and verify the next contender."""
+def complete(
+    artifacts_dir: Path,
+    made_stdout_path: Path,
+    handback_path: Path,
+    *,
+    workspace_access_root: Path,
+) -> dict:
+    """Verify MADE's scoped result, write it back through CP, accrue usage, and close the lease."""
     artifacts_dir = Path(artifacts_dir)
-    made_stdout_path = Path(made_stdout_path)
     db_path = artifacts_dir / "lifecycle.db"
-    request_path = artifacts_dir / "lease-request.json"
-    if not db_path.exists() or not request_path.exists():
-        raise FileNotFoundError("prepare must create lifecycle.db and lease-request.json first")
+    payload_path = artifacts_dir / "made-input.json"
+    dispatch_path = artifacts_dir / "dispatch.json"
+    if not all(path.is_file() for path in (db_path, payload_path, dispatch_path)):
+        raise FileNotFoundError("prepare must create lifecycle.db, made-input.json, and dispatch.json")
 
-    raw_stdout = made_stdout_path.read_text(encoding="utf-8")
-    stdout = json.loads(raw_stdout)
-    receipt = _lease_usage(stdout)
+    raw_stdout = Path(made_stdout_path).read_text(encoding="utf-8")
+    raw_handback = Path(handback_path).read_text(encoding="utf-8")
     (artifacts_dir / "made-stdout.json").write_text(
         raw_stdout, encoding="utf-8", newline="\n"
     )
-    request = json.loads(request_path.read_text(encoding="utf-8"))
-    expected_lease = request["lease"]
-    if receipt["lease_id"] != expected_lease["lease_id"]:
+    (artifacts_dir / "made-handback.json").write_text(
+        raw_handback, encoding="utf-8", newline="\n"
+    )
+    stdout = json.loads(raw_stdout)
+    handback = json.loads(raw_handback)
+    receipt = _lease_usage(stdout)
+    dispatch = json.loads(dispatch_path.read_text(encoding="utf-8"))
+    payload = json.loads(payload_path.read_text(encoding="utf-8"))
+    payload_bytes = payload_path.read_bytes()
+    payload_digest = made_input_digest(payload)
+    if payload_digest != dispatch["made_input_digest"]:
+        raise ValueError("MADE input digest changed after Control Plane preparation")
+    if hashlib.sha256(payload_bytes).hexdigest() != dispatch["made_input_file_sha256"]:
+        raise ValueError("MADE input file bytes changed after Control Plane preparation")
+    expected_lease = payload.get("lease")
+    if not isinstance(expected_lease, dict):
+        raise ValueError("MADE input has no lease object")
+    if receipt["lease_id"] != expected_lease.get("lease_id"):
         raise ValueError("MADE returned a different lease_id from the CP-granted lease")
+    required_handback = {
+        "transaction_id",
+        "work_id",
+        "lease_id",
+        "completion_status",
+        "verification_outcome",
+        "used_calls",
+        "target_path",
+    }
+    if not isinstance(handback, dict) or not required_handback.issubset(handback):
+        raise ValueError("MADE handback is missing required completion fields")
+    if (handback["work_id"] != expected_lease["work_id"]
+            or handback["transaction_id"] != expected_lease["work_id"]
+            or handback["lease_id"] != expected_lease["lease_id"]):
+        raise ValueError("MADE handback identity differs from the CP lease")
+    if handback["completion_status"] not in ("completed", "failed", "blocked"):
+        raise ValueError("MADE completion_status must be completed, failed, or blocked")
+    if type(handback["verification_outcome"]) is not bool:
+        raise ValueError("MADE verification_outcome must be boolean")
+    if type(handback["used_calls"]) is not int or handback["used_calls"] < 0:
+        raise ValueError("MADE used_calls must be a non-negative integer")
+    if handback["used_calls"] != receipt["usage"]["model_calls"]:
+        raise ValueError("MADE handback and lease receipt disagree on used_calls")
+    scope = payload.get("authorised_scope")
+    if not isinstance(scope, dict):
+        raise ValueError("MADE input has no CP authorised_scope")
+    targets = scope.get("target_paths")
+    if not isinstance(targets, list) or handback["target_path"] not in targets:
+        raise ValueError("MADE target_path is outside the CP authorised_scope")
+    if handback["completion_status"] == "completed":
+        if not isinstance(handback.get("resulting_digest"), str):
+            raise ValueError("completed MADE handback requires resulting_digest")
+        if not re.fullmatch(r"[0-9a-f]{64}", handback["resulting_digest"]):
+            raise ValueError("MADE resulting_digest must be a lowercase SHA-256 digest")
 
     received_at = datetime.now(timezone.utc)
     conn = open_programme_db(str(db_path))
     try:
         programme, leases = _new_services(conn)
         register = Register(conn)
+        projects = ProjectRegistry(conn)
         active = leases.active()
         if active is None or asdict(active) != expected_lease:
-            raise AssertionError("the persisted active lease differs from the CP request")
+            raise AssertionError("persisted active lease differs from the scoped MADE input")
         if datetime.fromisoformat(active.deadline) <= received_at:
-            raise RuntimeError("CP lease expired before MADE's receipt was applied")
+            raise RuntimeError("CP lease expired before MADE's handback was applied")
         resumed_brief = BriefCompiler(conn, programme).compile(
             active.project_id, active.work_id, as_of=active.granted_at
         )
-        if resumed_brief.bundle_id != request["brief"]["bundle_id"]:
-            raise AssertionError("the CP brief did not resume unchanged in the completion process")
-        _append_event(artifacts_dir / "lifecycle.jsonl", {
-            "event": "completion_process_resumed_same_lease_and_brief",
-            "at": received_at.isoformat(),
-            "lease_id": active.lease_id,
-            "brief_bundle_id": resumed_brief.bundle_id,
-        })
-
-        try:
-            leases.grant(provider_id=PROVIDER_ID, as_of=received_at)
-        except LeaseConflict:
-            active_contention = "LEASE_ACTIVE"
-        else:
-            raise AssertionError("a contender acquired the slot before the active lease released")
+        rebuilt_payload = build_made_input(conn, active, resumed_brief)
+        if (resumed_brief.bundle_id != payload["brief"]["bundle_id"]
+                or made_input_digest(rebuilt_payload) != payload_digest):
+            raise AssertionError("persisted CP state no longer reproduces made-input.json")
+        before = _registry_snapshot(conn, active.project_id, active.work_id, active.lease_id)
+        access_root = _workspace_access_root(
+            scope["workspace_root"], workspace_access_root
+        )
+        target_file = _workspace_file(
+            access_root, handback["target_path"], must_exist=False
+        )
+        target_exists = target_file.is_file()
+        target_bytes = target_file.read_bytes() if target_exists else b""
+        target_digest = hashlib.sha256(target_bytes).hexdigest() if target_exists else None
+        target_locator = (
+            f"{handback['target_path']}#L1-L1@sha256:{target_digest}"
+            if target_digest is not None else None
+        )
+        verification_passed = (
+            handback["completion_status"] == "completed"
+            and handback["verification_outcome"] is True
+            and target_digest == handback.get("resulting_digest")
+            and target_bytes == TARGET_TEXT
+        )
+        machine = StateMachine(conn)
+        failure_result = None
+        pass_result = None
+        if handback["completion_status"] == "completed" and target_exists:
+            claimed = machine.transition(
+                active.work_id,
+                "Claimed Complete",
+                Actor(WORKER_ID, "worker"),
+                [target_locator],
+            )
+            if not claimed.accepted:
+                raise AssertionError(f"CP rejected MADE's completion claim: {claimed}")
+            if verification_passed:
+                checked_at = datetime.now(timezone.utc)
+                pass_result = VerificationResult(
+                    VerificationStatus.PASS,
+                    checked_at,
+                    checked_evidence=(target_locator,),
+                )
+                completed = machine.transition(
+                    active.work_id,
+                    "Complete",
+                    Actor("control-plane-verifier", "verifier"),
+                    [target_locator],
+                    verification=pass_result,
+                )
+                if not completed.accepted:
+                    raise AssertionError(f"CP rejected the passing verification: {completed}")
+            else:
+                checked_at = datetime.now(timezone.utc)
+                failure_result = VerificationResult(
+                    VerificationStatus.FAIL,
+                    checked_at,
+                    (CheckFailure(
+                        target_locator,
+                        EvidenceType.ARTIFACT,
+                        "Provider result, target digest, or exact target content did not verify",
+                    ),),
+                    (target_locator,),
+                )
+                recorded = machine.verification_failed(
+                    active.work_id,
+                    Actor("control-plane-verifier", "verifier"),
+                    [target_locator],
+                    verification=failure_result,
+                )
+                if not recorded.accepted:
+                    raise AssertionError(f"CP could not record failed verification: {recorded}")
 
         usage = receipt["usage"]
-        if usage["model_calls"] > active.budget_calls or usage["wall_clock_ms"] > active.budget_ms:
-            raise ValueError("MADE usage exceeds the granted CP lease budget")
+        over_budget = (
+            usage["model_calls"] > active.budget_calls
+            or usage["wall_clock_ms"] > active.budget_ms
+        )
         accrued = leases.accrue(
             active.lease_id,
             calls=usage["model_calls"],
             ms=usage["wall_clock_ms"],
         )
-        released = leases.release(active.lease_id, "completed", as_of=received_at)
-        persisted_usage = leases.get(active.lease_id)
-        if persisted_usage is None or (
-            persisted_usage.used_calls != usage["model_calls"]
-            or persisted_usage.used_ms != usage["wall_clock_ms"]
-            or persisted_usage.outcome != "completed"
-        ):
-            raise AssertionError("CP did not persist MADE usage and completion outcome")
-        _append_event(artifacts_dir / "lifecycle.jsonl", {
-            "event": "active_slot_rejected_competing_grant",
-            "at": received_at.isoformat(),
-            "competing_project": SYNTHETIC_PROJECT,
-            "result": active_contention,
-        })
-        _append_event(artifacts_dir / "lifecycle.jsonl", {
-            "event": "made_usage_received_and_released",
-            "at": received_at.isoformat(),
-            "receipt": receipt,
-            "accrued": asdict(accrued),
-            "released": asdict(released),
-        })
-
-        next_lease = leases.grant(
-            provider_id=PROVIDER_ID,
-            as_of=received_at,
-            budget_calls=LEASE_BUDGET_CALLS,
-            budget_ms=LEASE_BUDGET_MS,
-        )
-        if next_lease.project_id == active.project_id:
-            raise AssertionError("the next contender was not a different project")
-        if next_lease.project_id != SYNTHETIC_PROJECT:
-            raise AssertionError("synthetic-third did not acquire the released slot")
-        if leases.active() is None or leases.active().lease_id != next_lease.lease_id:
-            raise AssertionError("the next project's lease is not the sole active lease")
-        second_released = leases.release(
-            next_lease.lease_id, "completed", as_of=datetime.now(timezone.utc)
-        )
-        _append_event(artifacts_dir / "lifecycle.jsonl", {
-            "event": "next_project_acquired_and_released",
-            "at": second_released.released_at,
-            "lease": asdict(second_released),
-        })
-
-        baseline = json.loads((artifacts_dir / "run-a-summary.json").read_text(
-            encoding="utf-8"))
-        seeded_briefs = json.loads(
-            (artifacts_dir / "run-b-brief-measurements.json").read_text(encoding="utf-8")
-        )["per_item"]
-        run_b_per_project = {
-            project_id: {
-                "work_items": sum(row["project_id"] == project_id for row in seeded_briefs),
-                "brief_bytes": sum(
-                    row["brief_bytes"] for row in seeded_briefs
-                    if row["project_id"] == project_id
-                ),
-            }
-            for project_id in SEED_PROJECTS
+        if over_budget:
+            outcome = "over_budget"
+        elif verification_passed and register.get(active.work_id).state == "Complete":
+            outcome = "completed"
+        elif handback["completion_status"] == "blocked":
+            outcome = "blocked"
+        else:
+            outcome = "failed"
+        released = leases.release(active.lease_id, outcome, as_of=received_at)
+        after = _registry_snapshot(conn, active.project_id, active.work_id, active.lease_id)
+        writeback = {
+            "received_at": received_at.isoformat(),
+            "made_input_digest": payload_digest,
+            "made_acceptance": receipt,
+            "provider_result": handback.get("provider_result"),
+            "handback": handback,
+            "target_verification": {
+                "target_path": handback["target_path"],
+                "exists": target_exists,
+                "bytes": len(target_bytes),
+                "actual_sha256": target_digest,
+                "reported_sha256": handback.get("resulting_digest"),
+                "exact_expected_content": target_bytes == TARGET_TEXT,
+                "passed": verification_passed,
+            },
+            "typed_verification": _verification_result_json(
+                pass_result if pass_result is not None else failure_result
+            ),
+            "lease_usage_before": before["lease"],
+            "lease_usage_after": after["lease"],
+            "lease_accrual": asdict(accrued),
+            "lease_release": asdict(released),
+            "registry_before": before,
+            "registry_after": after,
+            "final_state": after["work_item"]["state"],
+            "provider_base_url": dispatch["provider_base_url"],
+            "timeout_ms": dispatch["timeout_ms"],
         }
-        for project_id, metrics in run_b_per_project.items():
-            baseline_bytes = baseline["per_project"][project_id]["reattach_bytes"]
-            metrics["run_a_reattach_bytes"] = baseline_bytes
-            metrics["byte_reduction_percent"] = round(
-                (baseline_bytes - metrics["brief_bytes"]) / baseline_bytes * 100
-                if baseline_bytes else 0,
-                2,
-            )
-        lease_eligibility = []
-        for item in register.query():
-            if item.project_id not in SEED_PROJECTS:
-                continue
-            if item.work_id == active.work_id:
-                reason = "entered CP lease path"
-            elif item.reasoning_class != "large":
-                reason = "reasoning_class is not large"
-            elif item.state not in ("Assigned", "Active"):
-                reason = f"state {item.state!r} is not Assigned or Active"
-            else:
-                reason = "not in the single-slot candidate set"
-            lease_eligibility.append({
-                "project_id": item.project_id,
-                "work_id": item.work_id,
-                "state": item.state,
-                "reasoning_class": item.reasoning_class,
-                "eligible": item.work_id == active.work_id,
-                "reason": reason,
-            })
-        run_a_reattach_bytes = baseline["programme"]["reattach_bytes"]
-        run_b_brief_bytes = sum(row["brief_bytes"] for row in seeded_briefs)
-        reduction_percent = (
-            (run_a_reattach_bytes - run_b_brief_bytes) / run_a_reattach_bytes * 100
-            if run_a_reattach_bytes else 0
-        )
-        result = {
-            "run_id": "run-b",
-            "arm": "briefs-with-test-only-lease",
-            "seeded_work_items": len(seeded_briefs),
-            "run_a_reattach_bytes": run_a_reattach_bytes,
-            "run_b_brief_bytes": run_b_brief_bytes,
-            "run_a_measurement_definition": (
-                "Sum of UTF-8 bytes in the compact full project register dump reattached once "
-                "for each of the five seeded increments."
-            ),
-            "run_b_measurement_definition": (
-                "Sum of CP Brief.byte_count UTF-8 bytes for the same five seeded work items."
-            ),
-            "synthetic_third_in_byte_comparison": False,
-            "byte_reduction_formula": (
-                "(Run A reattach_bytes - Run B brief_bytes) / Run A reattach_bytes * 100"
-            ),
-            "byte_reduction_percent": round(reduction_percent, 2),
-            "token_measure": "unavailable",
-            "token_measure_note": (
-                "Run A token_measure is estimated (byte-derived); MADE reports no token fields "
-                "and no provider key is configured. No byte estimate is reported as model tokens."
-            ),
-            "made_usage": usage,
+        writeback["branch"] = _git_value("branch", "--show-current")
+        writeback["head"] = _git_value("rev-parse", "HEAD")
+        _write_json(artifacts_dir / "writeback.json", writeback)
+        _append_event(artifacts_dir / "lifecycle.jsonl", {
+            "event": "made_result_written_back_and_lease_closed",
+            "at": received_at.isoformat(),
             "lease_id": active.lease_id,
-            "lease_terms": {
-                "project_id": active.project_id,
-                "work_id": active.work_id,
-                "provider_id": active.provider_id,
-                "budget_calls": active.budget_calls,
-                "budget_ms": active.budget_ms,
-                "granted_at": active.granted_at,
-                "deadline": active.deadline,
-            },
-            "restart_checkpoints": [
-                "prepare closed and reopened lifecycle.db before MADE consumption",
-                "complete process reopened the DB and recompiled the same brief before applying usage",
-            ],
-            "restart_resumed_same_lease_and_brief": True,
-            "lease_usage_before": {
-                "used_calls": active.used_calls,
-                "used_ms": active.used_ms,
-                "released_at": active.released_at,
-                "outcome": active.outcome,
-            },
-            "lease_usage_after": {
-                "used_calls": persisted_usage.used_calls,
-                "used_ms": persisted_usage.used_ms,
-                "released_at": persisted_usage.released_at,
-                "outcome": persisted_usage.outcome,
-            },
-            "next_project_lease": asdict(second_released),
-            "active_slot_contention": {
-                "competing_project": SYNTHETIC_PROJECT,
-                "result": active_contention,
-            },
-            "seeded_item_lease_eligibility": lease_eligibility,
-            "run_a_per_project": {
-                project: {
-                    "work_items": baseline["per_project"][project]["increments"],
-                    "reattach_bytes": baseline["per_project"][project]["reattach_bytes"],
-                    "token_measure": "estimated",
-                }
-                for project in SEED_PROJECTS
-            },
-            "run_b_per_project": run_b_per_project,
-            "run_a_token_measure_labels": sorted({
-                row["token_measure"] for row in
-                (json.loads(line) for line in
-                 (artifacts_dir / "run-a.jsonl").read_text(encoding="utf-8").splitlines())
-            }),
-        }
-        result["branch"] = _git_value("branch", "--show-current")
-        result["head"] = _git_value("rev-parse", "HEAD")
-        _write_json(artifacts_dir / "run-b.json", result)
-        return result
+            "final_state": after["work_item"]["state"],
+            "outcome": released.outcome,
+            "used_calls": released.used_calls,
+            "used_ms": released.used_ms,
+        })
+        return writeback
     finally:
         conn.close()
 
 
 def main(argv: Optional[list[str]] = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the final test-only lease phase")
+    parser = argparse.ArgumentParser(description="Run the scoped Control Plane lease phase")
     subparsers = parser.add_subparsers(dest="command", required=True)
     prepare_parser = subparsers.add_parser("prepare")
     prepare_parser.add_argument(
         "--artifacts-dir", type=Path, default=Path("experiment-artifacts/final-lease-lifecycle")
     )
+    prepare_parser.add_argument("--provider-workspace-root", required=True)
+    prepare_parser.add_argument("--workspace-access-root", type=Path, required=True)
+    prepare_parser.add_argument("--target-path", required=True)
     complete_parser = subparsers.add_parser("complete")
     complete_parser.add_argument(
         "--artifacts-dir", type=Path, default=Path("experiment-artifacts/final-lease-lifecycle")
     )
     complete_parser.add_argument("--made-stdout", type=Path, required=True)
+    complete_parser.add_argument("--handback", type=Path, required=True)
+    complete_parser.add_argument("--workspace-access-root", type=Path, required=True)
     args = parser.parse_args(argv)
-    result = prepare(args.artifacts_dir) if args.command == "prepare" else complete(
-        args.artifacts_dir, args.made_stdout
-    )
+    if args.command == "prepare":
+        result = prepare(
+            args.artifacts_dir,
+            provider_workspace_root=args.provider_workspace_root,
+            workspace_access_root=args.workspace_access_root,
+            target_path=args.target_path,
+        )
+    else:
+        result = complete(
+            args.artifacts_dir,
+            args.made_stdout,
+            args.handback,
+            workspace_access_root=args.workspace_access_root,
+        )
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
 

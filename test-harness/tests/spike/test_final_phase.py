@@ -1,85 +1,180 @@
-"""Test-only end-to-end lease lifecycle checks for the final spike phase."""
-
+import hashlib
 import json
+import subprocess
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pytest
 
-from spike.final_phase import complete, prepare
+from schema.db import open_programme_db
+from spike.final_phase import (
+    TARGET_TEXT,
+    WORK_ID,
+    complete,
+    made_input_digest,
+    prepare,
+)
+
+TARGET_PATH = "docs/milestone-3-5b-scope-proof.txt"
 
 
-def test_prepare_restarts_with_same_cp_lease_and_brief(tmp_path):
-    artifacts = tmp_path / "artifacts"
-    now = datetime(2026, 12, 3, 12, 0, 0, tzinfo=timezone.utc)
-
-    result = prepare(artifacts, as_of=now)
-
-    request = json.loads((artifacts / "lease-request.json").read_text(encoding="utf-8"))
-    assert result["restart_resumed_same_lease"] is True
-    assert result["lease_id"] == request["lease"]["lease_id"]
-    assert request["lease"]["project_id"] == "seek"
-    assert request["lease"]["work_id"] == "seek-observation-duplicate-check"
-    assert request["lease"]["budget_ms"] == 3_600_000
-    assert request["brief"]["bundle_id"] == result["brief_bundle_id"]
-    assert result["competing_projects"] == ["seek", "synthetic-third"]
-    events = [json.loads(line) for line in
-              (artifacts / "lifecycle.jsonl").read_text(encoding="utf-8").splitlines()]
-    assert events[0]["second_grant_while_active"] == "LEASE_ACTIVE"
-    assert json.loads((artifacts / "run-a-summary.json").read_text(
-        encoding="utf-8"))["work_items"] == 5
+def _workspace(tmp_path):
+    root = tmp_path / "provider-workspace"
+    (root / "docs").mkdir(parents=True)
+    (root / "README.md").write_bytes(b"Provider workspace evidence anchor.\nSecond line.\n")
+    return root
 
 
-def test_complete_applies_made_usage_releases_and_allows_synthetic_contender(tmp_path):
-    artifacts = tmp_path / "artifacts"
-    now = datetime.now(timezone.utc)
-    prepare(artifacts, as_of=now)
-    receipt_path = artifacts / "receipt.json"
-    receipt_path.write_text(json.dumps({
+def _prepare(artifacts, workspace, now=None):
+    return prepare(
+        artifacts,
+        provider_workspace_root=str(workspace),
+        workspace_access_root=workspace,
+        target_path=TARGET_PATH,
+        as_of=now,
+    )
+
+
+def _made_outputs(artifacts, handback, *, provider_result=None):
+    stdout_path = artifacts / "made-stdout-source.json"
+    handback_path = artifacts / "made-handback-source.json"
+    stdout_path.write_text(json.dumps({
         "report": {
             "lease_usage": {
-                "lease_id": "lease-seek-observation-duplicate-check-1",
+                "lease_id": handback["lease_id"],
                 "consumed": True,
-                "usage": {"model_calls": 2, "wall_clock_ms": 1500},
-            }
+                "usage": {"model_calls": handback["used_calls"], "wall_clock_ms": 1500},
+            },
+            "provider_result": provider_result or {"outcome": "generated"},
         }
     }), encoding="utf-8")
+    handback_path.write_text(json.dumps(handback), encoding="utf-8")
+    return stdout_path, handback_path
 
-    result = complete(artifacts, receipt_path)
 
-    assert result["lease_usage_before"] == {
-        "used_calls": 0, "used_ms": 0, "released_at": None, "outcome": None,
+def _handback(prepared, *, status="completed", verification=True, digest=None):
+    return {
+        "transaction_id": WORK_ID,
+        "work_id": WORK_ID,
+        "lease_id": prepared["lease_id"],
+        "completion_status": status,
+        "verification_outcome": verification,
+        "used_calls": 1,
+        "target_path": TARGET_PATH,
+        "resulting_digest": digest,
+        "provider_elapsed_ms": 1500,
+        "provider_result": {"outcome": "generated"},
     }
-    assert result["lease_usage_after"]["used_calls"] == 2
-    assert result["lease_usage_after"]["used_ms"] == 1500
-    assert result["lease_usage_after"]["outcome"] == "completed"
-    assert result["next_project_lease"]["project_id"] == "synthetic-third"
-    assert result["active_slot_contention"]["result"] == "LEASE_ACTIVE"
-    assert result["run_b_per_project"]["seek"]["brief_bytes"] > 0
-    assert result["run_b_per_project"]["sage"]["brief_bytes"] > 0
-    assert result["run_a_reattach_bytes"] > result["run_b_brief_bytes"]
-    assert result["run_a_token_measure_labels"] == ["estimated"]
-    assert result["token_measure"] == "unavailable"
 
 
-@pytest.mark.parametrize("receipt", [
-    {"report": {"lease_usage": {
-        "lease_id": "wrong-id", "consumed": True,
-        "usage": {"model_calls": 1, "wall_clock_ms": 1},
-    }}},
-    {"report": {"lease_usage": {
-        "lease_id": "lease-seek-observation-duplicate-check-1", "consumed": False,
-        "usage": {"model_calls": 1, "wall_clock_ms": 1},
-    }}},
-    {"report": {"lease_usage": {
-        "lease_id": "lease-seek-observation-duplicate-check-1", "consumed": True,
-        "usage": {"model_calls": 1, "wall_clock_ms": 1, "tokens_in": 10},
-    }}},
-])
-def test_complete_rejects_mismatched_or_unconfirmed_receipts(tmp_path, receipt):
+def test_prepare_registers_real_evidence_and_writes_scoped_input(tmp_path):
     artifacts = tmp_path / "artifacts"
-    prepare(artifacts)
-    receipt_path = artifacts / "receipt.json"
-    receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+    workspace = _workspace(tmp_path)
+    now = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
 
-    with pytest.raises(ValueError):
-        complete(artifacts, receipt_path)
+    result = _prepare(artifacts, workspace, now)
+
+    payload_path = artifacts / "made-input.json"
+    payload = json.loads(payload_path.read_text(encoding="utf-8"))
+    dispatch = json.loads((artifacts / "dispatch.json").read_text(encoding="utf-8"))
+    assert not (artifacts / "lease-request.json").exists()
+    assert payload["authorised_scope"] == {
+        "workspace_root": str(workspace),
+        "target_paths": [TARGET_PATH],
+    }
+    assert "authorised_scope" not in json.loads(payload["brief"]["canonical"])
+    assert result["made_input_digest"] == dispatch["made_input_digest"]
+    assert result["made_input_digest"] == made_input_digest(payload)
+    assert dispatch["evidence_anchor"]["sha256"] == hashlib.sha256(
+        (workspace / "README.md").read_bytes()
+    ).hexdigest()
+    assert dispatch["evidence_anchor"]["locator"].startswith("README.md#L1-L2@sha256:")
+    assert payload["brief"]["bundle_id"] == result["brief_bundle_id"]
+    assert result["restart_resumed_same_lease"] is True
+    (workspace / TARGET_PATH).write_bytes(TARGET_TEXT)
+    criterion = json.loads(payload["brief"]["canonical"])["done_criterion"]
+    command = criterion.split("| verify: ", 1)[1].split(" | expect:", 1)[0]
+    verified = subprocess.run(command, cwd=workspace, shell=True, capture_output=True, text=True)
+    assert verified.returncode == 0, verified.stderr
+
+
+def test_complete_verifies_scoped_target_writes_back_and_closes_lease(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    target = workspace / TARGET_PATH
+    target.write_bytes(TARGET_TEXT)
+    result_digest = hashlib.sha256(TARGET_TEXT).hexdigest()
+    handback = _handback(prepared, digest=result_digest)
+    stdout_path, handback_path = _made_outputs(artifacts, handback)
+
+    result = complete(
+        artifacts, stdout_path, handback_path, workspace_access_root=workspace
+    )
+
+    assert result["made_acceptance"]["consumed"] is True
+    assert result["provider_result"] == {"outcome": "generated"}
+    assert result["target_verification"]["passed"] is True
+    assert result["final_state"] == "Complete"
+    assert result["lease_usage_before"]["used_calls"] == 0
+    assert result["lease_usage_after"]["used_calls"] == 1
+    assert result["lease_usage_after"]["used_ms"] == 1500
+    assert result["lease_release"]["outcome"] == "completed"
+    assert result["registry_after"]["work_item"]["state"] == "Complete"
+    assert result["registry_after"]["verification_results"][0]["status"] == "pass"
+
+
+def test_complete_records_failed_verification_and_does_not_complete(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    target = workspace / TARGET_PATH
+    target.write_bytes(b"Unexpected provider content.\n")
+    handback = _handback(prepared, digest=hashlib.sha256(TARGET_TEXT).hexdigest())
+    stdout_path, handback_path = _made_outputs(artifacts, handback)
+
+    result = complete(
+        artifacts, stdout_path, handback_path, workspace_access_root=workspace
+    )
+
+    assert result["final_state"] == "Claimed Complete"
+    assert result["registry_after"]["verification_results"][0]["status"] == "fail"
+    assert result["lease_release"]["outcome"] == "failed"
+    assert result["target_verification"]["passed"] is False
+
+
+def test_complete_rejects_modified_dispatch_envelope(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    payload_path = artifacts / "made-input.json"
+    payload = json.loads(payload_path.read_text(encoding="utf-8"))
+    payload["authorised_scope"]["target_paths"] = ["docs/other.txt"]
+    payload_path.write_text(json.dumps(payload), encoding="utf-8")
+    stdout_path, handback_path = _made_outputs(
+        artifacts, _handback(prepared, digest=hashlib.sha256(TARGET_TEXT).hexdigest())
+    )
+
+    with pytest.raises(ValueError, match="digest changed"):
+        complete(artifacts, stdout_path, handback_path, workspace_access_root=workspace)
+
+    conn = open_programme_db(str(artifacts / "lifecycle.db"))
+    try:
+        active = conn.execute(
+            "SELECT lease_id FROM reasoning_leases WHERE released_at IS NULL"
+        ).fetchone()
+        assert active["lease_id"] == prepared["lease_id"]
+    finally:
+        conn.close()
+
+
+def test_complete_rejects_target_outside_authorised_scope(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    handback = _handback(prepared, digest=hashlib.sha256(TARGET_TEXT).hexdigest())
+    handback["target_path"] = "docs/other.txt"
+    stdout_path, handback_path = _made_outputs(artifacts, handback)
+
+    with pytest.raises(ValueError, match="outside the CP authorised_scope"):
+        complete(artifacts, stdout_path, handback_path, workspace_access_root=workspace)
