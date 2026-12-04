@@ -1,0 +1,58 @@
+{
+  "dispatch_count": 1,
+  "dispatch_elapsed_ms": null,
+  "dispatch_elapsed_ms_unavailable_reason": "The WSL wrapper did not capture its start/end timestamps; no duration is inferred.",
+  "driver_exit_code": 2,
+  "execution_host": "WSL Ubuntu-24.04",
+  "input": {
+    "canonical_payload_sha256": "121a5a67a0950a4da0c5d095db2a97381cad7fa48e03acbcf1bb72fd636a7b53",
+    "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-input.json",
+    "sha256": "f0ed91c4f536c3df066a4cdeb79c8af316b499b5d36e059fd248d94229584294",
+    "size_bytes": 2251,
+    "source_commit": "78266ca10cc64291338375bbc5837908043f7de2"
+  },
+  "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+  "provider": {
+    "base_url": "http://127.0.0.1:47831/v1",
+    "elapsed_ms": 17365,
+    "id": "strata",
+    "outcome": "generated",
+    "timeout_ms": 120000
+  },
+  "provider_calls": 1,
+  "project_id": "seek",
+  "python_version": "3.12.3",
+  "raw_stderr": {
+    "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size_bytes": 0
+  },
+  "raw_stdout": {
+    "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stdout.txt",
+    "sha256": "e6d1a488931f3ea1c3220f536b5a1e0bcaa081da3e119e0535ef93cc06c12e79",
+    "size_bytes": 1744
+  },
+  "request_id": "req-seek-seek-milestone-35b-scope-proof-02",
+  "target": {
+    "path": "docs/milestone-3-5b-scope-proof.txt",
+    "sha256": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+    "size_bytes": 41
+  },
+  "verification": {
+    "driver_attempt": {
+      "detail": "FileNotFoundError",
+      "expected": "exit code 0",
+      "returncode": null,
+      "verified": false
+    },
+    "rerun_path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/verification-rerun.json",
+    "verification_outcome": true
+  },
+  "work_id": "seek-milestone-35b-scope-proof-02",
+  "workspace_root": "/home/wildo/projects/SEEK",
+  "wsl_driver": {
+    "entry": "tools.spike.driver",
+    "python": "/home/wildo/.venvs/made-runtime/bin/python",
+    "source_worktree": "/mnt/c/Users/wildo/.copilot/repos/copilot-worktrees/MADE-runtime/panel-parade-automatic-adventure"
+  }
+}

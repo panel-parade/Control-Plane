@@ -141,6 +141,74 @@ def test_complete_verifies_scoped_target_writes_back_and_closes_lease(tmp_path):
     assert result["registry_after"]["verification_results"][0]["status"] == "pass"
 
 
+def test_complete_accepts_verified_wsl_driver_result_and_records_driver_path_failure(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    (workspace / TARGET_PATH).write_bytes(TARGET_TEXT)
+    stdout = {
+        "brief_conversions": [
+            "unwrap-lease-envelope",
+            "parse-canonical-json",
+            "rename-schema-to-schema_version",
+            "encode-evidence_gap-boolean-to-text-marker",
+        ],
+        "brief_input_form": "cp-lease-envelope",
+        "brief_digest": "cb35c2f4638c6d66619689bcc5e95312a4e89f48b0c4799e27cd507bf72f1556",
+        "brief_source_bundle_id": json.loads(
+            (artifacts / "made-input.json").read_text(encoding="utf-8")
+        )["brief"]["bundle_id"],
+        "edits_applied": [TARGET_PATH],
+        "edits_rejected": [],
+        "handback": {
+            "lease_id": prepared["lease_id"],
+            "lease_outcome": "completed",
+            "queue_state": "succeeded",
+        },
+        "lease_id": prepared["lease_id"],
+        "provider_elapsed_ms": 17365,
+        "provider_outcome": "generated",
+        "provider_timeout_ms": 120000,
+        "reply_matches_request": True,
+        "request_brief_sha256": "cb35c2f4638c6d66619689bcc5e95312a4e89f48b0c4799e27cd507bf72f1556",
+        "work_id": prepared["work_id"],
+        "verification": {
+            "detail": "FileNotFoundError",
+            "returncode": None,
+            "verified": False,
+        },
+    }
+    stdout_path = artifacts / "made-stdout-source.json"
+    stdout_path.write_text(json.dumps(stdout), encoding="utf-8")
+    handback = _handback(
+        prepared,
+        digest=hashlib.sha256(TARGET_TEXT).hexdigest(),
+        used_calls=1,
+    )
+    handback["provider_elapsed_ms"] = 17365
+    handback.pop("provider_result")
+    handback_path = artifacts / "made-handback-source.json"
+    handback_path.write_text(json.dumps(handback), encoding="utf-8")
+
+    result = complete(
+        artifacts, stdout_path, handback_path, workspace_access_root=workspace
+    )
+
+    assert result["made_acceptance"]["usage"] == {
+        "model_calls": 1,
+        "wall_clock_ms": 17365,
+    }
+    assert result["provider_result"] == {
+        "outcome": "generated",
+        "error_code": None,
+    }
+    assert result["made_driver_verification"]["verified"] is False
+    assert result["made_brief_conversions"] == stdout["brief_conversions"]
+    assert result["target_verification"]["passed"] is True
+    assert result["final_state"] == "Complete"
+    assert result["lease_release"]["outcome"] == "completed"
+
+
 def test_complete_records_failed_verification_and_does_not_complete(tmp_path):
     artifacts = tmp_path / "artifacts"
     workspace = _workspace(tmp_path)

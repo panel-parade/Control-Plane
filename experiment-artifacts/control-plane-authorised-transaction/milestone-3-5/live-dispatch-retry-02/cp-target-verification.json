@@ -1,0 +1,8 @@
+{
+  "bytes": 41,
+  "exact_expected_content": true,
+  "expected_utf8": "Milestone 3.5b scoped dispatch verified.\n",
+  "path": "docs/milestone-3-5b-scope-proof.txt",
+  "read_via": "\\\\wsl.localhost\\Ubuntu-24.04\\home\\wildo\\projects\\SEEK\\docs\\milestone-3-5b-scope-proof.txt",
+  "sha256": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b"
+}

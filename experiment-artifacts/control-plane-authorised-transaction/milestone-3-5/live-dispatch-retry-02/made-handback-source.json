@@ -1,0 +1,13 @@
+{
+  "completion_status": "completed",
+  "dispatch_elapsed_ms": null,
+  "driver_exit_code": 2,
+  "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+  "provider_elapsed_ms": 17365,
+  "resulting_digest": "9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b",
+  "target_path": "docs/milestone-3-5b-scope-proof.txt",
+  "transaction_id": "seek-milestone-35b-scope-proof-02",
+  "used_calls": 1,
+  "verification_outcome": true,
+  "work_id": "seek-milestone-35b-scope-proof-02"
+}

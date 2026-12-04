@@ -599,8 +599,37 @@ def _lease_usage(stdout: dict, handback: dict) -> dict:
             "consumed": False,
             "usage": {"model_calls": 0, "wall_clock_ms": 0},
         }
+    if (isinstance(report, dict) and "lease_usage" not in report
+            and report.get("brief_input_form") == "cp-lease-envelope"
+            and report.get("provider_outcome") == "generated"
+            and isinstance(handback, dict)
+            and handback.get("completion_status") == "completed"
+            and handback.get("verification_outcome") is True
+            and type(handback.get("used_calls")) is int
+            and handback["used_calls"] > 0
+            and report.get("lease_id") == handback.get("lease_id")
+            and report.get("work_id") == handback.get("work_id")
+            and type(report.get("provider_elapsed_ms")) is int
+            and report["provider_elapsed_ms"] >= 0
+            and report.get("edits_applied") == [handback.get("target_path")]
+            and report.get("edits_rejected") == []
+            and isinstance(report.get("handback"), dict)
+            and report["handback"].get("lease_id") == handback.get("lease_id")
+            and report["handback"].get("lease_outcome") == "completed"
+            and report["handback"].get("queue_state") == "succeeded"):
+        return {
+            "lease_id": handback["lease_id"],
+            "consumed": True,
+            "usage": {
+                "model_calls": handback["used_calls"],
+                "wall_clock_ms": report["provider_elapsed_ms"],
+            },
+        }
     if not isinstance(report, dict) or "lease_usage" not in report:
-        raise ValueError("MADE JSON stdout must contain report.lease_usage or a recognized pre-dispatch rejection")
+        raise ValueError(
+            "MADE JSON stdout must contain report.lease_usage, a recognized pre-dispatch "
+            "rejection, or the validated WSL spike-driver result"
+        )
     receipt = report["lease_usage"]
     if not isinstance(receipt, dict) or set(receipt) != {"lease_id", "consumed", "usage"}:
         raise ValueError("MADE lease_usage must contain only lease_id, consumed and usage")
@@ -647,6 +676,16 @@ def complete(
     stdout_report = stdout.get("report", stdout)
     dispatch = json.loads(dispatch_path.read_text(encoding="utf-8"))
     payload = json.loads(payload_path.read_text(encoding="utf-8"))
+    if isinstance(stdout_report, dict) and stdout_report.get("brief_input_form") == "cp-lease-envelope":
+        if stdout_report.get("brief_source_bundle_id") != payload["brief"].get("bundle_id"):
+            raise ValueError("MADE response brief bundle differs from the CP envelope")
+        if (stdout_report.get("brief_digest") != stdout_report.get("request_brief_sha256")
+                or not isinstance(stdout_report.get("brief_digest"), str)):
+            raise ValueError("MADE request brief digest is missing or inconsistent")
+        if stdout_report.get("provider_timeout_ms") != dispatch["timeout_ms"]:
+            raise ValueError("MADE provider timeout differs from the CP dispatch declaration")
+        if stdout_report.get("reply_matches_request") is not True:
+            raise ValueError("MADE response did not confirm the provider reply matched the request")
     payload_bytes = payload_path.read_bytes()
     payload_digest = made_input_digest(payload)
     if payload_digest != dispatch["made_input_digest"]:
@@ -815,6 +854,21 @@ def complete(
                 handback.get("provider_result")
                 if handback.get("provider_result") is not None
                 else stdout_report.get("provider_result")
+                if isinstance(stdout_report, dict) else None
+            ) or (
+                {
+                    "outcome": stdout_report["provider_outcome"],
+                    "error_code": stdout_report.get("provider_error_code"),
+                }
+                if isinstance(stdout_report, dict)
+                and "provider_outcome" in stdout_report else None
+            ),
+            "made_brief_conversions": (
+                stdout_report.get("brief_conversions")
+                if isinstance(stdout_report, dict) else None
+            ),
+            "made_driver_verification": (
+                stdout_report.get("verification")
                 if isinstance(stdout_report, dict) else None
             ),
             "dispatch_rejection": (

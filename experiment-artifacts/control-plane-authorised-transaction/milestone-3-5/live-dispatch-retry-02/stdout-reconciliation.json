@@ -1,0 +1,33 @@
+{
+  "all_other_stdout_fields_equal": true,
+  "authoritative_raw_made_stdout": {
+    "bytes": 1744,
+    "path": "made-evidence/made-stdout.txt",
+    "sha256": "e6d1a488931f3ea1c3220f536b5a1e0bcaa081da3e119e0535ef93cc06c12e79"
+  },
+  "cp_complete_input_transcription": {
+    "bytes": 1787,
+    "normalized_text_sha256": "9f354de1a62b2e4a6e6be3f6adefc751ff0df009d2517ab1dd25ab27b29444ba",
+    "path": "made-stdout-source.json",
+    "sha256": "c9362b34b3b566c0f6a9988f4e1279180090627c224f4d61ea8c389ff6a0c5f9",
+    "writeback_recorded_sha256": "9f354de1a62b2e4a6e6be3f6adefc751ff0df009d2517ab1dd25ab27b29444ba"
+  },
+  "cp_transcription_verification": {
+    "command": "python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\\\n'\"",
+    "detail": "FileNotFoundError",
+    "expected": "exit 0",
+    "returncode": null,
+    "verified": false
+  },
+  "impact": "The CP-complete write-back used the coordinator-transcribed stdout. Its only parsed difference from the later byte-verified MADE raw stdout is verification.command escaping. The driver verifier had already failed with FileNotFoundError before running either command; CP completion independently checked exact target bytes and the handback, and MADE separately reran the exact CP verification command successfully.",
+  "parsed_difference_paths": [
+    "verification.command"
+  ],
+  "raw_driver_verification": {
+    "command": "python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\n'\"",
+    "detail": "FileNotFoundError",
+    "expected": "exit 0",
+    "returncode": null,
+    "verified": false
+  }
+}

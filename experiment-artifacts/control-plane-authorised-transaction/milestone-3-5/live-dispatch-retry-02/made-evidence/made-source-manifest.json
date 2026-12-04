@@ -1,0 +1,117 @@
+{
+  "schema": "made-artifact-manifest-v1",
+  "source_commit": "15c98201619f9042274c02deae1efaef6b3e5427",
+  "entries": [
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/a2-ungranted-invocation.json",
+      "git_blob_bytes": 2494,
+      "git_blob_sha256": "b07cfdd5920e919e75e0bfdfcf88448b641d7cbae386b41ef0a728028f501077"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/a3-target-mismatch.json",
+      "git_blob_bytes": 934,
+      "git_blob_sha256": "21c4750d134a778a77e8d3bf0c2b653b210bbc605d021225480349e10cd16876"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/a3-validation.json",
+      "git_blob_bytes": 694,
+      "git_blob_sha256": "4e40a4d5577612a92696319fe6e8c6dbee72347c0e9e824eb08ac8ad89884506"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/a3-workspace-mismatch.json",
+      "git_blob_bytes": 790,
+      "git_blob_sha256": "744157f2b70da7660510c4b1acd3906da41e6f6dd4f0efa7feb2e30ef1dd03b8"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/authority-hardening-report.md",
+      "git_blob_bytes": 7810,
+      "git_blob_sha256": "b40037b3e4e1acb00ce1cb2fe038138b7d9bbd77d52b7d70e9a68ca1fc5f92b0"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/execution.json",
+      "git_blob_bytes": 2395,
+      "git_blob_sha256": "5cf99e9bef4c732067b28f899c369fb549c20ea10ab7f962b9d8f49a275e63f4"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/handback.json",
+      "git_blob_bytes": 1396,
+      "git_blob_sha256": "41a99f3e44bc7ee4c4ac3ed8eff04a1e353ec0ac8461ac0f70dbb480a0f8d2f7"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/lease-usage.json",
+      "git_blob_bytes": 1564,
+      "git_blob_sha256": "0f23b72ba42a6561a2731611004e50bfdc5f4c8de728fed791eccb22667862c2"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-input.json",
+      "git_blob_bytes": 2251,
+      "git_blob_sha256": "f0ed91c4f536c3df066a4cdeb79c8af316b499b5d36e059fd248d94229584294"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stderr.txt",
+      "git_blob_bytes": 0,
+      "git_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/made-stdout.txt",
+      "git_blob_bytes": 1744,
+      "git_blob_sha256": "e6d1a488931f3ea1c3220f536b5a1e0bcaa081da3e119e0535ef93cc06c12e79"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/readiness.json",
+      "git_blob_bytes": 237,
+      "git_blob_sha256": "9c7e5e6e7b37ad3b197712ba8117f6b49ef908659b9b64c3deb9f7b1d73c30ea"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/verification-rerun.json",
+      "git_blob_bytes": 595,
+      "git_blob_sha256": "c40cece2dc1e779e5981c91c16bd42d25b6572cd0b1ae625228275b4a30936c4"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/work/cp-spike-state.db",
+      "git_blob_bytes": 122880,
+      "git_blob_sha256": "ee3eefa3243bb34870ee18d9406af1311011ceb9dab34b9a33b31fdcd83e7033"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/work/envelopes/req-seek-seek-milestone-35b-scope-proof-02.json",
+      "git_blob_bytes": 773,
+      "git_blob_sha256": "fbe64d62baae140b201aad1dcf1e24ae0be0166f4dd92ef1a0d14312164ad80e"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch-retry-02/work/requests/req-seek-seek-milestone-35b-scope-proof-02.json",
+      "git_blob_bytes": 1883,
+      "git_blob_sha256": "1f5a91b8ed770a4869bd8421d06ff160e386b21a29a44b7c31013431199dfe2c"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch/cp-made-input.json",
+      "git_blob_bytes": 2251,
+      "git_blob_sha256": "0abcd5cc071486d1c466c3b1aaa029ee82134aa583143ba68abec11c71fc8e86"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch/execution.json",
+      "git_blob_bytes": 3344,
+      "git_blob_sha256": "287c87487a37ed1883d0b1a422d2a6a21f3cecb98a4cfce275860d440c0344b0"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch/handback.json",
+      "git_blob_bytes": 400,
+      "git_blob_sha256": "1873b8ca65cf1e0b17f386e645bdd8ab231e6380a80edbe730d0a8d0d8c65ab4"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch/made-stderr.txt",
+      "git_blob_bytes": 0,
+      "git_blob_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/live-dispatch/made-stdout.txt",
+      "git_blob_bytes": 98,
+      "git_blob_sha256": "db993053cd77f6b9af5755d343ed366359f31a82c8d4c8c05d6362d6aab464ec"
+    },
+    {
+      "path": "experiment-artifacts/control-plane-authorised-transaction/milestone-3-5/milestone-3-5b-results.json",
+      "git_blob_bytes": 3421,
+      "git_blob_sha256": "3de611f266f0efd3681371d1f6b96868133d28fbd5be75c22578e9f714df1c83"
+    }
+  ],
+  "manifest_self_entry": "omitted; verify this file's own Git blob independently"
+}

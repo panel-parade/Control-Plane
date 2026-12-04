@@ -3,18 +3,24 @@ Control Plane Milestone 3.5 validation
 Command:
 python -m pytest -q test-harness\tests
 
-Result: 953 passed in 29.69s (exit code 0), including explicit MADE workspace-authorization rejection, zero-usage blocked closure, and a fresh candidate/lease in the same DB.
+Result:
+954 passed (latest full-suite run; exit code 0).
 
 Command:
 git diff --check
 
-Result: no whitespace errors.
+Result:
+No whitespace errors.
 
-MADE dispatch:
-One attempt; driver exit code 1; stdout error DispatchAuthorizationError; dispatch elapsed 399 ms; zero provider HTTP calls; provider_elapsed_ms null. Raw stdout and handback are preserved under live-dispatch/.
+Dispatch outcomes:
+1. Initial Windows-hosted attempt: MADE rejected the unresolvable POSIX workspace root with DispatchAuthorizationError before provider contact. Driver exit 1; elapsed 399 ms; zero provider calls; lease closed blocked with 0 calls / 0 ms.
+2. Separately authorized WSL-hosted attempt: one dispatch to http://127.0.0.1:47831/v1 with timeout_ms=120000; generated result; one provider call; measured provider elapsed 17,365 ms. Wrapper dispatch elapsed was not captured.
 
 Control Plane write-back:
-Lease lease-seek-milestone-35b-scope-proof-01-1 released blocked at 2026-12-04T21:40:39.538642+00:00; 0 calls / 0 ms; target absent; work item remains Active.
+Lease lease-seek-milestone-35b-scope-proof-01-1 closed blocked at 2026-12-04T21:40:39.538642+00:00 with 0 calls / 0 ms.
+Lease lease-seek-milestone-35b-scope-proof-02-1 closed completed at 2026-12-04T21:53:15.073585+00:00 with 1 call / 17,365 ms. The target matched the exact expected bytes (41 bytes; SHA-256 9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b), typed CP verification passed, and the item reached Complete.
 
-Follow-up candidate:
-`seek-milestone-35b-scope-proof-02` registered in the same database with fresh README evidence at T1 audit 4. Lease `lease-seek-milestone-35b-scope-proof-02-1` granted for 6 calls / 1,800,000 ms; deadline 2026-12-04T22:13:10.313643+00:00. WSL-hosted MADE dispatch awaits coordinator handback.
+Driver verification:
+The MADE driver's verifier reported FileNotFoundError because python was unavailable on the inherited WSL PATH (driver exit 2). The exact command was rerun with the MADE venv Python and passed with exit 0; CP independently verified the target bytes. See live-dispatch-retry-02/made-evidence/verification-rerun.json.
+
+MADE reported four brief conversions; the CP envelope did not declare them: unwrap-lease-envelope, parse-canonical-json, rename-schema-to-schema_version, encode-evidence_gap-boolean-to-text-marker. See closure-evidence.md and live-dispatch-retry-02/made-evidence/made-stdout.txt.

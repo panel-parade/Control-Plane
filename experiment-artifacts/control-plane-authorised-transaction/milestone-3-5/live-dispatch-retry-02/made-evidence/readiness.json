@@ -1,0 +1,10 @@
+{
+  "execution_host": "WSL Ubuntu-24.04",
+  "http_status": 200,
+  "loaded_model": "iq3_xxs",
+  "method": "GET",
+  "path": "/v1/models",
+  "provider": "strata",
+  "provider_base_url": "http://127.0.0.1:47831/v1",
+  "timeout_ms": 120000
+}

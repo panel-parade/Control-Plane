@@ -1,0 +1,18 @@
+{
+  "command": "python -c \"from pathlib import Path; assert Path('docs/milestone-3-5b-scope-proof.txt').read_bytes() == b'Milestone 3.5b scoped dispatch verified.\\n'\"",
+  "cwd": "/home/wildo/projects/SEEK",
+  "driver_verification": {
+    "detail": "FileNotFoundError",
+    "returncode": null,
+    "verified": false,
+    "reason": "The driver subprocess could not resolve 'python' on the inherited WSL PATH."
+  },
+  "expected": "exit 0",
+  "rerun": {
+    "path_prefix": "/home/wildo/.venvs/made-runtime/bin",
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "",
+    "verified": true
+  }
+}

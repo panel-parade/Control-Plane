@@ -1,0 +1,119 @@
+{
+  "audit_log": [
+    {
+      "actor": "control-plane-milestone-3-5b",
+      "audit_id": 1,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T21:34:28.526992+00:00",
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "actor": "made-runtime",
+      "audit_id": 2,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T21:34:28.531321+00:00",
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "actor": "control-plane-milestone-3-5b",
+      "audit_id": 3,
+      "event_type": "CREATE",
+      "new_state": "Assigned",
+      "old_state": null,
+      "timestamp": "2026-12-04T21:43:10.956714+00:00",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    },
+    {
+      "actor": "made-runtime",
+      "audit_id": 4,
+      "event_type": "TRANSITION",
+      "new_state": "Active",
+      "old_state": "Assigned",
+      "timestamp": "2026-12-04T21:43:10.956714+00:00",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    },
+    {
+      "actor": "made-runtime",
+      "audit_id": 5,
+      "event_type": "TRANSITION",
+      "new_state": "Claimed Complete",
+      "old_state": "Active",
+      "timestamp": "2026-12-04T21:53:15.525241+00:00",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    },
+    {
+      "actor": "control-plane-verifier",
+      "audit_id": 6,
+      "event_type": "TRANSITION",
+      "new_state": "Complete",
+      "old_state": "Claimed Complete",
+      "timestamp": "2026-12-04T21:53:15.533923+00:00",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    }
+  ],
+  "database": "live-dispatch/lifecycle.db",
+  "leases": [
+    {
+      "budget_calls": 6,
+      "budget_ms": 1200000,
+      "deadline": "2026-12-04T21:54:28.301108+00:00",
+      "granted_at": "2026-12-04T21:34:28.301108+00:00",
+      "lease_id": "lease-seek-milestone-35b-scope-proof-01-1",
+      "outcome": "blocked",
+      "project_id": "seek",
+      "provider_id": "strata",
+      "released_at": "2026-12-04T21:40:39.538642+00:00",
+      "used_calls": 0,
+      "used_ms": 0,
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "budget_calls": 6,
+      "budget_ms": 1800000,
+      "deadline": "2026-12-04T22:13:10.313643+00:00",
+      "granted_at": "2026-12-04T21:43:10.313643+00:00",
+      "lease_id": "lease-seek-milestone-35b-scope-proof-02-1",
+      "outcome": "completed",
+      "project_id": "seek",
+      "provider_id": "strata",
+      "released_at": "2026-12-04T21:53:15.073585+00:00",
+      "used_calls": 1,
+      "used_ms": 17365,
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    }
+  ],
+  "project_budget": {
+    "project_id": "seek",
+    "reasoning_budget_calls": 1,
+    "reasoning_budget_ms": 17365
+  },
+  "verification_results": [
+    {
+      "audit_id": 6,
+      "checked_evidence_json": "[\"docs/milestone-3-5b-scope-proof.txt#L1-L1@sha256:9b5f5ec61aa7043633b99d403175cfb0d71bf1f08a17d7181c919977a726eb4b\"]",
+      "checked_ts": "2026-12-04T21:53:15.533923+00:00",
+      "detail_json": "[]",
+      "project_id": "seek",
+      "status": "pass",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    }
+  ],
+  "work_items": [
+    {
+      "block_reason": null,
+      "project_id": "seek",
+      "state": "Active",
+      "work_id": "seek-milestone-35b-scope-proof-01"
+    },
+    {
+      "block_reason": null,
+      "project_id": "seek",
+      "state": "Complete",
+      "work_id": "seek-milestone-35b-scope-proof-02"
+    }
+  ]
+}
