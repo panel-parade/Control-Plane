@@ -6,6 +6,7 @@ import sqlite3
 import pytest
 
 from schema.db import connect, initialize
+from services.projects import ProjectRegistry
 from services.register import Register
 from services.state_machine import (
     ACTOR_NOT_PERMITTED,
@@ -27,6 +28,7 @@ SYSTEM = Actor("system", "system")
 def db():
     conn = connect()
     initialize(conn)
+    ProjectRegistry(conn).register("CONTROL-PLANE", "intent://tests", "/tmp/control-plane")
     yield conn
     conn.close()
 
@@ -247,9 +249,38 @@ def test_audit_write_failure_rolls_back_state_change(env):
 
 def test_direct_state_write_is_prohibited(env):
     _, _, db = env
-    with pytest.raises(sqlite3.IntegrityError, match="direct state writes prohibited"):
+    with pytest.raises(sqlite3.IntegrityError, match="state change requires matching latest transition audit lineage"):
         db.execute("UPDATE work_items SET state = 'Complete' WHERE work_id = 'W-1'")
     assert db.execute("SELECT state FROM work_items").fetchone()[0] == "Assigned"
+    with pytest.raises(sqlite3.IntegrityError, match="register_guard is immutable"):
+        db.execute("UPDATE register_guard SET allow_state_write = 1 WHERE id = 1")
+    with pytest.raises(sqlite3.IntegrityError, match="register_guard cannot authorize state writes"):
+        db.execute(
+            "INSERT OR REPLACE INTO register_guard (id, allow_state_write) VALUES (1, 1)")
+    with pytest.raises(sqlite3.IntegrityError, match="register_guard cannot be deleted"):
+        db.execute("DELETE FROM register_guard WHERE id = 1")
+    assert db.execute(
+        "SELECT allow_state_write FROM register_guard WHERE id = 1").fetchone()[0] == 0
+
+
+def test_complete_without_a_matching_transition_audit_is_rejected(env):
+    _, sm, db = env
+    assert sm.transition("W-1", "Active", WORKER, ["started"]).accepted
+    assert sm.transition("W-1", "Claimed Complete", WORKER, ["result"]).accepted
+    before = snapshot(db)
+
+    with pytest.raises(sqlite3.IntegrityError, match="state change requires matching latest transition audit lineage"):
+        db.execute("UPDATE work_items SET state = 'Complete' WHERE work_id = 'W-1'")
+
+    assert snapshot(db) == before
+
+
+def test_register_rejects_work_for_an_unregistered_project(db):
+    with pytest.raises(ValueError, match="project is not registered: UNKNOWN"):
+        Register(db).create(
+            "W-UNKNOWN", "UNKNOWN", "done", "mgr", item_type="Execution")
+    assert db.execute(
+        "SELECT COUNT(*) FROM work_items WHERE work_id = 'W-UNKNOWN'").fetchone()[0] == 0
 
 
 def test_audit_log_is_append_only(env):

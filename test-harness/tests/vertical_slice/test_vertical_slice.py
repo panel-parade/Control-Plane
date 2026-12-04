@@ -10,6 +10,7 @@ import pytest
 
 from cli.app import EXIT_ACCEPTED, EXIT_ERROR, EXIT_REJECTED, derive_display, main
 from schema.db import connect, initialize
+from services.projects import ProjectRegistry
 from services.register import Register
 from services.state_machine import StateMachine
 
@@ -19,6 +20,7 @@ def db(tmp_path):
     path = tmp_path / "cp.db"
     conn = connect(str(path))
     initialize(conn)
+    ProjectRegistry(conn).register("P", "intent://tests", "/tmp/project-p")
     conn.close()
     return str(path)
 

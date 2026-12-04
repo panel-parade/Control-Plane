@@ -157,22 +157,17 @@ class StateMachine:
         elif rule.tid == "T3":
             block_sql = "NULL"
 
-        conn.execute("UPDATE register_guard SET allow_state_write = 1 WHERE id = 1")
-        try:
-            conn.execute(
-                f"""UPDATE work_items
-                    SET state = ?, block_reason = {block_sql}, last_update_ts = ?
-                    WHERE work_id = ?""",
-                [to_state, *block_params, now, work_id],
-            )
-        finally:
-            conn.execute("UPDATE register_guard SET allow_state_write = 0 WHERE id = 1")
-
         cursor = conn.execute(
             """INSERT INTO audit_log
                (work_id, event_type, old_state, new_state, actor, timestamp)
                VALUES (?, 'TRANSITION', ?, ?, ?, ?)""",
             (work_id, from_state, to_state, actor.identity, now),
+        )
+        conn.execute(
+            f"""UPDATE work_items
+                SET state = ?, block_reason = {block_sql}, last_update_ts = ?
+                WHERE work_id = ?""",
+            [to_state, *block_params, now, work_id],
         )
         if rule.tid in ("T1", "T4", "T7"):
             self._attach_evidence(work_id, cursor.lastrowid, refs)

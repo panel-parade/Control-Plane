@@ -7,6 +7,7 @@ import pytest
 
 from schema.db import SCHEMA_PATH, connect, initialize
 from services.item_types import ITEM_TYPES, TYPE_INVALID, TYPE_MISSING
+from services.projects import ProjectRegistry
 from services.register import Register
 from services.state_machine import ILLEGAL_TRANSITION, Actor, StateMachine
 
@@ -18,12 +19,17 @@ CRITERION = "Intent Owner decision recorded on CP-02 closure"
 def db():
     conn = connect()
     initialize(conn)
+    ProjectRegistry(conn).register("CONTROL-PLANE", "intent://tests", "/tmp/control-plane")
     yield conn
     conn.close()
 
 
 def insert_legacy_row(conn, work_id, criterion=CRITERION):
     """Row as written before #32: no item_type recorded."""
+    conn.execute(
+        "INSERT OR IGNORE INTO projects (project_id, intent_ref, repo_path, created_at) "
+        "VALUES ('CONTROL-PLANE', 'intent://tests', '/tmp/control-plane', 'ts')"
+    )
     conn.execute(
         """INSERT INTO work_items (work_id, project_id, assigned_to, state, done_criterion,
                block_reason, required, created_ts, last_update_ts)
@@ -101,6 +107,10 @@ def test_migration_adds_column_and_flags_legacy_rows_without_inference(tmp_path)
         r"CREATE TRIGGER IF NOT EXISTS work_items_item_type_guard.*?END;", "", legacy_sql, flags=re.S)
     conn = connect(str(tmp_path / "legacy.db"))
     conn.executescript(legacy_sql)
+    conn.execute(
+        "INSERT INTO projects (project_id, intent_ref, repo_path, created_at) "
+        "VALUES ('CONTROL-PLANE', 'intent://tests', '/tmp/control-plane', 'ts')"
+    )
     insert_legacy_row(conn, "W-OLD", criterion="Intent Owner decision recorded")  # must not infer Decision
     assert "item_type" not in {r[1] for r in conn.execute("PRAGMA table_info(work_items)")}
 

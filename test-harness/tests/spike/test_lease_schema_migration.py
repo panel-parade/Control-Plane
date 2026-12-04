@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 from schema.db import SCHEMA_PATH, connect, initialize
+from services.projects import ProjectRegistry
 
 
 def test_lease_outcome_migration_preserves_existing_records(tmp_path):
     conn = connect(str(tmp_path / "legacy-leases.db"))
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    ProjectRegistry(conn).register("seek", "intent://seek", "/workspace/seek")
     conn.execute(
         "INSERT INTO work_items (work_id, project_id, state, done_criterion, created_ts, "
         "last_update_ts, item_type, work_type, reasoning_class, estimated_cost_ms) "

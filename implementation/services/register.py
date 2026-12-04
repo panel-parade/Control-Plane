@@ -112,6 +112,11 @@ class Register:
         conn = self._conn
         conn.execute("BEGIN IMMEDIATE")
         try:
+            project = conn.execute(
+                "SELECT 1 FROM projects WHERE project_id = ?", (project_id,)
+            ).fetchone()
+            if project is None:
+                raise ValueError(f"project is not registered: {project_id}")
             conn.execute(
                 """INSERT INTO work_items
                    (work_id, project_id, assigned_to, state, done_criterion,

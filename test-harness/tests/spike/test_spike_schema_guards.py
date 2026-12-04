@@ -27,13 +27,14 @@ LEASE = (
 
 
 def _item(conn, work_id="gi-1", project_id="seek"):
+    _project(conn, project_id)
     conn.execute(ITEM, (work_id, project_id, f"done criterion for {work_id}", "code", "large", 1000))
     conn.commit()
 
 
 def _project(conn, project_id="seek"):
     conn.execute(
-        "INSERT INTO projects (project_id, intent_ref, repo_path, created_at) "
+        "INSERT OR IGNORE INTO projects (project_id, intent_ref, repo_path, created_at) "
         "VALUES (?, 'intent://x', 'C:/repos/x', '2026-01-01T00:00:00+00:00')",
         (project_id,),
     )
@@ -121,6 +122,62 @@ def test_only_one_active_reasoning_lease_programme_wide(conn):
         "SELECT COUNT(*) FROM reasoning_leases WHERE released_at IS NULL").fetchone()[0] == 1
 
 
+def test_project_work_lease_and_evidence_ownership_must_match(conn):
+    _project(conn, "seek")
+    _project(conn, "sage")
+    _item(conn, "owned", "seek")
+
+    _reject(conn, ITEM, ("orphan", "unknown", "done", "code", "large", 1),
+            match="work item project is not registered")
+    _reject(conn, LEASE, ("wrong-project", "sage", "owned"),
+            match="lease ownership must match its work item")
+    _reject(
+        conn,
+        "UPDATE work_items SET project_id = 'sage' WHERE work_id = 'owned'",
+        match="work item project ownership is immutable",
+    )
+
+    conn.execute(
+        "INSERT INTO audit_log (work_id, event_type, old_state, new_state, actor, timestamp) "
+        "VALUES ('owned', 'TRANSITION', 'Assigned', 'Active', 'worker', 't')"
+    )
+    audit_id = conn.execute("SELECT last_insert_rowid()").fetchone()[0]
+    _reject(
+        conn,
+        "INSERT INTO evidence_refs (work_id, project_id, seq, audit_id, evidence_id) "
+        "VALUES ('owned', 'sage', 1, ?, 'evidence')",
+        (audit_id,),
+        match="evidence ownership must match its work item and audit",
+    )
+    _reject(
+        conn,
+        "INSERT INTO observations (observation_id, project_id, work_id, kind, detail, "
+        "recorded_by, recorded_ts) VALUES ('wrong-observation', 'sage', 'owned', "
+        "'spec_gap', 'mismatch', 'tester', 't')",
+        match="observation ownership must match its project and work item",
+    )
+    _reject(
+        conn,
+        "INSERT INTO investigations (investigation_id, project_id, work_id, kind, "
+        "trigger_ref, claimed_by, claimed_ts) VALUES ('wrong-investigation', 'sage', "
+        "'owned', 'spec_gap', 'obs-1', 'tester', 't')",
+        match="investigation ownership must match its work item",
+    )
+    _reject(
+        conn,
+        "INSERT INTO escalations (escalation_id, project_id, work_id, exception_type, "
+        "detail, raised_by, raised_ts) VALUES ('wrong-escalation', 'sage', 'owned', "
+        "'PROGRESS_GAP', 'mismatch', 'tester', 't')",
+        match="escalation ownership must match its work item",
+    )
+    _reject(
+        conn,
+        "INSERT INTO increment_metrics (increment_id, run_id, arm, project_id, work_id, "
+        "recorded_ts) VALUES ('wrong-metric', 'run', 'arm', 'sage', 'owned', 't')",
+        match="metric ownership must match its project and work item",
+    )
+
+
 def test_lease_terms_are_immutable_and_leases_are_never_deleted(conn):
     _project(conn)
     _item(conn)
@@ -145,7 +202,8 @@ def test_lease_terms_are_immutable_and_leases_are_never_deleted(conn):
                   "VALUES ('l-9', 'seek', 'gi-1', 'p', 1, 1, 't', 't', 'abandoned')", match="CHECK")
     _reject(conn, "INSERT INTO reasoning_leases (lease_id, project_id, work_id, provider_id, "
                   "budget_calls, budget_ms, granted_at, deadline) "
-                  "VALUES ('l-8', 'seek', 'ghost-item', 'p', 1, 1, 't', 't')", match="FOREIGN KEY")
+                  "VALUES ('l-8', 'seek', 'ghost-item', 'p', 1, 1, 't', 't')",
+            match="lease ownership must match its work item")
 
 
 def test_investigations_are_append_only_and_use_the_registry_vocabulary(conn):
@@ -167,6 +225,8 @@ def test_investigations_are_append_only_and_use_the_registry_vocabulary(conn):
 
 
 def test_measurement_rows_are_append_only(conn):
+    _project(conn, "seek")
+    _item(conn, "gi-1", "seek")
     conn.execute("INSERT INTO increment_metrics (increment_id, run_id, arm, project_id, work_id, "
                  "model_calls, tokens_in, brief_bytes, reattach_bytes, lease_used, accepted, "
                  "rejected, recorded_ts) VALUES ('m-1', 'run-a', 'baseline', 'seek', 'gi-1', 1, 10, "
@@ -202,7 +262,8 @@ def test_escalations_open_to_closed_only_and_never_deleted(conn):
                   "'d', 'atlas', 't')", match="CHECK")
     _reject(conn, "INSERT INTO escalations (escalation_id, project_id, work_id, exception_type, "
                   "detail, raised_by, raised_ts) VALUES ('esc-3', 'seek', 'ghost-item', "
-                  "'PROGRESS_GAP', 'd', 'atlas', 't')", match="FOREIGN KEY")
+                  "'PROGRESS_GAP', 'd', 'atlas', 't')",
+            match="escalation ownership must match its work item")
 
 
 def test_pre_existing_guards_still_hold_after_the_spike_schema(conn):
@@ -210,7 +271,7 @@ def test_pre_existing_guards_still_hold_after_the_spike_schema(conn):
     _item(conn)
     # Direct state writes are still prohibited.
     _reject(conn, "UPDATE work_items SET state = 'Active' WHERE work_id = 'gi-1'",
-            match="direct state writes prohibited")
+            match="state change requires matching latest transition audit lineage")
     # Work items and evidence are still append-only.
     _reject(conn, "DELETE FROM work_items WHERE work_id = 'gi-1'", match="cannot be deleted")
     conn.execute("INSERT INTO audit_log (work_id, event_type, new_state, actor, timestamp) "

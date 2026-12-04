@@ -9,6 +9,7 @@ reject it with the spec reason code, leaving the register and audit log unchange
 import pytest
 
 from schema.db import connect, initialize
+from services.projects import ProjectRegistry
 from services.register import STATES, Register
 from services.state_machine import (
     ACTOR_NOT_PERMITTED,
@@ -74,6 +75,7 @@ def expected_outcome(from_state, to_state, role, has_evidence, is_decision):
 def db():
     conn = connect()
     initialize(conn)
+    ProjectRegistry(conn).register("CONTROL-PLANE", "intent://tests", "/tmp/control-plane")
     yield conn
     conn.close()
 

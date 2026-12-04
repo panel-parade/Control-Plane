@@ -12,6 +12,7 @@ import sys
 from typing import Optional, Sequence, TextIO
 
 from schema.db import connect, initialize
+from services.projects import ProjectRegistry
 from services.register import Register, WorkItem
 from services.state_machine import ROLES, Actor, StateMachine, TransitionResult
 
@@ -225,6 +226,8 @@ def main(argv: Optional[Sequence[str]] = None, out: Optional[TextIO] = None) -> 
     conn = connect(args.db)
     try:
         initialize(conn)
+        if args.command == "demo" and ProjectRegistry(conn).get("DEMO") is None:
+            ProjectRegistry(conn).register("DEMO", "cli-demo", ".")
         return args.func(args, Register(conn), StateMachine(conn), out)
     except (ValueError, KeyError, sqlite3.Error) as exc:
         out.write(f"ERROR: {exc}\n")

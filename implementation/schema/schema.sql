@@ -22,6 +22,13 @@ BEGIN
     SELECT RAISE(ABORT, 'projects cannot be deleted');
 END;
 
+CREATE TRIGGER IF NOT EXISTS projects_project_id_immutable
+BEFORE UPDATE OF project_id ON projects
+WHEN NEW.project_id IS NOT OLD.project_id
+BEGIN
+    SELECT RAISE(ABORT, 'project_id is immutable');
+END;
+
 CREATE TABLE IF NOT EXISTS work_items (
     work_id        TEXT PRIMARY KEY NOT NULL CHECK (length(work_id) > 0),
     project_id     TEXT NOT NULL CHECK (length(project_id) > 0),
@@ -43,6 +50,21 @@ CREATE TABLE IF NOT EXISTS work_items (
     reasoning_class TEXT CHECK (reasoning_class IN ('deterministic', 'small', 'large')),
     estimated_cost_ms INTEGER NOT NULL DEFAULT 0 CHECK (estimated_cost_ms >= 0)
 );
+
+CREATE TRIGGER IF NOT EXISTS work_items_project_insert_guard
+BEFORE INSERT ON work_items
+WHEN NEW.project_id IS NOT NULL
+     AND NOT EXISTS (SELECT 1 FROM projects WHERE project_id = NEW.project_id)
+BEGIN
+    SELECT RAISE(ABORT, 'work item project is not registered');
+END;
+
+CREATE TRIGGER IF NOT EXISTS work_items_project_update_guard
+BEFORE UPDATE OF project_id ON work_items
+WHEN NEW.project_id IS NOT OLD.project_id
+BEGIN
+    SELECT RAISE(ABORT, 'work item project ownership is immutable');
+END;
 
 -- A recorded item type cannot be changed.
 CREATE TRIGGER IF NOT EXISTS work_items_item_type_guard
@@ -106,8 +128,23 @@ BEGIN
     SELECT RAISE(ABORT, 'evidence_refs is append-only');
 END;
 
+CREATE TRIGGER IF NOT EXISTS evidence_refs_ownership_guard
+BEFORE INSERT ON evidence_refs
+WHEN NEW.work_id IS NOT NULL AND NEW.project_id IS NOT NULL AND NEW.audit_id IS NOT NULL
+     AND NOT EXISTS (
+    SELECT 1
+    FROM work_items w
+    JOIN audit_log a ON a.audit_id = NEW.audit_id
+    WHERE w.work_id = NEW.work_id
+      AND w.project_id = NEW.project_id
+      AND a.work_id = NEW.work_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'evidence ownership must match its work item and audit');
+END;
+
 -- Direct writes to state are prohibited: only the state machine may set it.
--- The state machine sets the session flag below inside its transaction.
+-- register_guard is retained for compatibility, but no longer authorizes state writes.
 CREATE TABLE IF NOT EXISTS register_guard (
     id     INTEGER PRIMARY KEY CHECK (id = 1),
     allow_state_write INTEGER NOT NULL DEFAULT 0 CHECK (allow_state_write IN (0, 1))
@@ -115,11 +152,41 @@ CREATE TABLE IF NOT EXISTS register_guard (
 
 INSERT OR IGNORE INTO register_guard (id, allow_state_write) VALUES (1, 0);
 
+CREATE TRIGGER IF NOT EXISTS register_guard_insert_guard
+BEFORE INSERT ON register_guard
+WHEN NEW.allow_state_write != 0
+BEGIN
+    SELECT RAISE(ABORT, 'register_guard cannot authorize state writes');
+END;
+
+CREATE TRIGGER IF NOT EXISTS register_guard_update_guard
+BEFORE UPDATE ON register_guard
+WHEN NEW.id IS NOT OLD.id OR NEW.allow_state_write IS NOT OLD.allow_state_write
+BEGIN
+    SELECT RAISE(ABORT, 'register_guard is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS register_guard_no_delete
+BEFORE DELETE ON register_guard
+BEGIN
+    SELECT RAISE(ABORT, 'register_guard cannot be deleted');
+END;
+
 CREATE TRIGGER IF NOT EXISTS work_items_state_guard
 BEFORE UPDATE OF state ON work_items
-WHEN (SELECT allow_state_write FROM register_guard WHERE id = 1) = 0
+WHEN NOT EXISTS (
+    SELECT 1
+    FROM audit_log a
+    WHERE a.work_id = OLD.work_id
+      AND a.audit_id = (
+          SELECT MAX(latest.audit_id) FROM audit_log latest WHERE latest.work_id = OLD.work_id
+      )
+      AND a.event_type = 'TRANSITION'
+      AND a.old_state IS OLD.state
+      AND a.new_state IS NEW.state
+)
 BEGIN
-    SELECT RAISE(ABORT, 'direct state writes prohibited; use the state machine');
+    SELECT RAISE(ABORT, 'state change requires matching latest transition audit lineage');
 END;
 
 -- Work items are never deleted (audit integrity).
@@ -152,6 +219,32 @@ CREATE TABLE IF NOT EXISTS observations (
         OR (status = 'resolved' AND resolved_by IS NOT NULL AND resolved_ts IS NOT NULL)
     )
 );
+
+CREATE TRIGGER IF NOT EXISTS observations_ownership_insert_guard
+BEFORE INSERT ON observations
+WHEN (NEW.project_id IS NOT NULL AND NOT EXISTS (
+    SELECT 1 FROM projects p
+    WHERE p.project_id = NEW.project_id
+))
+OR (
+    NEW.project_id IS NOT NULL
+    AND
+    NEW.work_id IS NOT NULL
+    AND NOT EXISTS (
+        SELECT 1 FROM work_items w
+        WHERE w.work_id = NEW.work_id AND w.project_id = NEW.project_id
+    )
+)
+BEGIN
+    SELECT RAISE(ABORT, 'observation ownership must match its project and work item');
+END;
+
+CREATE TRIGGER IF NOT EXISTS observations_ownership_update_guard
+BEFORE UPDATE OF project_id, work_id ON observations
+WHEN NEW.project_id IS NOT OLD.project_id OR NEW.work_id IS NOT OLD.work_id
+BEGIN
+    SELECT RAISE(ABORT, 'observation ownership is immutable');
+END;
 
 CREATE INDEX IF NOT EXISTS idx_observations_work_id ON observations (work_id);
 CREATE INDEX IF NOT EXISTS idx_observations_project_id ON observations (project_id);
@@ -201,6 +294,28 @@ CREATE TABLE IF NOT EXISTS reasoning_leases (
     outcome      TEXT CHECK (outcome IN (
                        'completed', 'parked', 'over_budget', 'expired', 'blocked', 'failed'))
 );
+
+CREATE TRIGGER IF NOT EXISTS reasoning_leases_ownership_insert_guard
+BEFORE INSERT ON reasoning_leases
+WHEN NEW.project_id IS NOT NULL AND NEW.work_id IS NOT NULL
+     AND NOT EXISTS (
+    SELECT 1 FROM work_items w
+    WHERE w.work_id = NEW.work_id AND w.project_id = NEW.project_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'lease ownership must match its work item');
+END;
+
+CREATE TRIGGER IF NOT EXISTS reasoning_leases_ownership_update_guard
+BEFORE UPDATE OF project_id, work_id ON reasoning_leases
+WHEN NEW.project_id IS NOT NULL AND NEW.work_id IS NOT NULL
+     AND NOT EXISTS (
+    SELECT 1 FROM work_items w
+    WHERE w.work_id = NEW.work_id AND w.project_id = NEW.project_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'lease ownership must match its work item');
+END;
 
 CREATE INDEX IF NOT EXISTS idx_reasoning_leases_project ON reasoning_leases (project_id);
 CREATE INDEX IF NOT EXISTS idx_reasoning_leases_work_id ON reasoning_leases (work_id);
@@ -264,6 +379,17 @@ CREATE TABLE IF NOT EXISTS investigations (
     claimed_ts       TEXT NOT NULL
 );
 
+CREATE TRIGGER IF NOT EXISTS investigations_ownership_insert_guard
+BEFORE INSERT ON investigations
+WHEN NEW.project_id IS NOT NULL AND NEW.work_id IS NOT NULL
+     AND NOT EXISTS (
+    SELECT 1 FROM work_items w
+    WHERE w.work_id = NEW.work_id AND w.project_id = NEW.project_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'investigation ownership must match its work item');
+END;
+
 CREATE INDEX IF NOT EXISTS idx_investigations_work_id ON investigations (work_id);
 CREATE INDEX IF NOT EXISTS idx_investigations_project_id ON investigations (project_id);
 
@@ -304,6 +430,20 @@ CREATE TABLE IF NOT EXISTS increment_metrics (
     recorded_ts              TEXT NOT NULL
 );
 
+CREATE TRIGGER IF NOT EXISTS increment_metrics_ownership_insert_guard
+BEFORE INSERT ON increment_metrics
+WHEN (NEW.project_id IS NOT NULL AND NOT EXISTS (
+         SELECT 1 FROM projects p WHERE p.project_id = NEW.project_id
+     ))
+  OR (NEW.work_id IS NOT NULL AND NOT EXISTS (
+         SELECT 1 FROM work_items w
+         WHERE w.work_id = NEW.work_id
+           AND w.project_id = NEW.project_id
+     ))
+BEGIN
+    SELECT RAISE(ABORT, 'metric ownership must match its project and work item');
+END;
+
 CREATE INDEX IF NOT EXISTS idx_increment_metrics_run ON increment_metrics (run_id, project_id);
 
 CREATE TRIGGER IF NOT EXISTS increment_metrics_no_update
@@ -333,6 +473,17 @@ CREATE TABLE IF NOT EXISTS escalations (
     status        TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed')),
     closed_ts     TEXT
 );
+
+CREATE TRIGGER IF NOT EXISTS escalations_ownership_insert_guard
+BEFORE INSERT ON escalations
+WHEN NEW.project_id IS NOT NULL AND NEW.work_id IS NOT NULL
+     AND NOT EXISTS (
+    SELECT 1 FROM work_items w
+    WHERE w.work_id = NEW.work_id AND w.project_id = NEW.project_id
+)
+BEGIN
+    SELECT RAISE(ABORT, 'escalation ownership must match its work item');
+END;
 
 CREATE INDEX IF NOT EXISTS idx_escalations_project ON escalations (project_id, status);
 
