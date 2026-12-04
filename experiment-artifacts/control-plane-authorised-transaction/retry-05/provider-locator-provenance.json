@@ -2,23 +2,40 @@
   "attempt_commit": "5fee97c1c876b3144b49fd89f6f7520318c9ea7b",
   "checked_source_repository": "panel-parade/MADE-runtime",
   "expected_locator_sha256": "6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
-  "finding": "The locator path was stale relative to the exact retry-5 execution tree: runtime/coding_provider_v1.py is absent there, provider_bridge/coding_provider.py exists, and commit 83fdee7af121ea7ee458ddc6baf15027d32e6c30 deletes the runtime path. However, the declared SHA-256 does not match the file in the deletion commit's parent or the other locally reachable historical version. The path staleness is verified; the declared hash's provenance is not established by these trees.",
+  "finding": "The locator was copied from an obsolete source revision and not migrated when the provider file moved. Its declared SHA-256 is reproducible from the CRLF working-tree bytes of runtime/coding_provider_v1.py at commit cc0814c4be187fb7ca401f387419909d8472b8b7. The file changed at 29e6ac0621a615752ebe74c111adf23bb693328d and was renamed to provider_bridge/coding_provider.py at 83fdee7af121ea7ee458ddc6baf15027d32e6c30. Hash provenance is therefore recovered, not lost.",
   "historical_commit": "83fdee7af121ea7ee458ddc6baf15027d32e6c30",
-  "historical_hash_matches_expected": false,
+  "historical_hash_matches_expected": true,
+  "historical_hash_match_commit": "cc0814c4be187fb7ca401f387419909d8472b8b7",
+  "historical_hash_match_representation": "CRLF working-tree bytes; git core.autocrlf=true",
+  "historical_hash_match_byte_size": 22069,
+  "previous_assessment": {
+    "assessed_at_cp_commit": "d67ecd8b960823f8297b64f79dbca6808f12fc36",
+    "finding": "The expected SHA-256 did not match either locally reachable historical Git blob; exact provenance was unresolved.",
+    "status": "superseded",
+    "why_incomplete": "That check hashed LF Git blobs only and did not reproduce the Windows CRLF checkout bytes with core.autocrlf=true."
+  },
   "historical_versions_checked": [
     {
       "commit": "29e6ac0621a615752ebe74c111adf23bb693328d",
-      "byte_size": 22187,
-      "sha256": "dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313",
+      "git_blob_bytes": 22187,
+      "git_blob_sha256": "dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313",
+      "crlf_checkout_bytes": 22751,
+      "crlf_checkout_sha256": "efb955a6348f345f78a9fb25016598d992f7199fbbd5f613a471a77e6c032077",
       "expected_hash_match": false
     },
     {
       "commit": "cc0814c4be187fb7ca401f387419909d8472b8b7",
-      "byte_size": 21515,
-      "sha256": "295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56",
-      "expected_hash_match": false
+      "git_blob_bytes": 21515,
+      "git_blob_sha256": "295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56",
+      "crlf_checkout_bytes": 22069,
+      "crlf_checkout_sha256": "6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1",
+      "expected_hash_match": true
     }
   ],
+  "historical_locator_range_role": "runtime/coding_provider_v1.py lines 100-109 define _relative_path; its only call site is CodingEditV1.path, so it validated edit paths, not evidence_bundle paths.",
+  "selected_replacement_locator": "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+  "replacement_locator_source_commit": "5fee97c1c876b3144b49fd89f6f7520318c9ea7b",
+  "replacement_locator_worktree_bytes": 13588,
   "provider_bridge_alternative_exists_at_attempt_commit": true,
   "provider_bridge_exists_at_attempt_commit": true,
   "runtime_locator_exists_at_83fdee_commit": false,

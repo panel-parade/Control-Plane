@@ -63,8 +63,8 @@
     },
     {
       "path": "provider-locator-provenance.json",
-      "byte_size": 1694,
-      "sha256": "3ff566dc89f91bc59b5a39b88268c15d04552a4ae9eef7835ad2660405511246"
+      "byte_size": 3086,
+      "sha256": "39de4312316463b44144d7ed4caccdd3a9ae5a67f60da499f61f1923e3c431e0"
     },
     {
       "path": "registry-after-writeback.db",
@@ -78,8 +78,8 @@
     },
     {
       "path": "retry-result.md",
-      "byte_size": 1740,
-      "sha256": "6de358342aeaf1fa71142071506fbe6139d512e1896bf956ca385e676f1252d3"
+      "byte_size": 1788,
+      "sha256": "da171d95ef6c92f8ca5d25049cf4cfd0a8dddefd1418718d74ddd1afe2d40f86"
     },
     {
       "path": "transaction-record.json",

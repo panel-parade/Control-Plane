@@ -194,14 +194,28 @@ No retry-6 was created and CP made no provider request. The copied MADE
 evidence includes the 10-entry source manifest; every entry was verified
 against its committed Git blob and is preserved under `retry-05/made-evidence/`.
 
-The locator path is verified stale relative to the execution tree: it is
-absent at MADE commit `5fee97c1c876b3144b49fd89f6f7520318c9ea7b`, where
-`provider_bridge/coding_provider.py` exists, and was deleted at commit
-`83fdee7af121ea7ee458ddc6baf15027d32e6c30`. However, the expected
-`6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1` hash
-matches neither locally reachable historical version of the runtime file
-(the parent version hashes to `dbb888487a100b0761933c0a96d26530be5a82f504b9fcbe51d7d2a3aaeb9313`,
-and the earlier version to
-`295f7307fc61425f345f4e72949732553719241fc51d2742902913cd1dd3ba56`). Thus
-the path's staleness is established; its exact hash provenance remains
-unresolved. Details are in `retry-05/provider-locator-provenance.json`.
+The original locator was stale in the execution tree and its hash provenance is
+now recovered. The expected digest
+`6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1` is the
+CRLF working-tree hash of `runtime/coding_provider_v1.py` at commit
+`cc0814c4be187fb7ca401f387419909d8472b8b7` (22,069 bytes). The file changed
+at `29e6ac0621a615752ebe74c111adf23bb693328d` and was renamed to
+`provider_bridge/coding_provider.py` at `83fdee7af121ea7ee458ddc6baf15027d32e6c30`.
+The locator was carried forward from that obsolete source revision and should
+have been migrated; this was not a lost hash chain. See the corrected
+`retry-05/provider-locator-provenance.json` and `locator-remediation/`.
+
+The replacement is
+`provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3`.
+It was read and hashed from the clean actual MADE session worktree at
+`5fee97c1c876b3144b49fd89f6f7520318c9ea7b`, 13,588 Windows-checkout bytes.
+Two identical `python -c` runs produced the same byte count and SHA-256. The
+suggested `provider_bridge/coding_provider.py` helper is not used for evidence
+paths; its call site validates proposed edit paths only.
+
+The live Control Plane register still holds the old locator for retry-04 and
+retry-5. No corrected ref was written: all `made-runtime` items are Blocked or
+Active, and T1 (the permitted evidence-appending transition for an execution
+item) requires `Assigned`. Creating a new item is not authorized before retry-6,
+and T4 would misstate task completion. The corrected digest is prepared for the
+next authorized T1 registration, without changing the database.

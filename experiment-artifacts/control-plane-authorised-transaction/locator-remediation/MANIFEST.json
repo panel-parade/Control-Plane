@@ -1,0 +1,25 @@
+{
+  "manifest_version": 1,
+  "files": [
+    {
+      "path": "hash-reproduction.json",
+      "byte_size": 2590,
+      "sha256": "45632a6b36d12dccf905a10d97cb1bd6d99471034ded4f545210dea50998fc08"
+    },
+    {
+      "path": "locator-remediation.md",
+      "byte_size": 3362,
+      "sha256": "4b03b8237199c4eb90e666edca218aebb70bd19d9e92c77418af31de355e382d"
+    },
+    {
+      "path": "provider-worktree-verification.json",
+      "byte_size": 2105,
+      "sha256": "67ff352ed33c1debb879b993ba84ae1e0a1325be8c6bc6f97fdad7f535426204"
+    },
+    {
+      "path": "registry-inventory.json",
+      "byte_size": 2726,
+      "sha256": "57d18b860005c8091b06a9f3276abde922e11849d8712a235d5fe429a6953360"
+    }
+  ]
+}

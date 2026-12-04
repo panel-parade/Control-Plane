@@ -1,5 +1,9 @@
 # Control Plane authorised transaction — blocked
 
+> Historical snapshot: the opening outcome and registered-state sections record
+> the initial diagnostic attempt only. Later transaction outcomes and locator
+> remediation are recorded below and in `evidence-report.md`.
+
 ## Outcome
 
 The fresh CP registry contains a leasable item, but CP cannot produce the required
@@ -34,12 +38,21 @@ was reused.
   MADE handoff. `brief-candidate.json` preserves the exact compiler output. No lease
   ID, grant timestamp, or deadline exists.
 
-The intended evidence is grounded in the existing MADE file
-`runtime/coding_provider_v1.py` (workspace-relative lines 100–109), which validates
-that coding paths remain relative to the provider workspace. Its SHA-256 at inspection
-was `6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1`.
+### Historical locator (superseded; do not reuse)
 
-## Blocking invariant
+> The intended evidence is grounded in the existing MADE file
+> `runtime/coding_provider_v1.py` (workspace-relative lines 100–109), which validates
+> that coding paths remain relative to the provider workspace. Its SHA-256 at inspection
+> was `6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1`.
+
+This locator remains visible as historical provenance only. It points to an
+obsolete revision and is not valid for current evidence.
+
+## Blocking invariant (initial report; T1 evidence behavior later superseded)
+
+The following describes the initial report state. T1 evidence persistence was
+subsequently authorized and implemented in Control Plane; see the later
+remediation record in `evidence-report.md`.
 
 `Register.create` creates an `Assigned` item and its `CREATE` audit row, but does not
 register evidence refs. The only existing CP path that attaches `evidence_refs` is
@@ -61,3 +74,39 @@ workspace files were changed.
 Control Plane branch: `panel-parade-final-lease-lifecycle-phase`
 
 HEAD at provisioning: `84531a7511a8ed9ab4ef08dcfe07931a52cd2446`
+
+## Locator remediation (2026-12-04)
+
+The stale value was copied literally from this document into the T1 evidence
+for retry-04 and then retry-5. The evidence records cite this document as their
+source, and the live register contains the same value at audit IDs 14 and 16.
+The other four `made-runtime` work items currently have no evidence refs.
+
+The old digest is reproducible from the Windows CRLF checkout bytes of
+`runtime/coding_provider_v1.py` at commit
+`cc0814c4be187fb7ca401f387419909d8472b8b7`: 22,069 bytes,
+SHA-256 `6a1958027cee02877425a0d3c3c4e689d38c22c5c493aa0c99dd843e9cb452d1`.
+That source file changed at `29e6ac0621a615752ebe74c111adf23bb693328d`
+and was renamed to `provider_bridge/coding_provider.py` at
+`83fdee7af121ea7ee458ddc6baf15027d32e6c30`. Thus the path should have been
+migrated, and the old hash came from an obsolete revision; its provenance was
+recoverable. The old range's `_relative_path` helper was only called for
+`CodingEditV1.path`, not evidence-bundle entries.
+
+The replacement locator is
+`provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3`.
+These lines state the exact provider-workspace-relative convention for
+`evidence_bundle` paths. They were read from the clean MADE worktree on branch
+`panel-parade-authorized-provider-transaction` at commit
+`5fee97c1c876b3144b49fd89f6f7520318c9ea7b`; the file was 13,588 bytes in that
+Windows checkout. The similarly named `provider_bridge/coding_provider.py`
+range `L103-L112` was not selected: its helper is called only for proposed edit
+paths, not evidence-bundle paths.
+
+No evidence ref was rewritten in the live register. Its only evidence-appending
+transitions are T1, T4, and T7; there is no `Assigned` `made-runtime` item for
+T1, retry-04 is already `Active`, retry-5 is `Blocked`, and T4 would falsely
+claim work completion. Retry-6 registration and grant remain unauthorized.
+The replacement digest is recorded in
+`locator-remediation/provider-worktree-verification.json` for the next
+authorized T1 registration.

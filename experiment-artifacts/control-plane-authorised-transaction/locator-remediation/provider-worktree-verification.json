@@ -1,0 +1,38 @@
+{
+  "provider_repository": "panel-parade/MADE-runtime",
+  "provider_worktree": "C:\\Users\\wildo\\.copilot\\repos\\copilot-worktrees\\MADE-runtime\\panel-parade-automatic-adventure",
+  "branch": "panel-parade-authorized-provider-transaction",
+  "head": "5fee97c1c876b3144b49fd89f6f7520318c9ea7b",
+  "worktree_status": "clean",
+  "core_autocrlf": true,
+  "selected_file": "provider_bridge/cp_brief_translator.py",
+  "selected_line_range": {
+    "start": 10,
+    "end": 13,
+    "text": "Evidence-path convention: every ``evidence_bundle`` path in a brief is\nprovider-workspace-relative - relative to the workspace the coding provider\nedits, never relative to the Control Plane repository. A path that resolves\noutside that workspace is rejected by ``CpBriefV1``."
+  },
+  "selected_locator": "provider_bridge/cp_brief_translator.py#L10-L13@sha256:da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+  "path_resolves_inside_workspace": true,
+  "file_exists": true,
+  "actual_worktree_bytes": 13588,
+  "actual_worktree_sha256": "da191cc981f5dcf0c66d4026c002a69a432b6928c0562d6db040e4f1e70ccbd3",
+  "actual_file_matches_crlf_checkout_of_head_blob": true,
+  "head_git_blob_bytes": 13256,
+  "head_git_blob_sha256": "980a0ec007b99bcda438619946e2897d8aa4364e2a405929cc2580e10c209448",
+  "replacement_is_read_from_actual_provider_checkout": true,
+  "provider_worktree_written": false,
+  "suggested_coding_provider_path_evaluation": {
+    "path": "provider_bridge/coding_provider.py",
+    "range": "L103-L112",
+    "bytes": 22759,
+    "sha256": "9e71080a2709c498a65c7ae3b95ffc80faed7131db058249e837516cfe06c9d0",
+    "finding": "The _relative_path helper is called only by CodingEditV1.path at line 234; it validates proposed edit paths, not evidence_bundle paths, so it was not selected."
+  },
+  "supporting_input_validation": {
+    "path": "provider_bridge/cp_brief.py",
+    "range": "L112-L118",
+    "bytes": 11692,
+    "sha256": "69521b26c989f4138243f63e66f6b6c5ef223257ed8c68e2399cf98bda4e16db",
+    "finding": "EvidenceRangeV1 requires a relative path and rejects '..' path components."
+  }
+}
