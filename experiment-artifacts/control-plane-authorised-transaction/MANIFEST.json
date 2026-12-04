@@ -22,6 +22,11 @@
       "sha256": "3ebdb77ff092d9b35347697bbe3c9a7379e6062c62ada3bfed2d731eb9af2b17"
     },
     {
+      "path": "failure-writeback.md",
+      "byte_size": 1490,
+      "sha256": "a490f0933b3bab8a40a18e2d7ec9b5dc9f3d5c0aaad79bf188f628c760129c90"
+    },
+    {
       "path": "grant-handoff.md",
       "byte_size": 2789,
       "sha256": "09d6686d66bcc0edfd742244f81e88deea7213722b96152f346024c32f88430d"
@@ -37,14 +42,64 @@
       "sha256": "18ca5db70dd7d4547080d5faf90813baf4482ea2a33fb5f1c58cd554a91a0e5d"
     },
     {
+      "path": "made-evidence/execution-evidence.json",
+      "byte_size": 2637,
+      "sha256": "6bd7ce66a8cdc8c784948708bf213d6a875661be8fe8dc9fd02e37d4453ac29f"
+    },
+    {
+      "path": "made-evidence/made-handback.json",
+      "byte_size": 424,
+      "sha256": "2ecaf1f3a46b52a00c7c375c2a26dc2fa5ca2bed311c5a34b94c5c2fe353c1d7"
+    },
+    {
+      "path": "made-evidence/made-input.json",
+      "byte_size": 2105,
+      "sha256": "04349a0f2427ba88223b6897c09e29a07dbb97a47c3777181e7f7adcdf866f6c"
+    },
+    {
+      "path": "made-evidence/provider-envelope.json",
+      "byte_size": 461,
+      "sha256": "ad99b06b2e51a22e468d52b41860b62ce8489e137e68a9bada0a644ec6a75a43"
+    },
+    {
+      "path": "made-evidence/provider-request.json",
+      "byte_size": 1925,
+      "sha256": "318e72c167ea04a655078df5a72ba73e1caf2446a528cc58bfcfe73fcde208a9"
+    },
+    {
+      "path": "made-evidence/provider-transport.json",
+      "byte_size": 155,
+      "sha256": "99e1465e980cdd7612e097186aa17fc59081e7cdaf1dbff90f528bbc66d8667e"
+    },
+    {
+      "path": "made-evidence/provider-wire-response.raw",
+      "byte_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "made-evidence/verification.json",
+      "byte_size": 327,
+      "sha256": "9313630099def1f7f1dce58916d2b78e569020dbc7e05b7ba31582cc66a6f769"
+    },
+    {
       "path": "made-input.json",
       "byte_size": 2105,
       "sha256": "04349a0f2427ba88223b6897c09e29a07dbb97a47c3777181e7f7adcdf866f6c"
     },
     {
+      "path": "registry-after-failed-handback.db",
+      "byte_size": 163840,
+      "sha256": "59ef7f7e7f662a4763538c4794a7d9ce5272c7e7f610271ffad5cbee896460c4"
+    },
+    {
       "path": "registry-after-grant.db",
       "byte_size": 163840,
       "sha256": "d85a2df13cbe4c3cd60ed60501cc9d7822b765fa1108d404ffd2a9ab5f474f1f"
+    },
+    {
+      "path": "registry-before-failed-handback.db",
+      "byte_size": 163840,
+      "sha256": "87eb506b3d460147688589b88e592955905018fe9644fe629d62878e88055bed"
     },
     {
       "path": "registry-snapshot.json",
@@ -55,6 +110,11 @@
       "path": "registry.db",
       "byte_size": 163840,
       "sha256": "8a74f6c22014c527687dae6b8cd51eead2736602eeea7d14a5b6bf2b9cba4f92"
+    },
+    {
+      "path": "writeback-result.json",
+      "byte_size": 9294,
+      "sha256": "b6f424eea749547d8752c4aa7a4f322bb4e83eeef87f47d65717e641a7af2844"
     }
   ]
 }
