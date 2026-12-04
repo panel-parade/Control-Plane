@@ -417,12 +417,24 @@ def prepare(
     }
 
 
-def _lease_usage(stdout: dict) -> dict:
+def _lease_usage(stdout: dict, handback: dict) -> dict:
     if not isinstance(stdout, dict):
         raise ValueError("MADE JSON stdout must be an object")
     report = stdout.get("report", stdout)
+    if (isinstance(report, dict) and "lease_usage" not in report
+            and stdout.get("error") == "DispatchAuthorizationError"
+            and stdout.get("detail") == "authorised workspace root cannot be resolved"
+            and isinstance(handback, dict)
+            and handback.get("completion_status") == "blocked"
+            and handback.get("verification_outcome") is False
+            and handback.get("used_calls") == 0):
+        return {
+            "lease_id": handback.get("lease_id"),
+            "consumed": False,
+            "usage": {"model_calls": 0, "wall_clock_ms": 0},
+        }
     if not isinstance(report, dict) or "lease_usage" not in report:
-        raise ValueError("MADE JSON stdout must contain report.lease_usage")
+        raise ValueError("MADE JSON stdout must contain report.lease_usage or a recognized pre-dispatch rejection")
     receipt = report["lease_usage"]
     if not isinstance(receipt, dict) or set(receipt) != {"lease_id", "consumed", "usage"}:
         raise ValueError("MADE lease_usage must contain only lease_id, consumed and usage")
@@ -464,7 +476,7 @@ def complete(
     )
     stdout = json.loads(raw_stdout)
     handback = json.loads(raw_handback)
-    receipt = _lease_usage(stdout)
+    receipt = _lease_usage(stdout, handback)
     stdout_report = stdout.get("report", stdout)
     dispatch = json.loads(dispatch_path.read_text(encoding="utf-8"))
     payload = json.loads(payload_path.read_text(encoding="utf-8"))
@@ -536,6 +548,13 @@ def complete(
         access_root = _workspace_access_root(
             scope["workspace_root"], workspace_access_root
         )
+        anchor_file = _workspace_file(access_root, EVIDENCE_ANCHOR, must_exist=True)
+        anchor_bytes = anchor_file.read_bytes()
+        anchor_digest = hashlib.sha256(anchor_bytes).hexdigest()
+        expected_anchor = dispatch["evidence_anchor"]
+        if (len(anchor_bytes) != expected_anchor["bytes"]
+                or anchor_digest != expected_anchor["sha256"]):
+            raise ValueError("registered evidence anchor changed after CP preparation")
         target_file = _workspace_file(
             access_root, handback["target_path"], must_exist=False
         )
@@ -631,6 +650,15 @@ def complete(
                 else stdout_report.get("provider_result")
                 if isinstance(stdout_report, dict) else None
             ),
+            "dispatch_rejection": (
+                {"error": stdout["error"], "detail": stdout["detail"]}
+                if stdout.get("error") == "DispatchAuthorizationError" else None
+            ),
+            "evidence_anchor_verified_after_dispatch": {
+                "path": EVIDENCE_ANCHOR,
+                "bytes": len(anchor_bytes),
+                "sha256": anchor_digest,
+            },
             "made_stdout_sha256": hashlib.sha256(raw_stdout.encode("utf-8")).hexdigest(),
             "made_handback_sha256": hashlib.sha256(raw_handback.encode("utf-8")).hexdigest(),
             "handback": handback,

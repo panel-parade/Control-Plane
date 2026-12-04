@@ -191,6 +191,20 @@ def test_complete_rejects_target_outside_authorised_scope(tmp_path):
         complete(artifacts, stdout_path, handback_path, workspace_access_root=workspace)
 
 
+def test_complete_rejects_changed_registered_evidence_anchor(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    (workspace / "README.md").write_bytes(b"Changed after the CP grant.\n")
+    target = workspace / TARGET_PATH
+    target.write_bytes(TARGET_TEXT)
+    handback = _handback(prepared, digest=hashlib.sha256(TARGET_TEXT).hexdigest())
+    stdout_path, handback_path = _made_outputs(artifacts, handback)
+
+    with pytest.raises(ValueError, match="registered evidence anchor changed"):
+        complete(artifacts, stdout_path, handback_path, workspace_access_root=workspace)
+
+
 def test_complete_closes_explicit_made_rejection_without_usage(tmp_path):
     artifacts = tmp_path / "artifacts"
     workspace = _workspace(tmp_path)
@@ -210,3 +224,33 @@ def test_complete_closes_explicit_made_rejection_without_usage(tmp_path):
     assert result["final_state"] == "Active"
     assert result["lease_usage_after"]["used_calls"] == 0
     assert result["lease_release"]["outcome"] == "failed"
+
+
+def test_complete_records_made_workspace_authorization_rejection(tmp_path):
+    artifacts = tmp_path / "artifacts"
+    workspace = _workspace(tmp_path)
+    prepared = _prepare(artifacts, workspace, datetime.now(timezone.utc))
+    stdout_path = artifacts / "made-stdout-source.json"
+    stdout_path.write_text(json.dumps({
+        "error": "DispatchAuthorizationError",
+        "detail": "authorised workspace root cannot be resolved",
+    }), encoding="utf-8")
+    handback = _handback(
+        prepared, status="blocked", verification=False, used_calls=0
+    )
+    handback["resulting_digest"] = None
+    handback_path = artifacts / "made-handback-source.json"
+    handback_path.write_text(json.dumps(handback), encoding="utf-8")
+
+    result = complete(
+        artifacts, stdout_path, handback_path, workspace_access_root=workspace
+    )
+
+    assert result["dispatch_rejection"] == {
+        "error": "DispatchAuthorizationError",
+        "detail": "authorised workspace root cannot be resolved",
+    }
+    assert result["target_verification"]["exists"] is False
+    assert result["lease_usage_after"]["used_calls"] == 0
+    assert result["lease_usage_after"]["used_ms"] == 0
+    assert result["lease_release"]["outcome"] == "blocked"
